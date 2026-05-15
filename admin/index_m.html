@@ -197,13 +197,14 @@
 
 			@media (max-width: 1100px) {
 				.desktop-layout {
-					grid-template-columns: 1fr;
+					display: flex !important;
+					flex-direction: column !important;
 				}
 				.right-column {
-					order: 0;
+					order: -10 !important;
 				}
 				.left-column {
-					order: 1;
+					order: 10 !important;
 				}
 				#map {
 					height: 360px;
@@ -218,16 +219,26 @@
 				}
 				#map {
 					width: 100%;
-					height: 70vh;
-					min-height: 360px;
-					max-height: 850px;
+					height: 48vh;
+					min-height: 320px;
+					max-height: 430px;
 					border-radius: 16px;
 					overflow: hidden;
 					background: #ddd;
 					margin-top: 10px;
 				}
 			}
-		</style>
+		
+/* JetFrame mobile map compact final */
+@media (max-width: 700px) {
+	#map {
+		height: 300px !important;
+		min-height: 300px !important;
+		max-height: 300px !important;
+	}
+}
+
+</style>
 
 		<script>
 			let map,
@@ -257,6 +268,9 @@
 				maxHomeDistanceNm: 3.5,
 				radiusNm: 15,
 				adsbCustomUrl: '',
+				simpleApiHost: '',
+				simpleApiPort: 8087,
+				visualSource: 'current',
 				minAltitudeFt: 1000,
 				maxAltitudeFt: 5000,
 				autoRunwayTrackToleranceDeg: 65,
@@ -270,6 +284,14 @@
 				overflightMinAltitudeFt: 4000,
 				overflightMaxAltitudeFt: 45000,
 				overflightRequiresWindow: false,
+				priorityEnabled: true,
+				prioritySpecialLivery: true,
+				priorityAircraftSize: true,
+				priorityMilitaryGov: true,
+				emergencyPriorityEnabled: true,
+				emergencySquawk7500: true,
+				emergencySquawk7600: true,
+				emergencySquawk7700: true,
 
 				speechMode: 'browser',
 				speechTemplate:
@@ -317,7 +339,7 @@
 					routeDirectionText: 'aus',
 					routeOtherAirport: 'Istanbul',
 					altitudeFt: '4000',
-					windowPositionSpeechText: 'links vom Küchenfenster',
+					windowPositionSpeechText: 'links vom Fenster',
 					aircraftTypeText: 'Airbus A321',
 					registration: 'D-AISO',
 					speedKt: '165',
@@ -559,13 +581,16 @@
 				if (overflightCircle) overflightCircle.bringToBack();
 				if (coneLayer) coneLayer.bringToFront();
 
-				const layers = [homeMarker, airportMarker, coneLayer, airportScanCircle].filter(Boolean);
+				// Für den automatischen Zoom NICHT die großen ADSB-Scan-Kreise verwenden,
+				// sonst zoomt die Karte zu weit raus.
+				const fitLayers = [homeMarker, airportMarker, coneLayer].filter(Boolean);
 
-				if (overflightCircle) layers.push(overflightCircle);
-				if (homeScanCircle) layers.push(homeScanCircle);
+				if (overflightCircle) {
+					fitLayers.push(overflightCircle);
+				}
 
-				const group = L.featureGroup(layers);
-				map.fitBounds(group.getBounds().pad(0.08));
+				const group = L.featureGroup(fitLayers);
+				map.fitBounds(group.getBounds().pad(0.12));
 
 				$('#mapInfo').html(
 					'&#129695; Fenster: <b>' +
@@ -1015,7 +1040,34 @@
 				margin: 0 8px !important;
 			}
 		</style>
-	</head>
+	
+<style id="jetframe-map-width-fix-final">
+@media (max-width: 1100px) {
+	.desktop-layout,
+	.left-column,
+	.right-column {
+		width: 100% !important;
+		max-width: 100% !important;
+	}
+
+	.right-column {
+		display: block !important;
+	}
+
+	.right-column > .jetframe-card {
+		width: 100% !important;
+		max-width: 100% !important;
+		margin: 0 !important;
+		box-sizing: border-box !important;
+	}
+
+	#map {
+		width: 100% !important;
+	}
+}
+</style>
+
+</head>
 
 	<body>
 		<div class="m adapter-container">
@@ -1284,7 +1336,6 @@
 								/>
 								<label for="adsbCustomUrl">Eigene ADSB-URL optional</label>
 							</div>
-
 							<div class="input-field">
 								<input
 									id="autoRunwayTrackToleranceDeg"
@@ -1445,6 +1496,129 @@
 									type="number"
 								/>
 								<label for="overflightMaxAltitudeFt">Max H&ouml;he ft</label>
+							</div>
+						</div>
+					</div>
+
+
+					<div class="jetframe-card">
+						<div class="jetframe-title">&#11088; Priorisierung</div>
+
+						<div class="jetframe-hint" style="margin-bottom:14px;">
+							Wenn mehrere passende Flugzeuge gleichzeitig sichtbar sind, kann JetFrame spannendere Flugzeuge bevorzugen.
+						</div>
+
+						<div class="switch" style="margin-bottom:12px;">
+							<label>
+								Aus
+								<input id="priorityEnabled" class="value" type="checkbox" />
+								<span class="lever"></span>
+								Ein
+							</label>
+						</div>
+
+						<div class="grid-2">
+							<div class="switch">
+								<label>
+									Aus
+									<input id="prioritySpecialLivery" class="value" type="checkbox" />
+									<span class="lever"></span>
+									Speziallackierung
+								</label>
+							</div>
+
+							<div class="switch">
+								<label>
+									Aus
+									<input id="priorityAircraftSize" class="value" type="checkbox" />
+									<span class="lever"></span>
+									Große Flugzeuge
+								</label>
+							</div>
+
+							<div class="switch">
+								<label>
+									Aus
+									<input id="priorityMilitaryGov" class="value" type="checkbox" />
+									<span class="lever"></span>
+									Militär / Government
+								</label>
+							</div>
+							<div class="switch">
+								<label>
+									Aus
+									<input id="emergencyPriorityEnabled" class="value" type="checkbox" />
+									<span class="lever"></span>
+									Notfall / Squawk
+								</label>
+							</div>
+							<div class="switch">
+								<label>
+									Aus
+									<input id="emergencySquawk7700" class="value" type="checkbox" />
+									<span class="lever"></span>
+									7700 Allgemeiner Notfall
+								</label>
+							</div>
+							<div class="switch">
+								<label>
+									Aus
+									<input id="emergencySquawk7600" class="value" type="checkbox" />
+									<span class="lever"></span>
+									7600 Funkausfall
+								</label>
+							</div>
+							<div class="switch">
+								<label>
+									Aus
+									<input id="emergencySquawk7500" class="value" type="checkbox" />
+									<span class="lever"></span>
+									7500 besonderer Code
+								</label>
+							</div>
+						</div>
+					</div>
+
+					
+					<div class="jetframe-card">
+						<div class="jetframe-title">&#128250; Visualisierung</div>
+
+						<div class="jetframe-hint" style="margin-bottom:14px;">
+							Einstellungen für die externe JetFrame-Visualisierung.
+			
+						</div>
+
+						<div class="grid-2">
+							<div class="input-field">
+								<input
+									id="simpleApiHost"
+									class="value"
+									type="text"
+									placeholder="leer = gleicher Host"
+								/>
+								<label for="simpleApiHost">Simple-API Host/IP</label>
+							</div>
+
+							<div class="input-field">
+								<input
+									id="simpleApiPort"
+									class="value"
+									type="number"
+									step="1"
+								/>
+								<label for="simpleApiPort">Simple-API Port</label>
+							</div>
+
+							<div class="input-field">
+								<select
+									id="visualSource"
+									class="value"
+								>
+									<option value="current">Aktueller Flug</option>
+									<option value="airport">Start/Landung</option>
+									<option value="overflight">Überflug</option>
+								</select>
+								<label>VIS Anzeigequelle</label>
 							</div>
 						</div>
 					</div>
