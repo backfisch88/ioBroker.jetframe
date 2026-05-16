@@ -298,7 +298,28 @@
 					'{modeSpeechText}: {airlineName} {bestCallsign} {routeDirectionText} {routeOtherAirport} in {altitudeFt} Fuss. {windowPositionSpeechText}.',
 			};
 
-			function markChanged() {
+			function clearJetFrameCache() {
+	try {
+		const id = getInstanceId() + '.clearImageCache';
+
+		if (typeof socket === 'undefined') {
+			alert('Socket nicht verfügbar');
+			return;
+		}
+
+		socket.emit('setState', id, true, function () {
+			if (typeof M !== 'undefined' && M.toast) {
+				M.toast({ html: 'JetFrame Cache wird geleert...' });
+			} else {
+				alert('JetFrame Cache wird geleert...');
+			}
+		});
+	} catch (e) {
+		alert('Cache konnte nicht geleert werden');
+	}
+}
+
+function markChanged() {
 				if (adminOnChange) adminOnChange();
 			}
 
@@ -1580,6 +1601,91 @@
 					</div>
 
 					
+
+					<div class="jetframe-card">
+						<div class="jetframe-title">&#128444;&#65039; Logo-Quellen</div>
+
+						<div class="jetframe-hint" style="margin-bottom:14px;">
+							JetFrame liefert keine Airline- oder Herstellerlogos mit. Hier kannst du eigene externe Logo-URLs hinterlegen.
+							Die URLs werden nur in der Visualisierung angezeigt und nicht gecacht.
+						</div>
+
+						<div class="switch" style="margin-bottom:14px;">
+							<label>
+								Aus
+								<input id="externalManufacturerLogos" class="value" type="checkbox" />
+								<span class="lever"></span>
+								Herstellerlogos per URL aktivieren
+							</label>
+						</div>
+
+						<div class="input-field">
+							<textarea
+								id="manufacturerLogoUrls"
+								class="materialize-textarea value"
+								placeholder='AIRBUS=https://example.com/airbus.svg
+BOEING=https://example.com/boeing.svg
+EMBRAER=https://example.com/embraer.svg'
+							></textarea>
+							<label for="manufacturerLogoUrls">Hersteller Logo-URLs</label>
+						</div>
+
+						<div class="jetframe-hint" style="margin-bottom:18px;">
+							Format: <b>HERSTELLER=https://...</b> pro Zeile. Beispiel: AIRBUS, BOEING, EMBRAER, ATR, DASSAULT.
+						</div>
+
+						<div class="switch" style="margin-bottom:14px;">
+							<label>
+								Aus
+								<input id="externalAirlineLogos" class="value" type="checkbox" />
+								<span class="lever"></span>
+								Airline-Logos per Basis-URL aktivieren
+							</label>
+						</div>
+
+						<div class="input-field">
+							<input
+								id="airlineLogoBaseUrl"
+								class="value"
+								type="text"
+								placeholder="https://example.com/airlines/{icao}.png"
+							/>
+							<label for="airlineLogoBaseUrl">Airline Logo Basis-URL</label>
+						</div>
+
+						<div class="jetframe-hint" style="margin-bottom:18px;">
+							Platzhalter: <b>{icao}</b>, <b>{iata}</b> oder <b>{code}</b>. Ohne Platzhalter hängt JetFrame automatisch <b>/ICAO.png</b> an.
+							Als eigene Quelle kann z.B. ein selbst gehosteter Ordner oder ein öffentlich erreichbarer GitHub-Raw-Ordner genutzt werden.
+						</div>
+
+						<div class="switch" style="margin-bottom:14px;">
+							<label>
+								Aus
+								<input id="cacheExternalImages" class="value" type="checkbox" />
+								<span class="lever"></span>
+								Externe Bilder/Logos lokal cachen
+							</label>
+						</div>
+
+						<div class="jetframe-hint">
+							Standard: aus. Wenn aktiv, speichert JetFrame Flugzeugbilder und Logos lokal im ioBroker-Dateispeicher.
+						</div>
+
+						<div style="margin-top:14px; padding:14px; border-radius:14px; background:#e3f2fd; border:1px solid #90caf9;">
+							<b>Bild-/Logo-Cache leeren</b><br />
+							<div class="jetframe-hint" style="margin:8px 0 12px 0;">
+								Setzt <b>clearImageCache</b> einmal auf <b>true</b>. JetFrame löscht den Cache und setzt den Datenpunkt danach wieder zurück.
+							</div>
+							<button
+								type="button"
+								class="btn blue"
+								onclick="clearJetFrameCache()"
+							>
+								Cache jetzt leeren
+							</button>
+						</div>
+					</div>
+
 					<div class="jetframe-card">
 						<div class="jetframe-title">&#128250; Visualisierung</div>
 
@@ -1638,5 +1744,6 @@
 		</div>
 
 		<script></script>
-	</body>
+	
+</body>
 </html>
