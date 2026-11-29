@@ -187,7 +187,7 @@ This adapter is intended exclusively for private, informational, non-commercial 
 - (backfisch88) New: complete redesign. The aircraft is drawn as a side-view model (120 types) in the airline's livery (about 545 airlines) instead of a photo. All models and liveries are AI-generated approximations.
 - (backfisch88) New: sky on all pages follows the sun and the real weather at home (clouds, rain, snow, fog, thunderstorm).
 - (backfisch88) New: landing gear, lights, turning propellers and rotors, wing vapour on approach.
-- (backfisch88) New: gallery of all models, liveries and fins with search, gear and mirror toggle and PDF export.
+- (backfisch88) New: gallery of all models, liveries and fins with search, gear and mirror toggle.
 - (backfisch88) New: window arrow turns live to the aircraft; adsb.lol as route fallback.
 - (backfisch88) Changed: tail fins from abbyfour/airline-tails (Apache-2.0); logos only load at run time (Soaring Symbols / logo.dev).
 - (backfisch88) Removed: classic view, photo and logo downloads, Flightradar24 and Flightera scraping and the obsolete states `logoUrl`, `jetphotosUrl`, `jetphotosImageUrl`, `localLogoUrl`, `localImageUrl`, `finalImageUrl`, `manufacturerLogoText`, `manufacturerLogoUrl`, `clearImageCache` (deleted on start).
