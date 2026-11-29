@@ -1,221 +1,208 @@
 {
-    "common": {
-        "name": "jetframe",
-        "version": "2.0.1",
-        "news": {
-            "NEXT": {
-                "en": "Removed: PDF export of the gallery.",
-                "de": "Entfernt: PDF-Export der Galerie.",
-                "ru": "Удалено: экспорт галереи в PDF.",
-                "pt": "Removido: exportação da galeria em PDF.",
-                "nl": "Verwijderd: PDF-export van de galerij.",
-                "fr": "Supprimé : export PDF de la galerie.",
-                "it": "Rimosso: esportazione PDF della galleria.",
-                "es": "Eliminado: exportación de la galería a PDF.",
-                "pl": "Usunięto: eksport galerii do PDF.",
-                "uk": "Видалено: експорт галереї у PDF.",
-                "zh-cn": "已移除：图库的 PDF 导出。"
-            },
-            "2.0.1": {
-                "en": "Fixed: airline tails, liveries and gear images were missing in version 2.0.0.",
-                "de": "Behoben: Airline-Leitwerke, Liveries und Fahrwerk-Bilder fehlten in Version 2.0.0.",
-                "ru": "Исправлено: в версии 2.0.0 отсутствовали хвосты авиакомпаний, ливреи и изображения шасси.",
-                "pt": "Corrigido: as deriva das companhias, as pinturas e as imagens do trem de pouso faltavam na versão 2.0.0.",
-                "nl": "Opgelost: staartvinnen van maatschappijen, livreien en landingsgestelafbeeldingen ontbraken in versie 2.0.0.",
-                "fr": "Corrigé : les dérives des compagnies, les livrées et les images du train d'atterrissage manquaient dans la version 2.0.0.",
-                "it": "Corretto: le derive delle compagnie, le livree e le immagini del carrello mancavano nella versione 2.0.0.",
-                "es": "Corregido: faltaban las derivas de las aerolíneas, las libreas y las imágenes del tren de aterrizaje en la versión 2.0.0.",
-                "pl": "Naprawiono: w wersji 2.0.0 brakowało stateczników linii, malowań i obrazów podwozia.",
-                "uk": "Виправлено: у версії 2.0.0 бракувало хвостів авіакомпаній, лівреї та зображень шасі.",
-                "zh-cn": "已修复：2.0.0 版本缺少航空公司垂尾、涂装和起落架图片。"
-            },
-            "2.0.0": {
-                "en": "Complete redesign: aircraft are drawn as side-view models in the airline's livery instead of photos, new gallery, sky on all pages follows sun and weather (clouds, rain, snow, fog), wing vapour on approach, adsb.lol route fallback. Flightradar24 and Flightera scraping and photo downloads removed.",
-                "de": "Komplettes Redesign: Flugzeuge als Seitenansicht-Modelle in der Livery der Airline statt Fotos, neue Galerie, Himmel auf allen Seiten nach Sonnenstand und Wetter (Wolken, Regen, Schnee, Nebel), Dampf an den Flügeln im Landeanflug, adsb.lol als Routen-Fallback. Flightradar24- und Flightera-Abfragen sowie Foto-Downloads entfernt.",
-                "ru": "Полный редизайн: самолёты в боковой проекции в ливрее авиакомпании вместо фотографий, новая галерея, небо на всех страницах зависит от солнца и погоды (облака, дождь, снег, туман), конденсат на крыльях при заходе на посадку, резервный источник маршрутов adsb.lol. Удалены парсинг Flightradar24 и Flightera и загрузка фотографий.",
-                "pt": "Redesign completo: aeronaves em vista lateral com a pintura da companhia em vez de fotos, nova galeria, céu em todas as páginas conforme sol e tempo (nuvens, chuva, neve, nevoeiro), vapor nas asas na aproximação, adsb.lol como alternativa de rotas. Removidos o scraping do Flightradar24 e do Flightera e o download de fotos.",
-                "nl": "Volledig nieuw ontwerp: vliegtuigen in zijaanzicht in de livrei van de maatschappij in plaats van foto's, nieuwe galerij, lucht op alle pagina's volgt zon en weer (wolken, regen, sneeuw, mist), damp aan de vleugels bij de nadering, adsb.lol als terugvaloptie voor routes. Scraping van Flightradar24 en Flightera en het downloaden van foto's zijn verwijderd.",
-                "fr": "Refonte complète : avions en vue latérale aux couleurs de la compagnie au lieu de photos, nouvelle galerie, ciel de toutes les pages selon le soleil et la météo (nuages, pluie, neige, brouillard), vapeur sur les ailes à l'approche, adsb.lol en secours pour les routes. Scraping de Flightradar24 et Flightera et téléchargement de photos supprimés.",
-                "it": "Redesign completo: aerei in vista laterale con la livrea della compagnia invece delle foto, nuova galleria, cielo su tutte le pagine in base a sole e meteo (nuvole, pioggia, neve, nebbia), vapore sulle ali in avvicinamento, adsb.lol come alternativa per le rotte. Rimossi lo scraping di Flightradar24 e Flightera e il download delle foto.",
-                "es": "Rediseño completo: aviones en vista lateral con la librea de la aerolínea en lugar de fotos, nueva galería, cielo en todas las páginas según sol y tiempo (nubes, lluvia, nieve, niebla), vapor en las alas en la aproximación, adsb.lol como alternativa para rutas. Eliminados el scraping de Flightradar24 y Flightera y la descarga de fotos.",
-                "pl": "Całkowity redesign: samoloty w widoku z boku w malowaniu linii zamiast zdjęć, nowa galeria, niebo na wszystkich stronach zależy od słońca i pogody (chmury, deszcz, śnieg, mgła), para na skrzydłach podczas podejścia, adsb.lol jako zapasowe źródło tras. Usunięto scraping Flightradar24 i Flightera oraz pobieranie zdjęć.",
-                "uk": "Повний редизайн: літаки в боковій проєкції в лівреї авіакомпанії замість фотографій, нова галерея, небо на всіх сторінках залежить від сонця та погоди (хмари, дощ, сніг, туман), пара на крилах під час заходу на посадку, резервне джерело маршрутів adsb.lol. Видалено парсинг Flightradar24 і Flightera та завантаження фотографій.",
-                "zh-cn": "全新设计：飞机以航空公司涂装的侧视模型绘制，取代照片；新图库；所有页面的天空随太阳和天气变化（云、雨、雪、雾）；进近时机翼水汽效果；adsb.lol 作为航线备用来源。已移除对 Flightradar24 和 Flightera 的抓取以及照片下载。"
-            },
-            "1.3.3": {
-                "en": "Fixed a flicker regression on the Statistics page (Yesterday/Top Airlines/Top Routes panels) caused by two competing DOM-update mechanisms; unified into a single, race-free update path. Reduced daily history to 5 entries and expanded alltime airline/route rankings to top 10 with column-fill layout. Fixed intermittent mouse-wheel scrolling on the Heatmap hour scroller (scroll-snap was fighting small wheel deltas).",
-                "de": "Ein durch zwei konkurrierende DOM-Aktualisierungsmechanismen verursachter Flackerfehler auf der Statistikseite (Panels „Gestern“, „Top-Airlines“ und „Top-Strecken“) wurde behoben; die Aktualisierung erfolgt nun über einen einzigen, konfliktfreien Mechanismus. Die tägliche Historie wurde auf 5 Einträge reduziert und die Gesamtrangliste der Airlines/Strecken auf die Top 10 mit spaltenweiser Darstellung erweitert. Ein zeitweiliges Scrollen mit dem Mausrad im Stunden-Scroller der Heatmap wurde behoben (die Scroll-Snap-Funktion hatte Probleme mit kleinen Mausrad-Änderungen).",
-                "ru": "Исправлена ошибка мерцания на странице статистики (панели «Вчера/Лучшие авиакомпании/Лучшие маршруты»), вызванная двумя конкурирующими механизмами обновления DOM; теперь используется единый путь обновления без конфликтов. Ежедневная история сокращена до 5 записей, а рейтинг авиакомпаний/маршрутов за все время расширен до 10 лучших с использованием макета с заполнением столбцов. Исправлена периодическая ошибка прокрутки колесиком мыши на почасовом скроллере тепловой карты (привязка к колесику мыши конфликтовала с небольшими изменениями, вызванными прокруткой колесиком).",
-                "pt": "Corrigida uma regressão de cintilação na página de Estatísticas (painéis Ontem/Principais Companhias Aéreas/Principais Rotas) causada por dois mecanismos de atualização do DOM concorrentes; unificados em um único caminho de atualização sem conflitos. Reduzido o histórico diário para 5 entradas e expandido o ranking geral de companhias aéreas/rotas para o top 10 com layout de preenchimento de coluna. Corrigido o problema de rolagem intermitente com a roda do mouse no mapa de calor (o ajuste de rolagem estava em conflito com pequenas variações na rolagem).",
-                "nl": "Een flikkerprobleem op de statistiekenpagina (panelen Gisteren/Top luchtvaartmaatschappijen/Toproutes) dat werd veroorzaakt door twee concurrerende DOM-updateprocessen is verholpen; deze zijn samengevoegd tot één enkel, racevrij updatepad. De dagelijkse geschiedenis is teruggebracht tot 5 items en de ranglijst van luchtvaartmaatschappijen/routes aller tijden is uitgebreid naar de top 10 met een kolomvullende lay-out. Het probleem met het af en toe scrollen met het muiswiel in de urenweergave van de heatmap is verholpen (scroll-snap werkte niet goed bij kleine wielbewegingen).",
-                "fr": "Correction d'un problème de scintillement sur la page Statistiques (panneaux Hier/Meilleures compagnies aériennes/Meilleures routes) dû à la présence de deux mécanismes de mise à jour DOM concurrents ; unifié en un seul chemin de mise à jour sans conflit. Réduction de l'historique quotidien à 5 entrées et extension du classement historique des compagnies aériennes/routes aux 10 premières avec un affichage en colonnes. Correction d'un problème de défilement intermittent à la molette de la souris sur le défilement horaire de la carte thermique (le défilement par alignement était perturbé par de petits écarts de molette).",
-                "it": "Risolto un problema di sfarfallio nella pagina Statistiche (pannelli Ieri/Compagnie principali/Rotte principali) causato da due meccanismi di aggiornamento del DOM in conflitto; unificati in un unico percorso di aggiornamento senza conflitti. Ridotta la cronologia giornaliera a 5 voci e ampliata la classifica di sempre delle compagnie aeree/rotte alle prime 10 con layout a colonne. Risolto il problema di scorrimento intermittente della rotellina del mouse nello scorrimento orario della mappa di calore (lo scorrimento con aggancio era in conflitto con piccole variazioni della rotellina).",
-                "es": "Se corrigió un problema de parpadeo en la página de Estadísticas (paneles Ayer/Aerolíneas principales/Rutas principales) causado por dos mecanismos de actualización del DOM que competían entre sí; se unificó en una única ruta de actualización sin conflictos. Se redujo el historial diario a 5 entradas y se ampliaron las clasificaciones históricas de aerolíneas y rutas a las 10 primeras con un diseño de relleno de columnas. Se corrigió el desplazamiento intermitente de la rueda del ratón en el desplazamiento horario del mapa de calor (el ajuste de desplazamiento interfería con pequeños cambios en la rueda).",
-                "pl": "Naprawiono regresję migotania na stronie Statystyki (panele Wczoraj/Najlepsze linie lotnicze/Najlepsze trasy) spowodowaną dwoma konkurującymi mechanizmami aktualizacji DOM; połączono je w jedną, bezwyścigową ścieżkę aktualizacji. Zredukowano historię dzienną do 5 wpisów i rozszerzono rankingi linii lotniczych/tras wszech czasów do 10 najlepszych z układem wypełniania kolumn. Naprawiono przerywane przewijanie kółkiem myszy w przewijaczu godzinowym mapy cieplnej (przeciąganie za pomocą kółka myszy kolidowało z małymi różnicami między kółkami).",
-                "uk": "Виправлено регресію мерехтіння на сторінці Статистики (панелі Вчора/Найкращі авіакомпанії/Найкращі маршрути), спричинену двома конкуруючими механізмами оновлення DOM; об'єднано в єдиний шлях оновлення без перегонів. Зменшено щоденну історію до 5 записів та розширено рейтинг авіакомпаній/маршрутів за весь час до топ-10 із заповненням стовпців. Виправлено періодичне прокручування колесом миші на годинному скролері теплової карти (прив'язка прокручування боролася з невеликими дельтами колеса).",
-                "zh-cn": "修复了统计页面（“昨日”、“热门航空公司”和“热门航线”面板）因两种相互冲突的 DOM 更新机制导致的闪烁问题；现已合并为单一的、无冲突的更新路径。每日历史记录减少至 5 条，并将航空公司/航线历史排名扩展至前 10 名，采用列填充布局。修复了热力图小时滚动条的间歇性鼠标滚轮滚动问题（滚动捕捉功能与较小的滚轮滚动距离冲突）。"
-            },
-            "1.3.2": {
-                "en": "Translated the remaining hardcoded English hour-card badges (NOW/PEAK/HR) on the Heatmap page to follow the `webLanguage` setting.",
-                "de": "Übersetzte die verbleibenden hartcodierten englischen Stundenkartenabzeichen (NOW/PEAK/HR) auf der Heatmap-Seite, um der Einstellung \"webLanguage\" zu folgen.",
-                "ru": "Перевел оставшиеся значки английской часовой карты с жесткой кодировкой (NOW/PEAK/HR) на странице Heatmap, чтобы следовать настройке «webLanguage».",
-                "pt": "Traduziu os restantes crachás em inglês de hora-cartão (NOW/PEAK/HR) na página de Mapa de calor para seguir a configuração 'webLanguage'.",
-                "nl": "Vertaalde de resterende hardgecodeerde Engelse uurkaart badges (NOW/PEAK/HR) op de Heatmap pagina om de instelling te volgen.",
-                "fr": "Traduit les autres badges de cartes d'heure en anglais codés en dur (NOW/PEAK/HR) sur la page Heatmap pour suivre le réglage `webLanguage`.",
-                "it": "Tradotto i rimanenti badge carta d'ora in inglese (NOW/PEAK/HR) sulla pagina Heatmap per seguire l'impostazione `webLanguage`.",
-                "es": "Tradujo las placas restantes de tarjetas de hora en inglés (NOW/PEAK/HR) en la página Heatmap para seguir el ajuste de `webLanguage`.",
-                "pl": "Przetłumaczył pozostałe zaszyfrowane znaczniki angielskiej karty godzinowej (TERAZ / PEAK / HR) na stronie Mapa Heatmap, aby śledzić ustawienie 'webLanguage'.",
-                "uk": "На сторінці \"Тепла карта\", щоб дотримуватися налаштування `webLanguage`.",
-                "zh-cn": "在Heatmap页面上翻译了其余硬码的英语时卡徽章(NOW/PEAK/HR),以遵循“webLanguage”设置."
-            },
-            "1.0.7": {
-                "en": "Bugfix release: build output is now committed to the repository (required by the ioBroker repo-checker), added CHANGELOG_OLD.md for older changelog entries.",
-                "de": "Bugfix-Release: Build-Ausgabe wird nun im Repository versioniert (vom ioBroker-Repo-Checker gefordert), CHANGELOG_OLD.md für ältere Changelog-Einträge hinzugefügt.",
-                "ru": "Релиз с исправлениями: результат сборки теперь фиксируется в репозитории (требование repo-checker ioBroker), добавлен файл CHANGELOG_OLD.md для старых записей журнала изменений.",
-                "pt": "Versão de correção: a saída de build agora é versionada no repositório (exigido pelo verificador de repositório do ioBroker), adicionado CHANGELOG_OLD.md para entradas de changelog mais antigas.",
-                "nl": "Bugfixrelease: build-output wordt nu meegenomen in de repository (vereist door de ioBroker repo-checker), CHANGELOG_OLD.md toegevoegd voor oudere changelog-items.",
-                "fr": "Version corrective : la sortie de build est désormais versionnée dans le dépôt (requis par le vérificateur de dépôt ioBroker), ajout de CHANGELOG_OLD.md pour les anciennes entrées du changelog.",
-                "it": "Versione di correzione: l'output di build è ora incluso nel repository (richiesto dal repo-checker di ioBroker), aggiunto CHANGELOG_OLD.md per le voci di changelog precedenti.",
-                "es": "Versión de corrección: la salida de compilación ahora se incluye en el repositorio (requerido por el verificador de repositorios de ioBroker), se añadió CHANGELOG_OLD.md para entradas de changelog anteriores.",
-                "pl": "Wydanie z poprawkami: wynik kompilacji jest teraz dołączany do repozytorium (wymagane przez repo-checker ioBroker), dodano CHANGELOG_OLD.md dla starszych wpisów dziennika zmian.",
-                "uk": "Реліз з виправленнями: результат збірки тепер фіксується в репозиторії (вимога repo-checker ioBroker), додано файл CHANGELOG_OLD.md для старих записів журналу змін.",
-                "zh-cn": "错误修复版本：构建输出现已提交到代码仓库(ioBroker 仓库检查器要求)，新增 CHANGELOG_OLD.md 用于存放旧版更新日志。"
-            },
-            "1.0.6": {
-                "en": "Bugfix release: removed invalid io-package.json schema property, translated README.md to English (required by ioBroker policy), removed the last plain setTimeout()-based fallback in favor of mandatory adapter-managed delay().",
-                "de": "Bugfix-Release: ungültige io-package.json Schema-Eigenschaft entfernt, README.md ins Englische übersetzt (von der ioBroker-Richtlinie gefordert), letzten einfachen setTimeout()-Fallback zugunsten des verpflichtenden adapterverwalteten delay() entfernt.",
-                "ru": "Релиз с исправлениями: удалено недопустимое свойство схемы io-package.json, README.md переведён на английский (требование политики ioBroker), удалён последний резервный вариант на основе простого setTimeout() в пользу обязательного delay(), управляемого адаптером.",
-                "pt": "Versão de correção: removida propriedade de esquema inválida em io-package.json, README.md traduzido para o inglês (exigido pela política do ioBroker), removido o último fallback baseado em setTimeout() simples em favor do delay() obrigatório gerenciado pelo adaptador.",
-                "nl": "Bugfixrelease: ongeldige io-package.json schema-eigenschap verwijderd, README.md vertaald naar het Engels (vereist door het ioBroker-beleid), laatste gewone setTimeout()-fallback verwijderd ten gunste van de verplichte, door de adapter beheerde delay().",
-                "fr": "Version corrective : suppression d'une propriété de schéma invalide dans io-package.json, traduction du README.md en anglais (requis par la politique ioBroker), suppression du dernier repli basé sur un setTimeout() simple au profit du delay() obligatoire géré par l'adaptateur.",
-                "it": "Versione di correzione: rimossa una proprietà di schema non valida in io-package.json, tradotto il README.md in inglese (richiesto dalla policy ioBroker), rimosso l'ultimo fallback basato su setTimeout() semplice a favore del delay() obbligatorio gestito dall'adapter.",
-                "es": "Versión de corrección: se eliminó una propiedad de esquema inválida en io-package.json, se tradujo README.md al inglés (requerido por la política de ioBroker), se eliminó el último respaldo basado en setTimeout() simple en favor del delay() obligatorio gestionado por el adaptador.",
-                "pl": "Wydanie z poprawkami: usunięto nieprawidłową właściwość schematu io-package.json, przetłumaczono README.md na angielski (wymagane przez politykę ioBroker), usunięto ostatni prosty fallback oparty na setTimeout() na rzecz obowiązkowego delay() zarządzanego przez adapter.",
-                "uk": "Реліз з виправленнями: видалено недійсну властивість схеми io-package.json, README.md перекладено англійською (вимога політики ioBroker), видалено останній резервний варіант на основі простого setTimeout() на користь обов'язкового delay(), керованого адаптером.",
-                "zh-cn": "错误修复版本：移除了无效的 io-package.json 模式属性，将 README.md 翻译为英文(ioBroker 政策要求)，移除了最后一个基于普通 setTimeout() 的回退方案，改用强制的、由适配器管理的 delay()。"
-            },
-            "1.0.5": {
-                "en": "Maintenance release: cleaned up devDependencies, fixed io-package.json schema issues, updated admin/release-script dependency requirements, replaced plain setTimeout with adapter-managed timers, removed obsolete backup files.",
-                "de": "Wartungs-Release: devDependencies bereinigt, io-package.json Schema-Fehler behoben, Admin-/Release-Script-Abhängigkeiten aktualisiert, einfache setTimeout-Aufrufe durch adapter-verwaltete Timer ersetzt, veraltete Backup-Dateien entfernt.",
-                "ru": "Технический релиз: очищены devDependencies, исправлены проблемы со схемой io-package.json, обновлены требования к зависимостям admin/release-script, обычный setTimeout заменён на таймеры, управляемые адаптером, удалены устаревшие резервные файлы.",
-                "pt": "Versão de manutenção: dependências de desenvolvimento (devDependencies) limpas, problemas de esquema em io-package.json corrigidos, requisitos de dependência do admin/release-script atualizados, setTimeout simples substituído por temporizadores gerenciados pelo adaptador, arquivos de backup obsoletos removidos.",
-                "nl": "Onderhoudsrelease: devDependencies opgeschoond, io-package.json schemaproblemen opgelost, admin/release-script afhankelijkheidsvereisten bijgewerkt, gewone setTimeout vervangen door adapter-beheerde timers, verouderde back-upbestanden verwijderd.",
-                "fr": "Version de maintenance : nettoyage des devDependencies, correction du schéma io-package.json, mise à jour des dépendances admin/release-script, remplacement des setTimeout simples par des timers gérés par l'adaptateur, suppression des fichiers de sauvegarde obsolètes.",
-                "it": "Versione di manutenzione: pulizia delle devDependencies, risolti problemi di schema in io-package.json, aggiornati i requisiti di dipendenza di admin/release-script, sostituito il semplice setTimeout con timer gestiti dall'adapter, rimossi i file di backup obsoleti.",
-                "es": "Versión de mantenimiento: se limpiaron las devDependencies, se corrigieron problemas de esquema en io-package.json, se actualizaron los requisitos de dependencia de admin/release-script, se reemplazó el setTimeout simple por temporizadores gestionados por el adaptador, se eliminaron archivos de respaldo obsoletos.",
-                "pl": "Wydanie konserwacyjne: uporządkowano devDependencies, naprawiono problemy ze schematem io-package.json, zaktualizowano wymagania zależności admin/release-script, zwykły setTimeout zastąpiono timerami zarządzanymi przez adapter, usunięto przestarzałe pliki kopii zapasowych.",
-                "uk": "Технічний реліз: очищено devDependencies, виправлено проблеми зі схемою io-package.json, оновлено вимоги до залежностей admin/release-script, звичайний setTimeout замінено на таймери, керовані адаптером, видалено застарілі резервні файли.",
-                "zh-cn": "维护版本：清理了 devDependencies，修复了 io-package.json 模式问题，更新了 admin/release-script 依赖要求，将普通 setTimeout 替换为适配器管理的定时器，删除了过时的备份文件。"
-            }
-        },
-        "titleLang": {
-            "en": "JetFrame",
-            "de": "JetFrame",
-            "ru": "ПолетСтена",
-            "pt": "Parede de voo",
-            "nl": "VluchtWall",
-            "fr": "Mur de Vol",
-            "it": "JetFrame",
-            "es": "Muro de vuelo",
-            "pl": "Ściana lotu",
-            "uk": "JetFrame",
-            "zh-cn": "飞行墙"
-        },
-        "desc": {
-            "en": "Flight tracking and visualization for window-based aircraft detection",
-            "de": "Flugverfolgung und -visualisierung zur fensterbasierten Flugzeugerkennung",
-            "ru": "Отслеживание полета и визуализация для обнаружения самолетов через окно",
-            "pt": "Rastreamento e visualização de voo para detecção de aeronaves baseada em janela",
-            "nl": "Vluchttracking en -visualisatie voor raamgebaseerde vliegtuigdetectie",
-            "fr": "Suivi et visualisation des vols pour la détection des avions par fenêtre",
-            "it": "Tracciamento e visualizzazione del volo per il rilevamento degli aerei basato su finestre",
-            "es": "Seguimiento y visualización de vuelos para la detección de aeronaves mediante ventanas",
-            "pl": "Śledzenie lotu i wizualizacja do wykrywania samolotów za pomocą okien",
-            "uk": "Відстеження польоту та візуалізація для виявлення літака через вікно",
-            "zh-cn": "基于窗口的飞机检测的飞行跟踪和可视化"
-        },
-        "authors": [
-            "backfisch88 <h@h.de>"
-        ],
-        "keywords": [
-            "flight",
-            "adsb",
-            "aircraft",
-            "tracking"
-        ],
-        "licenseInformation": {
-            "type": "free",
-            "license": "MIT"
-        },
-        "platform": "Javascript/Node.js",
-        "icon": "jetframe.png",
-        "enabled": true,
-        "extIcon": "https://raw.githubusercontent.com/backfisch88/ioBroker.jetframe/main/admin/jetframe.png",
-        "readme": "https://github.com/backfisch88/ioBroker.jetframe/blob/main/README.md",
-        "loglevel": "info",
-        "tier": 3,
-        "mode": "daemon",
-        "type": "visualization",
-        "compact": true,
-        "connectionType": "cloud",
-        "dataSource": "poll",
-        "adminUI": {
-            "config": "materialize"
-        },
-        "dependencies": [
-            {
-                "js-controller": ">=6.0.11"
-            }
-        ],
-        "globalDependencies": [
-            {
-                "admin": ">=7.6.20"
-            }
-        ]
+  "common": {
+    "name": "jetframe",
+    "version": "2.0.2",
+    "news": {
+      "2.0.2": {
+        "en": "Removed: PDF export of the gallery.",
+        "de": "Entfernt: PDF-Export der Galerie.",
+        "ru": "Удалено: экспорт галереи в PDF.",
+        "pt": "Removido: exportação da galeria em PDF.",
+        "nl": "Verwijderd: PDF-export van de galerij.",
+        "fr": "Supprimé : export PDF de la galerie.",
+        "it": "Rimosso: esportazione PDF della galleria.",
+        "es": "Eliminado: exportación de la galería a PDF.",
+        "pl": "Usunięto: eksport galerii do PDF.",
+        "uk": "Видалено: експорт галереї у PDF.",
+        "zh-cn": "已移除：图库的 PDF 导出。"
+      },
+      "2.0.1": {
+        "en": "Fixed: airline tails, liveries and gear images were missing in version 2.0.0.",
+        "de": "Behoben: Airline-Leitwerke, Liveries und Fahrwerk-Bilder fehlten in Version 2.0.0.",
+        "ru": "Исправлено: в версии 2.0.0 отсутствовали хвосты авиакомпаний, ливреи и изображения шасси.",
+        "pt": "Corrigido: as deriva das companhias, as pinturas e as imagens do trem de pouso faltavam na versão 2.0.0.",
+        "nl": "Opgelost: staartvinnen van maatschappijen, livreien en landingsgestelafbeeldingen ontbraken in versie 2.0.0.",
+        "fr": "Corrigé : les dérives des compagnies, les livrées et les images du train d'atterrissage manquaient dans la version 2.0.0.",
+        "it": "Corretto: le derive delle compagnie, le livree e le immagini del carrello mancavano nella versione 2.0.0.",
+        "es": "Corregido: faltaban las derivas de las aerolíneas, las libreas y las imágenes del tren de aterrizaje en la versión 2.0.0.",
+        "pl": "Naprawiono: w wersji 2.0.0 brakowało stateczników linii, malowań i obrazów podwozia.",
+        "uk": "Виправлено: у версії 2.0.0 бракувало хвостів авіакомпаній, лівреї та зображень шасі.",
+        "zh-cn": "已修复：2.0.0 版本缺少航空公司垂尾、涂装和起落架图片。"
+      },
+      "2.0.0": {
+        "en": "Complete redesign: aircraft are drawn as side-view models in the airline's livery instead of photos, new gallery, sky on all pages follows sun and weather (clouds, rain, snow, fog), wing vapour on approach, adsb.lol route fallback. Flightradar24 and Flightera scraping and photo downloads removed.",
+        "de": "Komplettes Redesign: Flugzeuge als Seitenansicht-Modelle in der Livery der Airline statt Fotos, neue Galerie, Himmel auf allen Seiten nach Sonnenstand und Wetter (Wolken, Regen, Schnee, Nebel), Dampf an den Flügeln im Landeanflug, adsb.lol als Routen-Fallback. Flightradar24- und Flightera-Abfragen sowie Foto-Downloads entfernt.",
+        "ru": "Полный редизайн: самолёты в боковой проекции в ливрее авиакомпании вместо фотографий, новая галерея, небо на всех страницах зависит от солнца и погоды (облака, дождь, снег, туман), конденсат на крыльях при заходе на посадку, резервный источник маршрутов adsb.lol. Удалены парсинг Flightradar24 и Flightera и загрузка фотографий.",
+        "pt": "Redesign completo: aeronaves em vista lateral com a pintura da companhia em vez de fotos, nova galeria, céu em todas as páginas conforme sol e tempo (nuvens, chuva, neve, nevoeiro), vapor nas asas na aproximação, adsb.lol como alternativa de rotas. Removidos o scraping do Flightradar24 e do Flightera e o download de fotos.",
+        "nl": "Volledig nieuw ontwerp: vliegtuigen in zijaanzicht in de livrei van de maatschappij in plaats van foto's, nieuwe galerij, lucht op alle pagina's volgt zon en weer (wolken, regen, sneeuw, mist), damp aan de vleugels bij de nadering, adsb.lol als terugvaloptie voor routes. Scraping van Flightradar24 en Flightera en het downloaden van foto's zijn verwijderd.",
+        "fr": "Refonte complète : avions en vue latérale aux couleurs de la compagnie au lieu de photos, nouvelle galerie, ciel de toutes les pages selon le soleil et la météo (nuages, pluie, neige, brouillard), vapeur sur les ailes à l'approche, adsb.lol en secours pour les routes. Scraping de Flightradar24 et Flightera et téléchargement de photos supprimés.",
+        "it": "Redesign completo: aerei in vista laterale con la livrea della compagnia invece delle foto, nuova galleria, cielo su tutte le pagine in base a sole e meteo (nuvole, pioggia, neve, nebbia), vapore sulle ali in avvicinamento, adsb.lol come alternativa per le rotte. Rimossi lo scraping di Flightradar24 e Flightera e il download delle foto.",
+        "es": "Rediseño completo: aviones en vista lateral con la librea de la aerolínea en lugar de fotos, nueva galería, cielo en todas las páginas según sol y tiempo (nubes, lluvia, nieve, niebla), vapor en las alas en la aproximación, adsb.lol como alternativa para rutas. Eliminados el scraping de Flightradar24 y Flightera y la descarga de fotos.",
+        "pl": "Całkowity redesign: samoloty w widoku z boku w malowaniu linii zamiast zdjęć, nowa galeria, niebo na wszystkich stronach zależy od słońca i pogody (chmury, deszcz, śnieg, mgła), para na skrzydłach podczas podejścia, adsb.lol jako zapasowe źródło tras. Usunięto scraping Flightradar24 i Flightera oraz pobieranie zdjęć.",
+        "uk": "Повний редизайн: літаки в боковій проєкції в лівреї авіакомпанії замість фотографій, нова галерея, небо на всіх сторінках залежить від сонця та погоди (хмари, дощ, сніг, туман), пара на крилах під час заходу на посадку, резервне джерело маршрутів adsb.lol. Видалено парсинг Flightradar24 і Flightera та завантаження фотографій.",
+        "zh-cn": "全新设计：飞机以航空公司涂装的侧视模型绘制，取代照片；新图库；所有页面的天空随太阳和天气变化（云、雨、雪、雾）；进近时机翼水汽效果；adsb.lol 作为航线备用来源。已移除对 Flightradar24 和 Flightera 的抓取以及照片下载。"
+      },
+      "1.3.3": {
+        "en": "Fixed a flicker regression on the Statistics page (Yesterday/Top Airlines/Top Routes panels) caused by two competing DOM-update mechanisms; unified into a single, race-free update path. Reduced daily history to 5 entries and expanded alltime airline/route rankings to top 10 with column-fill layout. Fixed intermittent mouse-wheel scrolling on the Heatmap hour scroller (scroll-snap was fighting small wheel deltas).",
+        "de": "Ein durch zwei konkurrierende DOM-Aktualisierungsmechanismen verursachter Flackerfehler auf der Statistikseite (Panels „Gestern“, „Top-Airlines“ und „Top-Strecken“) wurde behoben; die Aktualisierung erfolgt nun über einen einzigen, konfliktfreien Mechanismus. Die tägliche Historie wurde auf 5 Einträge reduziert und die Gesamtrangliste der Airlines/Strecken auf die Top 10 mit spaltenweiser Darstellung erweitert. Ein zeitweiliges Scrollen mit dem Mausrad im Stunden-Scroller der Heatmap wurde behoben (die Scroll-Snap-Funktion hatte Probleme mit kleinen Mausrad-Änderungen).",
+        "ru": "Исправлена ошибка мерцания на странице статистики (панели «Вчера/Лучшие авиакомпании/Лучшие маршруты»), вызванная двумя конкурирующими механизмами обновления DOM; теперь используется единый путь обновления без конфликтов. Ежедневная история сокращена до 5 записей, а рейтинг авиакомпаний/маршрутов за все время расширен до 10 лучших с использованием макета с заполнением столбцов. Исправлена периодическая ошибка прокрутки колесиком мыши на почасовом скроллере тепловой карты (привязка к колесику мыши конфликтовала с небольшими изменениями, вызванными прокруткой колесиком).",
+        "pt": "Corrigida uma regressão de cintilação na página de Estatísticas (painéis Ontem/Principais Companhias Aéreas/Principais Rotas) causada por dois mecanismos de atualização do DOM concorrentes; unificados em um único caminho de atualização sem conflitos. Reduzido o histórico diário para 5 entradas e expandido o ranking geral de companhias aéreas/rotas para o top 10 com layout de preenchimento de coluna. Corrigido o problema de rolagem intermitente com a roda do mouse no mapa de calor (o ajuste de rolagem estava em conflito com pequenas variações na rolagem).",
+        "nl": "Een flikkerprobleem op de statistiekenpagina (panelen Gisteren/Top luchtvaartmaatschappijen/Toproutes) dat werd veroorzaakt door twee concurrerende DOM-updateprocessen is verholpen; deze zijn samengevoegd tot één enkel, racevrij updatepad. De dagelijkse geschiedenis is teruggebracht tot 5 items en de ranglijst van luchtvaartmaatschappijen/routes aller tijden is uitgebreid naar de top 10 met een kolomvullende lay-out. Het probleem met het af en toe scrollen met het muiswiel in de urenweergave van de heatmap is verholpen (scroll-snap werkte niet goed bij kleine wielbewegingen).",
+        "fr": "Correction d'un problème de scintillement sur la page Statistiques (panneaux Hier/Meilleures compagnies aériennes/Meilleures routes) dû à la présence de deux mécanismes de mise à jour DOM concurrents ; unifié en un seul chemin de mise à jour sans conflit. Réduction de l'historique quotidien à 5 entrées et extension du classement historique des compagnies aériennes/routes aux 10 premières avec un affichage en colonnes. Correction d'un problème de défilement intermittent à la molette de la souris sur le défilement horaire de la carte thermique (le défilement par alignement était perturbé par de petits écarts de molette).",
+        "it": "Risolto un problema di sfarfallio nella pagina Statistiche (pannelli Ieri/Compagnie principali/Rotte principali) causato da due meccanismi di aggiornamento del DOM in conflitto; unificati in un unico percorso di aggiornamento senza conflitti. Ridotta la cronologia giornaliera a 5 voci e ampliata la classifica di sempre delle compagnie aeree/rotte alle prime 10 con layout a colonne. Risolto il problema di scorrimento intermittente della rotellina del mouse nello scorrimento orario della mappa di calore (lo scorrimento con aggancio era in conflitto con piccole variazioni della rotellina).",
+        "es": "Se corrigió un problema de parpadeo en la página de Estadísticas (paneles Ayer/Aerolíneas principales/Rutas principales) causado por dos mecanismos de actualización del DOM que competían entre sí; se unificó en una única ruta de actualización sin conflictos. Se redujo el historial diario a 5 entradas y se ampliaron las clasificaciones históricas de aerolíneas y rutas a las 10 primeras con un diseño de relleno de columnas. Se corrigió el desplazamiento intermitente de la rueda del ratón en el desplazamiento horario del mapa de calor (el ajuste de desplazamiento interfería con pequeños cambios en la rueda).",
+        "pl": "Naprawiono regresję migotania na stronie Statystyki (panele Wczoraj/Najlepsze linie lotnicze/Najlepsze trasy) spowodowaną dwoma konkurującymi mechanizmami aktualizacji DOM; połączono je w jedną, bezwyścigową ścieżkę aktualizacji. Zredukowano historię dzienną do 5 wpisów i rozszerzono rankingi linii lotniczych/tras wszech czasów do 10 najlepszych z układem wypełniania kolumn. Naprawiono przerywane przewijanie kółkiem myszy w przewijaczu godzinowym mapy cieplnej (przeciąganie za pomocą kółka myszy kolidowało z małymi różnicami między kółkami).",
+        "uk": "Виправлено регресію мерехтіння на сторінці Статистики (панелі Вчора/Найкращі авіакомпанії/Найкращі маршрути), спричинену двома конкуруючими механізмами оновлення DOM; об'єднано в єдиний шлях оновлення без перегонів. Зменшено щоденну історію до 5 записів та розширено рейтинг авіакомпаній/маршрутів за весь час до топ-10 із заповненням стовпців. Виправлено періодичне прокручування колесом миші на годинному скролері теплової карти (прив'язка прокручування боролася з невеликими дельтами колеса).",
+        "zh-cn": "修复了统计页面（“昨日”、“热门航空公司”和“热门航线”面板）因两种相互冲突的 DOM 更新机制导致的闪烁问题；现已合并为单一的、无冲突的更新路径。每日历史记录减少至 5 条，并将航空公司/航线历史排名扩展至前 10 名，采用列填充布局。修复了热力图小时滚动条的间歇性鼠标滚轮滚动问题（滚动捕捉功能与较小的滚轮滚动距离冲突）。"
+      },
+      "1.3.2": {
+        "en": "Translated the remaining hardcoded English hour-card badges (NOW/PEAK/HR) on the Heatmap page to follow the `webLanguage` setting.",
+        "de": "Übersetzte die verbleibenden hartcodierten englischen Stundenkartenabzeichen (NOW/PEAK/HR) auf der Heatmap-Seite, um der Einstellung \"webLanguage\" zu folgen.",
+        "ru": "Перевел оставшиеся значки английской часовой карты с жесткой кодировкой (NOW/PEAK/HR) на странице Heatmap, чтобы следовать настройке «webLanguage».",
+        "pt": "Traduziu os restantes crachás em inglês de hora-cartão (NOW/PEAK/HR) na página de Mapa de calor para seguir a configuração 'webLanguage'.",
+        "nl": "Vertaalde de resterende hardgecodeerde Engelse uurkaart badges (NOW/PEAK/HR) op de Heatmap pagina om de instelling te volgen.",
+        "fr": "Traduit les autres badges de cartes d'heure en anglais codés en dur (NOW/PEAK/HR) sur la page Heatmap pour suivre le réglage `webLanguage`.",
+        "it": "Tradotto i rimanenti badge carta d'ora in inglese (NOW/PEAK/HR) sulla pagina Heatmap per seguire l'impostazione `webLanguage`.",
+        "es": "Tradujo las placas restantes de tarjetas de hora en inglés (NOW/PEAK/HR) en la página Heatmap para seguir el ajuste de `webLanguage`.",
+        "pl": "Przetłumaczył pozostałe zaszyfrowane znaczniki angielskiej karty godzinowej (TERAZ / PEAK / HR) na stronie Mapa Heatmap, aby śledzić ustawienie 'webLanguage'.",
+        "uk": "На сторінці \"Тепла карта\", щоб дотримуватися налаштування `webLanguage`.",
+        "zh-cn": "在Heatmap页面上翻译了其余硬码的英语时卡徽章(NOW/PEAK/HR),以遵循“webLanguage”设置."
+      },
+      "1.0.7": {
+        "en": "Bugfix release: build output is now committed to the repository (required by the ioBroker repo-checker), added CHANGELOG_OLD.md for older changelog entries.",
+        "de": "Bugfix-Release: Build-Ausgabe wird nun im Repository versioniert (vom ioBroker-Repo-Checker gefordert), CHANGELOG_OLD.md für ältere Changelog-Einträge hinzugefügt.",
+        "ru": "Релиз с исправлениями: результат сборки теперь фиксируется в репозитории (требование repo-checker ioBroker), добавлен файл CHANGELOG_OLD.md для старых записей журнала изменений.",
+        "pt": "Versão de correção: a saída de build agora é versionada no repositório (exigido pelo verificador de repositório do ioBroker), adicionado CHANGELOG_OLD.md para entradas de changelog mais antigas.",
+        "nl": "Bugfixrelease: build-output wordt nu meegenomen in de repository (vereist door de ioBroker repo-checker), CHANGELOG_OLD.md toegevoegd voor oudere changelog-items.",
+        "fr": "Version corrective : la sortie de build est désormais versionnée dans le dépôt (requis par le vérificateur de dépôt ioBroker), ajout de CHANGELOG_OLD.md pour les anciennes entrées du changelog.",
+        "it": "Versione di correzione: l'output di build è ora incluso nel repository (richiesto dal repo-checker di ioBroker), aggiunto CHANGELOG_OLD.md per le voci di changelog precedenti.",
+        "es": "Versión de corrección: la salida de compilación ahora se incluye en el repositorio (requerido por el verificador de repositorios de ioBroker), se añadió CHANGELOG_OLD.md para entradas de changelog anteriores.",
+        "pl": "Wydanie z poprawkami: wynik kompilacji jest teraz dołączany do repozytorium (wymagane przez repo-checker ioBroker), dodano CHANGELOG_OLD.md dla starszych wpisów dziennika zmian.",
+        "uk": "Реліз з виправленнями: результат збірки тепер фіксується в репозиторії (вимога repo-checker ioBroker), додано файл CHANGELOG_OLD.md для старих записів журналу змін.",
+        "zh-cn": "错误修复版本：构建输出现已提交到代码仓库(ioBroker 仓库检查器要求)，新增 CHANGELOG_OLD.md 用于存放旧版更新日志。"
+      },
+      "1.0.6": {
+        "en": "Bugfix release: removed invalid io-package.json schema property, translated README.md to English (required by ioBroker policy), removed the last plain setTimeout()-based fallback in favor of mandatory adapter-managed delay().",
+        "de": "Bugfix-Release: ungültige io-package.json Schema-Eigenschaft entfernt, README.md ins Englische übersetzt (von der ioBroker-Richtlinie gefordert), letzten einfachen setTimeout()-Fallback zugunsten des verpflichtenden adapterverwalteten delay() entfernt.",
+        "ru": "Релиз с исправлениями: удалено недопустимое свойство схемы io-package.json, README.md переведён на английский (требование политики ioBroker), удалён последний резервный вариант на основе простого setTimeout() в пользу обязательного delay(), управляемого адаптером.",
+        "pt": "Versão de correção: removida propriedade de esquema inválida em io-package.json, README.md traduzido para o inglês (exigido pela política do ioBroker), removido o último fallback baseado em setTimeout() simples em favor do delay() obrigatório gerenciado pelo adaptador.",
+        "nl": "Bugfixrelease: ongeldige io-package.json schema-eigenschap verwijderd, README.md vertaald naar het Engels (vereist door het ioBroker-beleid), laatste gewone setTimeout()-fallback verwijderd ten gunste van de verplichte, door de adapter beheerde delay().",
+        "fr": "Version corrective : suppression d'une propriété de schéma invalide dans io-package.json, traduction du README.md en anglais (requis par la politique ioBroker), suppression du dernier repli basé sur un setTimeout() simple au profit du delay() obligatoire géré par l'adaptateur.",
+        "it": "Versione di correzione: rimossa una proprietà di schema non valida in io-package.json, tradotto il README.md in inglese (richiesto dalla policy ioBroker), rimosso l'ultimo fallback basato su setTimeout() semplice a favore del delay() obbligatorio gestito dall'adapter.",
+        "es": "Versión de corrección: se eliminó una propiedad de esquema inválida en io-package.json, se tradujo README.md al inglés (requerido por la política de ioBroker), se eliminó el último respaldo basado en setTimeout() simple en favor del delay() obligatorio gestionado por el adaptador.",
+        "pl": "Wydanie z poprawkami: usunięto nieprawidłową właściwość schematu io-package.json, przetłumaczono README.md na angielski (wymagane przez politykę ioBroker), usunięto ostatni prosty fallback oparty na setTimeout() na rzecz obowiązkowego delay() zarządzanego przez adapter.",
+        "uk": "Реліз з виправленнями: видалено недійсну властивість схеми io-package.json, README.md перекладено англійською (вимога політики ioBroker), видалено останній резервний варіант на основі простого setTimeout() на користь обов'язкового delay(), керованого адаптером.",
+        "zh-cn": "错误修复版本：移除了无效的 io-package.json 模式属性，将 README.md 翻译为英文(ioBroker 政策要求)，移除了最后一个基于普通 setTimeout() 的回退方案，改用强制的、由适配器管理的 delay()。"
+      }
     },
-    "native": {
-        "enabled": true,
-        "airportIata": "FRA",
-        "airportName": "Frankfurt",
-        "airportLat": 50.035686,
-        "airportLon": 8.562813,
-        "homeLat": 50.08637,
-        "homeLon": 8.69163,
-        "windowBearingDeg": 184,
-        "windowFovDeg": 120,
-        "maxHomeDistanceNm": 3.5,
-        "radiusNm": 15,
-        "minAltitudeFt": 1000,
-        "maxAltitudeFt": 5000,
-        "autoRunwayTrackToleranceDeg": 65,
-        "minClimbRate": 60,
-        "minSinkRate": -60,
-        "searchPollSeconds": 20,
-        "livePollSeconds": 5,
-        "liveMaxSeconds": 120,
-        "overflightEnabled": false,
-        "overflightMaxDistanceNm": 1.2,
-        "overflightMinAltitudeFt": 4000,
-        "overflightMaxAltitudeFt": 45000,
-        "speechMode": "browser",
-        "speechTemplate": "{modeSpeechText}: {airlineName} {bestCallsign} {routeDirectionText} {routeOtherAirport} in {altitudeFt} ft. {windowPositionSpeechText}.",
-        "overflightRequiresWindow": false,
-        "overflightOnly": false,
-        "simpleApiHost": "",
-        "simpleApiPort": 8087,
-        "visualSource": "current",
-        "webPort": 8189,
-        "webLanguage": "auto",
-        "adsbCustomUrl": "",
-        "priorityEnabled": true,
-        "prioritySpecialLivery": true,
-        "priorityAircraftSize": true,
-        "priorityMilitaryGov": true,
-        "emergencyPriorityEnabled": true,
-        "emergencySquawk7500": true,
-        "emergencySquawk7600": true,
-        "emergencySquawk7700": true
+    "titleLang": {
+      "en": "JetFrame",
+      "de": "JetFrame",
+      "ru": "ПолетСтена",
+      "pt": "Parede de voo",
+      "nl": "VluchtWall",
+      "fr": "Mur de Vol",
+      "it": "JetFrame",
+      "es": "Muro de vuelo",
+      "pl": "Ściana lotu",
+      "uk": "JetFrame",
+      "zh-cn": "飞行墙"
     },
-    "objects": [],
-    "instanceObjects": []
+    "desc": {
+      "en": "Flight tracking and visualization for window-based aircraft detection",
+      "de": "Flugverfolgung und -visualisierung zur fensterbasierten Flugzeugerkennung",
+      "ru": "Отслеживание полета и визуализация для обнаружения самолетов через окно",
+      "pt": "Rastreamento e visualização de voo para detecção de aeronaves baseada em janela",
+      "nl": "Vluchttracking en -visualisatie voor raamgebaseerde vliegtuigdetectie",
+      "fr": "Suivi et visualisation des vols pour la détection des avions par fenêtre",
+      "it": "Tracciamento e visualizzazione del volo per il rilevamento degli aerei basato su finestre",
+      "es": "Seguimiento y visualización de vuelos para la detección de aeronaves mediante ventanas",
+      "pl": "Śledzenie lotu i wizualizacja do wykrywania samolotów za pomocą okien",
+      "uk": "Відстеження польоту та візуалізація для виявлення літака через вікно",
+      "zh-cn": "基于窗口的飞机检测的飞行跟踪和可视化"
+    },
+    "authors": [
+      "backfisch88 <h@h.de>"
+    ],
+    "keywords": [
+      "flight",
+      "adsb",
+      "aircraft",
+      "tracking"
+    ],
+    "licenseInformation": {
+      "type": "free",
+      "license": "MIT"
+    },
+    "platform": "Javascript/Node.js",
+    "icon": "jetframe.png",
+    "enabled": true,
+    "extIcon": "https://raw.githubusercontent.com/backfisch88/ioBroker.jetframe/main/admin/jetframe.png",
+    "readme": "https://github.com/backfisch88/ioBroker.jetframe/blob/main/README.md",
+    "loglevel": "info",
+    "tier": 3,
+    "mode": "daemon",
+    "type": "visualization",
+    "compact": true,
+    "connectionType": "cloud",
+    "dataSource": "poll",
+    "adminUI": {
+      "config": "materialize"
+    },
+    "dependencies": [
+      {
+        "js-controller": ">=6.0.11"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=7.6.20"
+      }
+    ]
+  },
+  "native": {
+    "enabled": true,
+    "airportIata": "FRA",
+    "airportName": "Frankfurt",
+    "airportLat": 50.035686,
+    "airportLon": 8.562813,
+    "homeLat": 50.08637,
+    "homeLon": 8.69163,
+    "windowBearingDeg": 184,
+    "windowFovDeg": 120,
+    "maxHomeDistanceNm": 3.5,
+    "radiusNm": 15,
+    "minAltitudeFt": 1000,
+    "maxAltitudeFt": 5000,
+    "autoRunwayTrackToleranceDeg": 65,
+    "minClimbRate": 60,
+    "minSinkRate": -60,
+    "searchPollSeconds": 20,
+    "livePollSeconds": 5,
+    "liveMaxSeconds": 120,
+    "overflightEnabled": false,
+    "overflightMaxDistanceNm": 1.2,
+    "overflightMinAltitudeFt": 4000,
+    "overflightMaxAltitudeFt": 45000,
+    "speechMode": "browser",
+    "speechTemplate": "{modeSpeechText}: {airlineName} {bestCallsign} {routeDirectionText} {routeOtherAirport} in {altitudeFt} ft. {windowPositionSpeechText}.",
+    "overflightRequiresWindow": false,
+    "overflightOnly": false,
+    "simpleApiHost": "",
+    "simpleApiPort": 8087,
+    "visualSource": "current",
+    "webPort": 8189,
+    "webLanguage": "auto",
+    "adsbCustomUrl": "",
+    "priorityEnabled": true,
+    "prioritySpecialLivery": true,
+    "priorityAircraftSize": true,
+    "priorityMilitaryGov": true,
+    "emergencyPriorityEnabled": true,
+    "emergencySquawk7500": true,
+    "emergencySquawk7600": true,
+    "emergencySquawk7700": true
+  },
+  "objects": [],
+  "instanceObjects": []
 }
