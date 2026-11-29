@@ -1,9 +1,9 @@
 {
   "common": {
     "name": "jetframe",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "news": {
-      "NEXT": {
+      "2.0.1": {
         "en": "Fixed: airline tails, liveries and gear images were missing in version 2.0.0.",
         "de": "Behoben: Airline-Leitwerke, Liveries und Fahrwerk-Bilder fehlten in Version 2.0.0.",
         "ru": "Исправлено: в версии 2.0.0 отсутствовали хвосты авиакомпаний, ливреи и изображения шасси.",
@@ -93,19 +93,6 @@
         "pl": "Wydanie konserwacyjne: uporządkowano devDependencies, naprawiono problemy ze schematem io-package.json, zaktualizowano wymagania zależności admin/release-script, zwykły setTimeout zastąpiono timerami zarządzanymi przez adapter, usunięto przestarzałe pliki kopii zapasowych.",
         "uk": "Технічний реліз: очищено devDependencies, виправлено проблеми зі схемою io-package.json, оновлено вимоги до залежностей admin/release-script, звичайний setTimeout замінено на таймери, керовані адаптером, видалено застарілі резервні файли.",
         "zh-cn": "维护版本：清理了 devDependencies，修复了 io-package.json 模式问题，更新了 admin/release-script 依赖要求，将普通 setTimeout 替换为适配器管理的定时器，删除了过时的备份文件。"
-      },
-      "1.0.0": {
-        "en": "Version 1.0.0 – Complete redesign of the web UI (glassmorphism, fully responsive for iPhone, iPad and desktop), improved ADS-B fallback system, new flight statistics with heatmap, heavy aircraft and special livery tracking, cleaner TypeScript codebase.",
-        "de": "Version 1.0.0 – Komplett neues Web-UI (Glassmorphism, vollständig responsiv für iPhone, iPad und Desktop), verbessertes ADS-B Fallback-System, neue Flugstatistiken mit Heatmap, Heavy-Aircraft- und Special-Livery-Tracking, sauberere TypeScript-Codebasis.",
-        "ru": "Версия 1.0.0 – Полностью переработанный веб-интерфейс (глассморфизм, полностью адаптивный для iPhone, iPad и настольных компьютеров), улучшенная резервная система ADS-B, новая статистика полётов с тепловой картой, отслеживание тяжёлых самолётов и специальных окрасок, более чистая кодовая база TypeScript.",
-        "pt": "Versão 1.0.0 – Redesenho completo da interface web (glassmorphism, totalmente responsiva para iPhone, iPad e desktop), sistema de fallback ADS-B aprimorado, novas estatísticas de voo com mapa de calor, rastreamento de aeronaves pesadas e pinturas especiais, base de código TypeScript mais limpa.",
-        "nl": "Versie 1.0.0 – Volledig herontwerp van de web-UI (glassmorphism, volledig responsive voor iPhone, iPad en desktop), verbeterd ADS-B fallbacksysteem, nieuwe vluchtstatistieken met heatmap, tracking van zware vliegtuigen en speciale livery's, opgeschoonde TypeScript-codebase.",
-        "fr": "Version 1.0.0 – Refonte complète de l'interface web (glassmorphism, entièrement responsive pour iPhone, iPad et ordinateur), système de secours ADS-B amélioré, nouvelles statistiques de vol avec carte thermique, suivi des gros-porteurs et des livrées spéciales, base de code TypeScript plus propre.",
-        "it": "Versione 1.0.0 – Ridisegno completo dell'interfaccia web (glassmorphism, completamente responsive per iPhone, iPad e desktop), sistema di fallback ADS-B migliorato, nuove statistiche di volo con mappa di calore, tracciamento di aeromobili pesanti e livree speciali, codice TypeScript più pulito.",
-        "es": "Versión 1.0.0 – Rediseño completo de la interfaz web (glassmorphism, totalmente responsive para iPhone, iPad y escritorio), sistema de respaldo ADS-B mejorado, nuevas estadísticas de vuelo con mapa de calor, seguimiento de aeronaves pesadas y libreas especiales, base de código TypeScript más limpia.",
-        "pl": "Wersja 1.0.0 – Całkowicie nowy interfejs webowy (glassmorphism, w pełni responsywny na iPhone, iPad i komputery), ulepszony system awaryjny ADS-B, nowe statystyki lotów z mapą cieplną, śledzenie ciężkich samolotów i specjalnych malowań, czystszy kod TypeScript.",
-        "uk": "Версія 1.0.0 – Повністю оновлений веб-інтерфейс (glassmorphism, повністю адаптивний для iPhone, iPad і настільних комп'ютерів), покращена резервна система ADS-B, нова статистика польотів із тепловою картою, відстеження важких літаків і спеціальних розфарбувань, чистіша кодова база TypeScript.",
-        "zh-cn": "版本 1.0.0 – 全新设计的网页界面(玻璃拟态风格，完全适配 iPhone、iPad 和桌面设备)，改进的 ADS-B 备用系统，带热力图的全新航班统计、重型机型与特殊涂装追踪，更简洁的 TypeScript 代码库。"
       }
     },
     "titleLang": {
