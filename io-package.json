@@ -3,6 +3,19 @@
     "name": "jetframe",
     "version": "2.0.0",
     "news": {
+      "NEXT": {
+        "en": "Fixed: airline tails, liveries and gear images were missing in version 2.0.0.",
+        "de": "Behoben: Airline-Leitwerke, Liveries und Fahrwerk-Bilder fehlten in Version 2.0.0.",
+        "ru": "Исправлено: в версии 2.0.0 отсутствовали хвосты авиакомпаний, ливреи и изображения шасси.",
+        "pt": "Corrigido: as deriva das companhias, as pinturas e as imagens do trem de pouso faltavam na versão 2.0.0.",
+        "nl": "Opgelost: staartvinnen van maatschappijen, livreien en landingsgestelafbeeldingen ontbraken in versie 2.0.0.",
+        "fr": "Corrigé : les dérives des compagnies, les livrées et les images du train d'atterrissage manquaient dans la version 2.0.0.",
+        "it": "Corretto: le derive delle compagnie, le livree e le immagini del carrello mancavano nella versione 2.0.0.",
+        "es": "Corregido: faltaban las derivas de las aerolíneas, las libreas y las imágenes del tren de aterrizaje en la versión 2.0.0.",
+        "pl": "Naprawiono: w wersji 2.0.0 brakowało stateczników linii, malowań i obrazów podwozia.",
+        "uk": "Виправлено: у версії 2.0.0 бракувало хвостів авіакомпаній, лівреї та зображень шасі.",
+        "zh-cn": "已修复：2.0.0 版本缺少航空公司垂尾、涂装和起落架图片。"
+      },
       "2.0.0": {
         "en": "Complete redesign: aircraft are drawn as side-view models in the airline's livery instead of photos, new gallery, sky on all pages follows sun and weather (clouds, rain, snow, fog), wing vapour on approach, adsb.lol route fallback. Flightradar24 and Flightera scraping and photo downloads removed.",
         "de": "Komplettes Redesign: Flugzeuge als Seitenansicht-Modelle in der Livery der Airline statt Fotos, neue Galerie, Himmel auf allen Seiten nach Sonnenstand und Wetter (Wolken, Regen, Schnee, Nebel), Dampf an den Flügeln im Landeanflug, adsb.lol als Routen-Fallback. Flightradar24- und Flightera-Abfragen sowie Foto-Downloads entfernt.",

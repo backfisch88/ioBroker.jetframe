@@ -174,6 +174,10 @@ This adapter is intended exclusively for private, informational, non-commercial 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (backfisch88) Fixed: airline tails, liveries and gear images were missing in the package (2.0.0 shows no liveries).
+
 ### 2.0.0 (2026-11-29)
 
 - (backfisch88) New: complete redesign. The aircraft is drawn as a side-view model (120 types) in the airline's livery (about 545 airlines) instead of a photo. All models and liveries are AI-generated approximations.
