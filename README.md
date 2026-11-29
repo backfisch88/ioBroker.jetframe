@@ -174,7 +174,7 @@ This adapter is intended exclusively for private, informational, non-commercial 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.0.1 (2026-11-29)
 
 - (backfisch88) Fixed: airline tails, liveries and gear images were missing in the package (2.0.0 shows no liveries).
 
@@ -199,15 +199,6 @@ This adapter is intended exclusively for private, informational, non-commercial 
 ### 1.3.1 (2026-08-09)
 
 - (backfisch88) Fixed flicker on all web UI pages caused by redundant DOM writes on every poll cycle (most noticeable on the Live Frame page). Added mouse wheel and click-and-drag support for the heatmap hour scroller (previously touch-only). Fixed runway/window-position display logic that only recognized German words, breaking display in English mode.
-
-### 1.3.0 (2026-08-08)
-
-- (backfisch88) Full bilingual support (English/German) for both the web UI and all dynamic flight/statistics text written to states, following a new `webLanguage` setting (auto/en/de). Adapter log messages remain English-only regardless of this setting, as required.
-- (backfisch88) Fixed 404s for cached aircraft/airline images after the Simple-API removal; images are now served directly by the built-in web server.
-- (backfisch88) Fixed relative HTTP redirects causing "Invalid URL" errors in external API requests.
-- (backfisch88) HTTP 400/404 responses from external flight-data APIs (expected for aircraft with no available data) are now logged at debug level instead of warn.
-- (backfisch88) Fixed a visual flicker on the Live Frame page caused by redundant DOM updates every 5 seconds.
-- (backfisch88) Various smaller layout and translation fixes across the web UI.
 
 Older entries can be found in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
