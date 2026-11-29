@@ -118,7 +118,7 @@ Daily statistics with flight count, landings, departures, overflights, best spot
 
 The live page draws the aircraft from neutral aircraft models shipped with the adapter. JetFrame does not download aircraft photos or airline/manufacturer logos.
 
-The aircraft models, the liveries (paint schemes, lettering, tail artwork) and the masks that go with them are AI-generated. They are artistic approximations and not official or true-to-scale depictions of the real aircraft, airlines or their liveries. The airline tail drawings from abbyfour (see below) are the exception.
+All aircraft models, all liveries (paint schemes, lettering, tail artwork) and the masks that go with them are AI-generated. They are artistic approximations and not official or true-to-scale depictions of the real aircraft, airlines or their liveries. The only exception are the airline tail drawings from abbyfour (see below).
 
 The airline tail drawings come from [abbyfour/airline-tails](https://github.com/abbyfour/airline-tails) (Apache License 2.0). I ship them with the adapter, adjusted to the fin frame and mirrored for the port side; the licence text and the list of changes are in `admin/aircraft/tails` (`LICENSEabbyfour`, `NOTICE.md`). Airlines that are not covered there use simplified fins that I also created with AI.
 
@@ -148,15 +148,13 @@ This adapter is intended exclusively for private, informational, non-commercial 
 -->
 ### 2.0.0 (2026-11-29)
 
-- (backfisch88) New: complete redesign. The live display draws the aircraft as a side-view model instead of showing a photo (120 types) and paints it live in the airline's livery (about 545 airlines, special liveries, helicopter operators), starboard and port side.
-- (backfisch88) New: sky on all pages follows the sun and the real weather at home: day, dusk, night, clouds, rain, snow, fog, thunderstorm.
-- (backfisch88) New: landing gear, position lights, beacons, strobes, turning propellers and rotors, wing vapour on humid approaches.
-- (backfisch88) New: gallery of all models, liveries and fins with search, filters, gear and mirror toggle and PDF export.
-- (backfisch88) New: frame page: arrow at "left/right of the window" turns live to the aircraft, info panel sits lower on iPhone.
-- (backfisch88) New: adsb.lol route API as last route fallback; ADS-B order adsb.fi, adsb.lol, airplanes.live.
-- (backfisch88) Changed: tail fins from abbyfour/airline-tails (Apache-2.0); logos are only loaded at run time from Soaring Symbols or logo.dev (own key).
+- (backfisch88) New: complete redesign. The aircraft is drawn as a side-view model (120 types) in the airline's livery (about 545 airlines) instead of a photo. All models and liveries are AI-generated approximations.
+- (backfisch88) New: sky on all pages follows the sun and the real weather at home (clouds, rain, snow, fog, thunderstorm).
+- (backfisch88) New: landing gear, lights, turning propellers and rotors, wing vapour on approach.
+- (backfisch88) New: gallery of all models, liveries and fins with search, gear and mirror toggle and PDF export.
+- (backfisch88) New: window arrow turns live to the aircraft; adsb.lol as route fallback.
+- (backfisch88) Changed: tail fins from abbyfour/airline-tails (Apache-2.0); logos only load at run time (Soaring Symbols / logo.dev).
 - (backfisch88) Removed: classic view, photo and logo downloads, Flightradar24 and Flightera scraping and the obsolete states `logoUrl`, `jetphotosUrl`, `jetphotosImageUrl`, `localLogoUrl`, `localImageUrl`, `finalImageUrl`, `manufacturerLogoText`, `manufacturerLogoUrl`, `clearImageCache` (deleted on start).
-- (backfisch88) Docs: aircraft models and liveries are AI-generated approximations, not official depictions.
 
 ### 1.3.3 (2026-08-11)
 
