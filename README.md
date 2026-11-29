@@ -17,7 +17,7 @@
 - **Rendered aircraft** – 120 aircraft types as side-view models, painted live in the airline's livery (about 545 airlines, special liveries, helicopter operators), starboard and port side
 - **Sky and weather** – the sky follows the sun and the real weather at home (day, dusk, night, clouds, rain, snow, fog, thunderstorm); wing vapour on humid approaches
 - **Details** – landing gear that follows the flight phase, position lights, beacons and strobes, turning propellers and rotors
-- **Gallery** – all models, liveries and tail fins with search, filters, gear and mirror toggle and PDF export
+- **Gallery** – all models, liveries and tail fins with search, filters, gear and mirror toggle
 - **Heatmap** – daily statistics with spotter-time analysis and best spotting time
 - **Statistics** – record days, heavy-aircraft tracking, special-livery detection, rankings
 - **Runway detection** – shows the probable departure/arrival runway
@@ -174,6 +174,10 @@ This adapter is intended exclusively for private, informational, non-commercial 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (backfisch88) Removed: PDF export of the gallery.
+
 ### 2.0.1 (2026-11-29)
 
 - (backfisch88) Fixed: airline tails, liveries and gear images were missing in the package (2.0.0 shows no liveries).
