@@ -24,16 +24,20 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 var utils = __toESM(require("@iobroker/adapter-core"));
 var https = __toESM(require("node:https"));
 var http = __toESM(require("node:http"));
+var fs = __toESM(require("node:fs"));
+var path = __toESM(require("node:path"));
 var import_staticFiles = require("./lib/staticFiles");
 var import_airports = require("./lib/airports");
 var import_specialLiveries = require("./lib/specialLiveries");
+var import_standingData = require("./lib/standingData");
 var import_config = require("./lib/config");
 var import_adsb = require("./lib/adsb");
 var import_classify = require("./lib/classify");
 var import_states = require("./lib/states");
-var import_images = require("./lib/images");
+var import_legacyCleanup = require("./lib/legacyCleanup");
 var import_visConfig = require("./lib/visConfig");
 var import_webServer = require("./lib/webServer");
+var import_fleetLearn = require("./lib/fleetLearn");
 var import_flightInfo = require("./lib/flightInfo");
 var import_lang = require("./lib/lang");
 class Jetframe extends utils.Adapter {
@@ -46,8 +50,9 @@ class Jetframe extends utils.Adapter {
   liveStarted = 0;
   lastStartKey = "";
   lastStartTs = 0;
-  lastImageSaveKey = "";
   lastIdleRunwayText = "";
+  fleetLearn;
+  fleetLearnFile = "";
   constructor(options = {}) {
     super({
       ...options,
@@ -55,7 +60,6 @@ class Jetframe extends utils.Adapter {
     });
     this.on("ready", this.onReady.bind(this));
     this.on("unload", this.onUnload.bind(this));
-    this.on("stateChange", this.onStateChange.bind(this));
   }
   async onReady() {
     var _a;
@@ -81,19 +85,32 @@ class Jetframe extends utils.Adapter {
       this.scheduleStatisticsRotation(config.dpRoot);
       await this.ensureProbableRunwayStates(config.dpRoot);
       await this.ensureIdleRunwayState(config.dpRoot);
-      this.subscribeStates("clearImageCache");
       this.log.debug("[JetFrame] States OK");
-      await (0, import_images.ensureImageDirs)(this, this.logDebug.bind(this), this.logWarn.bind(this));
+      await (0, import_legacyCleanup.removeObsoleteImageData)(this, config.dpRoot);
       const rawVisualSource = String(this.config.visualSource || "current").toLowerCase();
       const visualSource = ["current", "airport", "overflight"].includes(rawVisualSource) ? rawVisualSource : "current";
+      this.initFleetLearn();
       this.webServer = (0, import_webServer.startWebServer)(this, {
+        fleetOverlay: () => this.fleetLearn ? this.fleetLearn.overlay() : null,
         dpRoot: config.dpRoot,
         webPort: config.webPort,
         visualSource,
-        webLang: this.contentLang
+        webLang: this.contentLang,
+        tailLivery: config.tailLivery,
+        logoKey: config.logoDevKey,
+        logoSoaring: config.logoSoaring,
+        homeLat: config.homeLat,
+        homeLon: config.homeLon
       });
       await (0, import_visConfig.writeVisConfig)(this, this.config, this.logDebug.bind(this), this.logWarn.bind(this));
-      this.log.debug("[JetFrame] Images OK");
+      const standingData = (0, import_standingData.createStandingDataLoader)(this, this.logDebug.bind(this), this.logWarn.bind(this));
+      const refreshStandingData = () => {
+        standingData.refresh().catch((e) => {
+          this.logWarn(`Standing data update error: ${this.errorText(e)}`);
+        });
+      };
+      refreshStandingData();
+      this.setInterval(refreshStandingData, 6 * 60 * 60 * 1e3);
       (0, import_airports.updateAirportJson)(this, this.logDebug.bind(this), this.logWarn.bind(this)).catch((e) => {
         this.logWarn(`Airport DB update error: ${this.errorText(e)}`);
       });
@@ -106,23 +123,6 @@ class Jetframe extends utils.Adapter {
       });
     } catch (e) {
       this.logError(`onReady error: ${this.errorText(e)}`);
-    }
-  }
-  async onStateChange(id, state) {
-    if (!state || state.ack || state.val !== true) {
-      return;
-    }
-    const config = (0, import_config.readConfig)(this);
-    if (id !== `${config.dpRoot}.clearImageCache`) {
-      return;
-    }
-    try {
-      await (0, import_images.clearImageCache)(this, this.logDebug.bind(this), this.logWarn.bind(this));
-      await this.setForeignStateAsync(`${config.dpRoot}.clearImageCache`, false, true);
-      this.log.info("JetFrame image/logo cache was cleared");
-    } catch (e) {
-      this.logWarn(`Clearing cache failed: ${this.errorText(e)}`);
-      await this.setForeignStateAsync(`${config.dpRoot}.clearImageCache`, false, true);
     }
   }
   async ensureIdleRunwayState(dpRoot) {
@@ -1095,6 +1095,11 @@ class Jetframe extends utils.Adapter {
       await this.updateIdleRunway(matches[0], config);
     }
     this.log.debug(`Matches found: ${matches.length}`);
+    if (!matches.length) {
+      for (const line of (0, import_classify.explainRejections)(config, aircraft)) {
+        this.log.debug(`[JetFrame] No match: ${line}`);
+      }
+    }
     await this.setForeignStateAsync(`${config.dpRoot}.lastUpdate`, (/* @__PURE__ */ new Date()).toISOString(), true);
     await this.setForeignStateAsync(`${config.dpRoot}.allCount`, aircraft.length, true);
     await this.setForeignStateAsync(`${config.dpRoot}.matchCount`, matches.length, true);
@@ -1113,7 +1118,7 @@ class Jetframe extends utils.Adapter {
     await this.startNewFlight(matches[0]);
   }
   async liveLoop() {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j;
     const config = (0, import_config.readConfig)(this);
     const elapsed = (Date.now() - this.liveStarted) / 1e3;
     const data = await (0, import_adsb.fetchAdsb)(
@@ -1161,20 +1166,15 @@ class Jetframe extends utils.Adapter {
     const enrichedLive = {
       ...this.liveInfo || {},
       ...live,
-      // These values come only from saveImages()/enrichFlightInfo
-      // and must not be overwritten with empty values by the live ADS-B update.
-      localLogoUrl: ((_b = this.liveInfo) == null ? void 0 : _b.localLogoUrl) || live.localLogoUrl || "",
-      localImageUrl: ((_c = this.liveInfo) == null ? void 0 : _c.localImageUrl) || live.localImageUrl || "",
-      finalImageUrl: ((_d = this.liveInfo) == null ? void 0 : _d.finalImageUrl) || live.finalImageUrl || "",
-      logoUrl: ((_e = this.liveInfo) == null ? void 0 : _e.logoUrl) || live.logoUrl || "",
-      routeCallsign: ((_f = this.liveInfo) == null ? void 0 : _f.routeCallsign) || live.routeCallsign || live.callsign || "",
-      aircraftModel: ((_g = this.liveInfo) == null ? void 0 : _g.aircraftModel) || live.aircraftModel || live.aircraftType || live.type || "",
-      isSpecial: ((_h = this.liveInfo) == null ? void 0 : _h.isSpecial) || live.isSpecial || false,
-      specialText: ((_i = this.liveInfo) == null ? void 0 : _i.specialText) || live.specialText || "",
-      specialLiveryTitle: ((_j = this.liveInfo) == null ? void 0 : _j.specialLiveryTitle) || live.specialLiveryTitle || "",
-      specialLiveryDescription: ((_k = this.liveInfo) == null ? void 0 : _k.specialLiveryDescription) || live.specialLiveryDescription || "",
-      specialLiveryFull: ((_l = this.liveInfo) == null ? void 0 : _l.specialLiveryFull) || live.specialLiveryFull || "",
-      specialLiveryVisText: ((_m = this.liveInfo) == null ? void 0 : _m.specialLiveryVisText) || live.specialLiveryVisText || ""
+      routeCallsign: ((_b = this.liveInfo) == null ? void 0 : _b.routeCallsign) || live.routeCallsign || live.callsign || "",
+      aircraftModel: ((_c = this.liveInfo) == null ? void 0 : _c.aircraftModel) || live.aircraftModel || live.aircraftType || live.type || "",
+      isSpecial: ((_d = this.liveInfo) == null ? void 0 : _d.isSpecial) || live.isSpecial || false,
+      specialText: ((_e = this.liveInfo) == null ? void 0 : _e.specialText) || live.specialText || "",
+      specialLiveryTitle: ((_f = this.liveInfo) == null ? void 0 : _f.specialLiveryTitle) || live.specialLiveryTitle || "",
+      specialLiveryDescription: ((_g = this.liveInfo) == null ? void 0 : _g.specialLiveryDescription) || live.specialLiveryDescription || "",
+      specialLiveryFull: ((_h = this.liveInfo) == null ? void 0 : _h.specialLiveryFull) || live.specialLiveryFull || "",
+      specialLiveryVisText: ((_i = this.liveInfo) == null ? void 0 : _i.specialLiveryVisText) || live.specialLiveryVisText || "",
+      specialLiveryKey: ((_j = this.liveInfo) == null ? void 0 : _j.specialLiveryKey) || live.specialLiveryKey || ""
     };
     await this.applyProbableRunway(enrichedLive, config);
     this.liveInfo = {
@@ -1217,6 +1217,7 @@ class Jetframe extends utils.Adapter {
       a.specialLiveryDescription = description;
       a.specialLiveryFull = description || title;
       a.specialLiveryVisText = `${emoji} ${title}`;
+      a.specialLiveryKey = `${airline} | ${title}`.toLowerCase().replace(/\(#new[^)]*\)/g, "").replace(/\s+/g, " ").trim();
       a.specialText = `${emoji} ${title}${airline ? ` \xB7 ${airline}` : ""}`;
       this.log.info(`Special livery detected: ${reg} \xB7 ${title}`);
     } catch (e) {
@@ -1246,6 +1247,7 @@ class Jetframe extends utils.Adapter {
     );
     await this.applySpecialLivery(best, config.dpRoot);
     await this.applyProbableRunway(best, config);
+    this.learnFleet(best);
     const logModeText = best.mode === "LANDING" ? "Landing" : best.mode === "TAKEOFF" ? "Takeoff" : best.mode === "OVERFLIGHT" ? "Overflight" : "Flight";
     const logRunway = best.probableRunway ? ` | probable RWY ${best.probableRunway} \xB7 ${logModeText}` : "";
     this.log.info(
@@ -1257,11 +1259,6 @@ class Jetframe extends utils.Adapter {
       callsign: best.callsign,
       mode: best.mode
     };
-    const imageSaveKey = this.flightKey(best);
-    if (imageSaveKey && imageSaveKey !== this.lastImageSaveKey) {
-      await (0, import_images.saveImages)(this, config, best, this.logDebug.bind(this), this.logWarn.bind(this));
-      this.lastImageSaveKey = imageSaveKey;
-    }
     this.liveInfo = {
       ...best
     };
@@ -1352,10 +1349,13 @@ class Jetframe extends utils.Adapter {
       this.timer = null;
     }
   }
-  async httpJson(url) {
+  async httpJson(url, post) {
+    const body = post === void 0 ? void 0 : JSON.stringify(post);
     const res = await this.httpRequest(url, {
       timeout: 12e3,
+      body,
       headers: {
+        ...body === void 0 ? {} : { "Content-Type": "application/json" },
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
         Accept: "application/json,text/plain,*/*",
         "Accept-Language": "de-DE,de;q=0.9,en;q=0.8",
@@ -1389,10 +1389,8 @@ class Jetframe extends utils.Adapter {
     const res = await this.httpRequest(url, {
       timeout: 15e3,
       headers: {
-        "User-Agent": "Mozilla/5.0 AppleWebKit/605.1.15 Safari/604.1",
-        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "de-DE,de;q=0.9,en;q=0.8",
-        Referer: "https://www.google.com/"
+        "User-Agent": "JetFrame",
+        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
       }
     });
     return String(res || "");
@@ -1400,10 +1398,11 @@ class Jetframe extends utils.Adapter {
   httpRequest(url, options = {}) {
     return new Promise((resolve, reject) => {
       const client = url.startsWith("https") ? https : http;
-      const req = client.get(
+      const req = client.request(
         url,
         {
-          headers: options.headers || {},
+          method: options.body === void 0 ? "GET" : "POST",
+          headers: options.body === void 0 ? options.headers || {} : { ...options.headers || {}, "Content-Length": String(Buffer.byteLength(options.body)) },
           timeout: options.timeout || 15e3
         },
         (res) => {
@@ -1435,6 +1434,7 @@ class Jetframe extends utils.Adapter {
       req.setTimeout(options.timeout || 15e3, () => {
         req.destroy(new Error(`timeout of ${options.timeout || 15e3}ms exceeded`));
       });
+      req.end(options.body);
     });
   }
   logDebug(msg) {
@@ -1474,9 +1474,54 @@ class Jetframe extends utils.Adapter {
       return Object.prototype.toString.call(e);
     }
   }
+  /** Loads the self-learned fleet overlay (types seen on real flights that the shipped fleet library does not list) */
+  initFleetLearn() {
+    try {
+      const learn = new import_fleetLearn.FleetLearn((0, import_fleetLearn.readFleetIndex)(path.resolve(__dirname, "../admin")));
+      this.fleetLearnFile = path.join(utils.getAbsoluteInstanceDataDir(this), "fleetObserved.json");
+      try {
+        learn.load(JSON.parse(fs.readFileSync(this.fleetLearnFile, "utf8")));
+      } catch {
+      }
+      this.fleetLearn = learn;
+    } catch (e) {
+      this.logWarn(`Fleet learning not available: ${this.errorText(e)}`);
+    }
+  }
+  learnFleet(a) {
+    const learn = this.fleetLearn;
+    if (!learn || !a.airlineIcao || !a.type || !a.registration) {
+      return;
+    }
+    try {
+      if (learn.record(a.airlineIcao, a.type, a.registration, Date.now(), a.airlineIata)) {
+        this.log.info(
+          `Fleet learned: ${a.airlineIcao} flies ${a.type} (seen with several registrations) \u2192 available in the gallery and live`
+        );
+      }
+      this.saveFleetLearn();
+    } catch (e) {
+      this.logDebug(`Fleet learning error: ${this.errorText(e)}`);
+    }
+  }
+  saveFleetLearn() {
+    const learn = this.fleetLearn;
+    if (!learn || !this.fleetLearnFile || !learn.takeDirty()) {
+      return;
+    }
+    try {
+      fs.mkdirSync(path.dirname(this.fleetLearnFile), { recursive: true });
+      const tmp = `${this.fleetLearnFile}.tmp`;
+      fs.writeFileSync(tmp, JSON.stringify(learn.toJSON()));
+      fs.renameSync(tmp, this.fleetLearnFile);
+    } catch (e) {
+      this.logDebug(`Fleet learning save error: ${this.errorText(e)}`);
+    }
+  }
   onUnload(callback) {
     try {
       this.clearTimer();
+      this.saveFleetLearn();
       this.clearStatisticsTimer();
       if (this.webServer) {
         this.webServer.close(() => callback());

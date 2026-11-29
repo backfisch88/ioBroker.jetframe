@@ -3,8 +3,8 @@
   "short_name": "JetFrame",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#05060a",
-  "theme_color": "#05060a",
+  "background_color": "#5b97d4",
+  "theme_color": "#5b97d4",
   "icons": [
     {
       "src": "jetframe.png",

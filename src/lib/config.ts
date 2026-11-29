@@ -89,12 +89,6 @@ export function readConfig(adapter: AdapterLike): JetFrameConfig {
 		emergencySquawk7600: cfgBool(native, 'emergencySquawk7600', true),
 		emergencySquawk7700: cfgBool(native, 'emergencySquawk7700', true),
 
-		externalManufacturerLogos: cfgBool(native, 'externalManufacturerLogos', false),
-		manufacturerLogoUrls: cfgStr(native, 'manufacturerLogoUrls', ''),
-		externalAirlineLogos: cfgBool(native, 'externalAirlineLogos', false),
-		airlineLogoBaseUrl: cfgStr(native, 'airlineLogoBaseUrl', ''),
-		cacheExternalImages: cfgBool(native, 'cacheExternalImages', false),
-
 		overflightMaxDistanceNm: cfgNum(native, 'overflightMaxDistanceNm', 1.2),
 		overflightMinAltitudeFt: cfgNum(native, 'overflightMinAltitudeFt', 4000),
 		overflightMaxAltitudeFt: cfgNum(native, 'overflightMaxAltitudeFt', 45000),
@@ -117,5 +111,11 @@ export function readConfig(adapter: AdapterLike): JetFrameConfig {
 			| 'auto'
 			| 'en'
 			| 'de',
+		tailLivery: native.tailLivery !== false,
+		logoSoaring: native.logoSoaring === true,
+		logoDevKey:
+			typeof native.logoDevKey === 'string' && /^pk_[A-Za-z0-9_-]{8,80}$/.test(native.logoDevKey.trim())
+				? native.logoDevKey.trim()
+				: '',
 	};
 }

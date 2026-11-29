@@ -20,6 +20,7 @@ var classify_exports = {};
 __export(classify_exports, {
   classifyAircraft: () => classifyAircraft,
   enrichAircraft: () => enrichAircraft,
+  explainRejections: () => explainRejections,
   findCurrentLive: () => findCurrentLive,
   flightKey: () => flightKey,
   getMatches: () => getMatches,
@@ -337,10 +338,49 @@ function clean(v) {
   }
   return "";
 }
+function explainRejections(config, aircraft, limit = 4) {
+  return aircraft.map((a) => enrichAircraft(config, a)).sort((a, b) => (a.distHomeNm || 999) - (b.distHomeNm || 999)).slice(0, limit).map((a) => {
+    const dist = a.distHomeNm || 999;
+    const reasons = [];
+    if (config.overflightOnly) {
+      if (dist > config.overflightMaxDistanceNm) {
+        reasons.push(`distance ${dist.toFixed(1)} NM > overflight max ${config.overflightMaxDistanceNm}`);
+      }
+      if (a.altFt < config.overflightMinAltitudeFt || a.altFt > config.overflightMaxAltitudeFt) {
+        reasons.push(
+          `altitude ${a.altFt} ft outside ${config.overflightMinAltitudeFt}-${config.overflightMaxAltitudeFt}`
+        );
+      }
+      if (config.overflightRequiresWindow && !a.inWindow) {
+        reasons.push("not in window");
+      }
+    } else {
+      if (!a.inWindow) {
+        reasons.push(
+          `outside window (${Math.round(a.windowDiffAbsDeg || 0)} deg off, allowed ${Math.round(config.windowFovDeg / 2)})`
+        );
+      }
+      if (dist > config.maxHomeDistanceNm) {
+        reasons.push(`distance ${dist.toFixed(1)} NM > max ${config.maxHomeDistanceNm}`);
+      }
+      if (a.altFt < config.minAltitudeFt || a.altFt > config.maxAltitudeFt) {
+        reasons.push(`altitude ${a.altFt} ft outside ${config.minAltitudeFt}-${config.maxAltitudeFt}`);
+      }
+      if (!reasons.length && !classifyAircraft(config, a).relevant) {
+        reasons.push(
+          `no landing/takeoff/overflight (vs ${a.verticalRate}, track diff to airport ${Math.round(a.airportTrackDiffDeg || 0)} deg, tolerance ${config.autoRunwayTrackToleranceDeg})`
+        );
+      }
+    }
+    const name = a.callsign || a.hex || "?";
+    return `${name} ${a.type || "?"} ${a.altFt} ft, ${dist.toFixed(1)} NM: ${reasons.length ? reasons.join("; ") : "would match"}`;
+  });
+}
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   classifyAircraft,
   enrichAircraft,
+  explainRejections,
   findCurrentLive,
   flightKey,
   getMatches,

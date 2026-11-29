@@ -33,7 +33,7 @@ __export(staticFiles_exports, {
 module.exports = __toCommonJS(staticFiles_exports);
 var fs = __toESM(require("node:fs"));
 var path = __toESM(require("node:path"));
-const RUNTIME_MANAGED_TOP_LEVEL_DIRS = ["img"];
+const RUNTIME_MANAGED_TOP_LEVEL_DIRS = ["img", "standing"];
 async function copyStaticFiles(adapter) {
   const sourceDir = path.resolve(__dirname, "../../admin");
   adapter.log.debug(`[JetFrame] Static source: ${sourceDir}`);

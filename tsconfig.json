@@ -14,6 +14,8 @@
 
 		"noEmitOnError": true,
 		"outDir": "./build/",
+		// Required by TypeScript 6 for ts-node (mocha) because outDir is set
+		"rootDir": ".",
 		"removeComments": false,
 
 		// This is necessary for the automatic typing of the adapter config

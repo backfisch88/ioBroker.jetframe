@@ -8,13 +8,13 @@
 
 ## JetFrame
 
-**JetFrame** is an ioBroker adapter for live flight tracking and visualization based on ADS-B data. It detects aircraft flying past your window and displays them in a modern web app with photo, flight information and statistics.
+**JetFrame** is an ioBroker adapter for live flight tracking and visualization based on ADS-B data. It detects aircraft flying past your window and displays them in a modern web app with a rendered aircraft, flight information and statistics.
 
 ## Features
 
 - **Live flight tracking** via ADS-B (adsb.lol with automatic fallback to adsb.fi)
 - **Window detection** – only shows aircraft that actually pass through your field of view
-- **Real-time visualization** with aircraft photo, airline logo, manufacturer logo and flight route
+- **Real-time visualization** with a rendered aircraft (sky, airline tail, lighting), flight route and live values
 - **Heatmap** – daily statistics with spotter-time analysis and best spotting time
 - **Statistics** – record days, heavy-aircraft tracking, special-livery detection
 - **Speech output** – optional, via browser TTS or external ioBroker objects
@@ -62,7 +62,7 @@ The port (`webPort`, default `8189`) is configurable in the adapter settings.
 | Page | URL | Description |
 |---|---|---|
 | **Home** | `index.html` | Overview, system status, navigation |
-| **Live Frame** | `frame.html` | Real-time aircraft display with photo |
+| **Live Frame** | `frame.html` | Real-time aircraft display |
 | **Heatmap** | `heatmap.html` | Daily statistics and best spotting time |
 | **Statistics** | `stats.html` | Records, all-time rankings, daily history |
 
@@ -72,10 +72,6 @@ The port (`webPort`, default `8189`) is configurable in the adapter settings.
 |---|---|---|
 | `instance` | `?instance=1` | Adapter instance (default: `0`) |
 | `source` | `?source=overflight` | Display mode: `current`, `airport`, `overflight` |
-
-### Optional: ioBroker VIS integration
-
-If you want to show JetFrame data inside a classic ioBroker VIS widget instead of (or in addition to) the built-in pages, JetFrame can still write a `vis-config.json` for the Simple-API adapter if you configure `Simple-API Host/IP` and `Simple-API Port` in the settings. This is entirely optional and not needed for the built-in web pages above.
 
 ### Language
 
@@ -110,7 +106,6 @@ The adapter creates the following states under `jetframe.0.*`:
 | `probableRunwayText` | Probable runway (e.g. `RWY 25L`) |
 | `windowPositionText` | Window position (e.g. `left of window · 12°`) |
 | `modeVisText` | Mode text (e.g. `🛬 Landing Frankfurt`) |
-| `localImageUrl` | URL to the cached aircraft photo |
 | `speechText` | Speech-output text |
 | `specialLiveryVisText` | Special livery (e.g. `100th Anniversary`) |
 | `emergencyText` | Emergency info (for squawk 7500/7600/7700) |
@@ -119,9 +114,13 @@ The adapter creates the following states under `jetframe.0.*`:
 
 Daily statistics with flight count, landings, departures, overflights, best spotting time, heavy-aircraft counter, special-livery counter, top airlines and top routes.
 
-## Images & Logos
+## Aircraft display
 
-JetFrame can display aircraft photos, airline logos and manufacturer logos. By default these are fetched from public APIs (JetPhotos for photos, HexDB for route/airline data). External logo sources can be configured in the adapter settings. Optional local caching reduces external requests and speeds up display.
+The live page draws the aircraft from neutral aircraft models shipped with the adapter. JetFrame does not download aircraft photos or airline/manufacturer logos.
+
+The aircraft models, the liveries (paint schemes, lettering, tail artwork I drew myself) and the masks that go with them are AI-generated. They are artistic approximations and not official or true-to-scale depictions of the real aircraft, airlines or their liveries. The airline tail drawings from abbyfour (see below) are the exception.
+
+The airline tail drawings come from [abbyfour/airline-tails](https://github.com/abbyfour/airline-tails) (Apache License 2.0). I ship them with the adapter, adjusted to the fin frame and mirrored for the port side; the licence text and the list of changes are in `admin/aircraft/tails` (`LICENSEabbyfour`, `NOTICE.md`). Airlines that are not covered there use simplified fins I drew myself.
 
 ## Privacy & Legal Notice
 
@@ -129,9 +128,9 @@ JetFrame queries public ADS-B APIs:
 
 - **[adsb.lol](https://adsb.lol)** – primary data source
 - **[adsb.fi](https://adsb.fi)** – automatic fallback
-- **[Jetphotos.com](https://www.jetphotos.com)** – aircraft photos (URL lookup only, no download unless caching is enabled)
 - **[HexDB.io](https://hexdb.io)** – route and airline information
-- **[Flightradar24](https://www.flightradar24.com)** – supplementary route information
+- **[adsbdb](https://www.adsbdb.com)** – route fallback
+- **[adsb.lol route API](https://api.adsb.lol/docs)** (ODbL) – last route fallback, checked against the aircraft position
 
 All data is stored exclusively locally within ioBroker. No user data is shared with third parties.
 
@@ -147,6 +146,24 @@ This adapter is intended exclusively for private, informational, non-commercial 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (backfisch88) Fixed: wing vapour on landing starts at the wing's trailing edge. Gallery: previews and the detail view show the real sky; livery thumbnails render in parallel, nearest card first, with cached type data.
+- (backfisch88) New: complete redesign. All pages (live display, statistics, heatmap, gallery) share one sky background that follows the sun and the real weather at home.
+- (backfisch88) New: the live display no longer shows photos. The aircraft is drawn as a side-view model (120 types: airliners, regional jets, turboprops, business jets, light aircraft, helicopters) and painted live in the airline's livery with lettering and tail fin, starboard and port side.
+- (backfisch88) New: liveries for about 545 airlines, special liveries and helicopter operators by registration; fleet lists decide which airline flies which type.
+- (backfisch88) New: landing gear that follows the flight phase, position lights, beacons and strobes, turning propellers and rotors, wing vapour on approach.
+- (backfisch88) New: gallery of all models, liveries and fins with search, filters, gear and mirror toggle and PDF export.
+- (backfisch88) New: tail fins from abbyfour/airline-tails (Apache-2.0, licence shipped); logos are only loaded at run time from Soaring Symbols or logo.dev (own key, cached in the browser), Norwegian fin heroes from Wikimedia Commons; a source line is shown wherever they appear.
+- (backfisch88) Removed: obsolete states `logoUrl`, `jetphotosUrl`, `jetphotosImageUrl`, `localLogoUrl`, `localImageUrl`, `finalImageUrl`, `manufacturerLogoText`, `manufacturerLogoUrl` and `clearImageCache` (deleted on start).
+- (backfisch88) Removed: classic view and all photo and logo downloads; no more scraping of Flightradar24 and Flightera (routes come from standing data, HexDB, adsbdb and adsb.lol).
+- (backfisch88) New: adsb.lol route API as last route fallback (checked against the aircraft position).
+- (backfisch88) Fixed: frame page: colour below the info panel on iPhone.
+- (backfisch88) Changed: frame page: info panel sits lower on iPhone, more room for the aircraft; press and hold the title for layout diagnostics.
+- (backfisch88) New: frame page: the arrow at "left/right of the window" turns live to the aircraft; Safari bars take the panel colour.
+- (backfisch88) Changed: ADS-B source order adsb.fi, adsb.lol (backup), airplanes.live; @iobroker/testing 6.3.4.
+- (backfisch88) Docs: aircraft models and liveries are AI-generated approximations, not official depictions.
+
 ### 1.3.3 (2026-08-11)
 
 - (backfisch88) Fixed a flicker regression on the Statistics page (Yesterday/Top Airlines/Top Routes panels) caused by two competing DOM-update mechanisms; unified into a single, race-free update path. Reduced daily history to 5 entries and expanded alltime airline/route rankings to top 10 with column-fill layout. Fixed intermittent mouse-wheel scrolling on the Heatmap hour scroller (scroll-snap was fighting small wheel deltas).

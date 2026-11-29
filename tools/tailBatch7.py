@@ -1,0 +1,10 @@
+from tailLib import *
+def A(k,bg,logo,lx,label,keep=False): add(k,bg,logo,lx,'JetFrame own tail artwork: '+label,keep)
+A('ana-2',rect('#fff')+'<path d="M60 0 L90 0 L140 462 L100 462Z" fill="#00B3F0"/>','<path d="M110 200 L270 300 L110 400 L110 352 L196 300 L110 248Z" fill="#223F9A"/><path d="M200 200 L330 280 L330 330 L200 250Z" fill="#223F9A"/>',200,'ANA chevrons on white')
+A('enerjet-1',rect('#1B4D85'),'<path d="M110 270 C170 236 250 228 330 240 C290 252 262 266 250 284 C282 282 306 284 330 292 C290 316 230 326 170 322 C190 310 204 300 214 290 C176 296 140 288 110 270Z" fill="#fff"/><path d="M180 330 C220 322 260 326 290 336 C260 346 220 350 180 330Z" fill="#fff"/>',220,'Enerjet wing')
+A('greyhound-air-1',rect('#fff'),'<path d="M100 330 C130 250 190 210 280 200 L276 236 C220 246 176 272 152 330Z" fill="#254C8E"/><circle cx="288" cy="214" r="20" fill="#254C8E"/>',200,'Greyhound Air arc')
+A('jetblue-15',rect('#2178B0')+'<path d="M0 462 L0 160 L400 462Z" fill="#fff"/><path d="M60 0 L0 0 L0 160 Z" fill="#1B2F63"/><path d="M200 120 L514 0 L514 462 L200 462Z" fill="#78B8D9"/>','',205,'JetBlue colour blocks')
+A('lynx-air-1',rect('#163A73'),'<path d="M130 340 L120 230 L170 262 C190 252 220 252 240 262 L290 230 L280 340 C260 380 150 380 130 340Z" fill="#fff"/><circle cx="170" cy="300" r="9" fill="#163A73"/><circle cx="240" cy="300" r="9" fill="#163A73"/><path d="M196 330 L214 330 L205 342Z" fill="#163A73"/>',205,'Lynx Air cat head')
+A('pacific-airlines-1',rect('#fff'),''.join(f'<path d="M100 {y} C170 {y-28} 240 {y+28} 330 {y-6}" fill="none" stroke="#254C8E" stroke-width="16" stroke-linecap="round"/>' for y in (290,340,390)),215,'Pacific Airlines waves')
+A('sunexpress-1',rect('#083A7A')+dband(-120,-70,'#fff')+dband(-70,-30,'#8EC8E4'),''.join(f'<path transform="rotate({a} 200 300)" d="M200 300 L194 214 L206 214Z" fill="#F4A02C"/>' for a in range(0,360,30))+'<circle cx="200" cy="300" r="50" fill="#F4A02C"/>',200,'SunExpress sun')
+A('zip-4',rect('#E88E2E'),'<g fill="none" stroke="#fff" stroke-width="40"><path d="M20 240 C150 260 300 330 400 470"/><path d="M20 340 C110 360 200 410 260 470"/></g>',205,'Zip arcs')

@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "1.0.0",
+  "purpose": "Visual simulation only, not an aircraft operating procedure",
+  "disclaimer": "Operator SOP, airframe and aircraft options can override every default. If flight state is inferred, show approximation.",
+  "states": {
+    "POWER_OFF": {
+      "nav": false,
+      "beacon": false,
+      "strobe": false,
+      "landing": false,
+      "taxi": false,
+      "turnoff": false
+    },
+    "PARKED_POWERED": {
+      "nav": true,
+      "beacon": false,
+      "strobe": false,
+      "landing": false,
+      "taxi": false,
+      "turnoff": false
+    },
+    "PUSHBACK_ENGINE_START": {
+      "nav": true,
+      "beacon": true,
+      "strobe": false,
+      "landing": false,
+      "taxi": false,
+      "turnoff": false
+    },
+    "TAXI_OUT": {
+      "nav": true,
+      "beacon": true,
+      "strobe": false,
+      "landing": false,
+      "taxi": true,
+      "turnoff": true
+    },
+    "RUNWAY_CROSSING": {
+      "nav": true,
+      "beacon": true,
+      "strobe": true,
+      "landing": true,
+      "taxi": true,
+      "turnoff": true
+    },
+    "LINE_UP": {
+      "nav": true,
+      "beacon": true,
+      "strobe": true,
+      "landing": false,
+      "taxi": false,
+      "turnoff": true
+    },
+    "TAKEOFF_ROLL": {
+      "nav": true,
+      "beacon": true,
+      "strobe": true,
+      "landing": true,
+      "taxi": false,
+      "turnoff": true
+    },
+    "INITIAL_CLIMB": {
+      "nav": true,
+      "beacon": true,
+      "strobe": true,
+      "landing": true,
+      "taxi": false,
+      "turnoff": false
+    },
+    "CLIMB_BELOW_10000FT": {
+      "nav": true,
+      "beacon": true,
+      "strobe": true,
+      "landing": true,
+      "taxi": false,
+      "turnoff": false
+    },
+    "CLIMB_ABOVE_10000FT": {
+      "nav": true,
+      "beacon": true,
+      "strobe": true,
+      "landing": false,
+      "taxi": false,
+      "turnoff": false
+    },
+    "CRUISE": {
+      "nav": true,
+      "beacon": true,
+      "strobe": true,
+      "landing": false,
+      "taxi": false,
+      "turnoff": false
+    },
+    "DESCENT_ABOVE_10000FT": {
+      "nav": true,
+      "beacon": true,
+      "strobe": true,
+      "landing": false,
+      "taxi": false,
+      "turnoff": false
+    },
+    "DESCENT_BELOW_10000FT": {
+      "nav": true,
+      "beacon": true,
+      "strobe": true,
+      "landing": true,
+      "taxi": false,
+      "turnoff": false
+    },
+    "FINAL_APPROACH": {
+      "nav": true,
+      "beacon": true,
+      "strobe": true,
+      "landing": true,
+      "taxi": false,
+      "turnoff": false
+    },
+    "LANDING_ROLLOUT": {
+      "nav": true,
+      "beacon": true,
+      "strobe": true,
+      "landing": true,
+      "taxi": false,
+      "turnoff": true
+    },
+    "TAXI_IN": {
+      "nav": true,
+      "beacon": true,
+      "strobe": false,
+      "landing": false,
+      "taxi": true,
+      "turnoff": true
+    },
+    "PARKING_SHUTDOWN": {
+      "nav": true,
+      "beacon": true,
+      "strobe": false,
+      "landing": false,
+      "taxi": false,
+      "turnoff": false
+    }
+  },
+  "modifiers": {
+    "night": {
+      "logo": "usually ON on ground and near airport; type-specific auto rules override",
+      "nav": "ON if powered",
+      "landing": "do not change based solely on daylight"
+    },
+    "day": {
+      "logo": "OFF by visual default",
+      "nav": "ON by visual default even though not always mandatory"
+    },
+    "strongCloudReflection": {
+      "strobe": "may be disabled by crew; not inferable from flight position"
+    },
+    "iceInspectionRequested": {
+      "wingInspection": true
+    },
+    "engineShutdownConfirmed": {
+      "beacon": false
+    },
+    "enginesRunningConfirmed": {
+      "beacon": true
+    },
+    "onTaxiwayStationary": {
+      "taxi": false
+    },
+    "runwayVacated": {
+      "strobe": false,
+      "landing": false
+    },
+    "gearRetracted": {
+      "noseTaxiAndTakeoff": false,
+      "noseLanding": false
+    }
+  },
+  "confidenceNotes": {
+    "nav": "Regulatory position light color and visibility; ON for powered display is a visual default",
+    "beacon": "Before start until shutdown is common operator practice, actual status not derivable from ADS-B alone",
+    "strobe": "Runway entry to runway exit; not a legal universal phase boundary",
+    "landing": "Below 10000 ft approximation suggested by FAA for conspicuity, not a mandatory switching rule",
+    "taxiAndTurnoff": "Ground movement and runway geometry needed for accurate inference"
+  }
+}

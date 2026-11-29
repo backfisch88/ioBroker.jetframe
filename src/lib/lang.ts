@@ -63,16 +63,13 @@ export const CONTENT_TEXT: Record<ContentLang, Record<string, string>> = {
 		unknownAirline: 'Unknown Airline',
 		unknown: 'Unknown',
 
-		routeVerified: 'HexDB + Flightera verified',
 		routeHexdbOnly: 'HexDB route',
-		routeLiveDetected: 'Live flight detected',
 		routeDestUnknown: 'Destination unknown',
 		routeOriginUnknown: 'Origin unknown',
 		routeUnknown: 'Route unknown',
-		routeFlighteraPreferred: 'Flightera live preferred, HexDB divergent',
-		routeHexdbPreferred: 'HexDB preferred, Flightera divergent',
-		routeFr24LiveFallback: 'FR24 live fallback',
 		routeAdsbdbFallback: 'ADSBDB fallback',
+		routeAdsbLolFallback: 'adsb.lol fallback',
+		routeStandingData: 'Route (standing data)',
 	},
 	de: {
 		takeoff: 'Start',
@@ -123,16 +120,13 @@ export const CONTENT_TEXT: Record<ContentLang, Record<string, string>> = {
 		unknownAirline: 'Unbekannte Airline',
 		unknown: 'Unbekannt',
 
-		routeVerified: 'HexDB + Flightera geprüft',
 		routeHexdbOnly: 'HexDB Route',
-		routeLiveDetected: 'Live-Flug erkannt',
 		routeDestUnknown: 'Ziel unbekannt',
 		routeOriginUnknown: 'Start unbekannt',
 		routeUnknown: 'Route unbekannt',
-		routeFlighteraPreferred: 'Flightera Live bevorzugt, HexDB abweichend',
-		routeHexdbPreferred: 'HexDB bevorzugt, Flightera abweichend',
-		routeFr24LiveFallback: 'FR24 Live-Fallback',
 		routeAdsbdbFallback: 'ADSBDB Fallback',
+		routeAdsbLolFallback: 'adsb.lol Fallback',
+		routeStandingData: 'Route (Standing-Data)',
 	},
 };
 

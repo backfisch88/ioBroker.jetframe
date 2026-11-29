@@ -34,8 +34,10 @@ __export(airports_exports, {
 module.exports = __toCommonJS(airports_exports);
 var https = __toESM(require("node:https"));
 var import_airportNamesDe = require("./airportNamesDe");
-const AIRPORTS_URL = "https://ourairports.com/data/airports.csv";
-const RUNWAYS_URL = "https://ourairports.com/data/runways.csv";
+var import_stateCache = require("./stateCache");
+const AIRPORTS_URL = "https://davidmegginson.github.io/ourairports-data/airports.csv";
+const RUNWAYS_URL = "https://davidmegginson.github.io/ourairports-data/runways.csv";
+const AIRPORT_DB_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1e3;
 function countryFlagEmoji(countryCode) {
   if (!countryCode || countryCode.length !== 2) {
     return "";
@@ -43,7 +45,12 @@ function countryFlagEmoji(countryCode) {
   return countryCode.toUpperCase().replace(/./g, (char) => String.fromCodePoint(127397 + char.charCodeAt(0)));
 }
 async function updateAirportJson(adapter, logDebug, logWarn) {
+  const dataId = `${adapter.namespace}.airportjson`;
   try {
+    if (await (0, import_stateCache.isStateFresh)(adapter, dataId, `${adapter.namespace}.airportjsonLastUpdate`, AIRPORT_DB_MAX_AGE_MS)) {
+      logDebug == null ? void 0 : logDebug("Airport database is up to date, no download needed", 1);
+      return;
+    }
     logDebug == null ? void 0 : logDebug("Loading airport database...", 1);
     const csv = await downloadCsv(AIRPORTS_URL, 0, "iata_code");
     const runwayCsv = await downloadCsv(RUNWAYS_URL, 0, "airport_ident");
@@ -72,7 +79,11 @@ async function updateAirportJson(adapter, logDebug, logWarn) {
     );
     logDebug == null ? void 0 : logDebug("Airport database updated", 1);
   } catch (e) {
-    logWarn == null ? void 0 : logWarn(`Airport DB error: ${(e == null ? void 0 : e.message) || e}`);
+    if (await (0, import_stateCache.hasStateData)(adapter, dataId)) {
+      logDebug == null ? void 0 : logDebug(`Airport DB refresh failed, keeping existing data: ${(e == null ? void 0 : e.message) || e}`, 1);
+    } else {
+      logWarn == null ? void 0 : logWarn(`Airport DB error: ${(e == null ? void 0 : e.message) || e}`);
+    }
   }
 }
 async function getGermanIataNamesCached(adapter, logDebug) {

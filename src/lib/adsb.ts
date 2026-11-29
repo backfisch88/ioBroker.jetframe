@@ -3,8 +3,76 @@ import type { Aircraft, JetFrameConfig } from './types';
 /** HTTP helper type: fetches a URL and returns the parsed JSON body. */
 export type HttpJsonRaw = (url: string) => Promise<unknown>;
 
-const ADSB_ERROR_STATE: Record<string, { count: number; lastWarn: number }> = {};
-const ADSB_ERROR_STATE_MAX_KEYS = 20;
+/** Pause after an HTTP 429 (rate limit); doubles on every further failure. */
+const RATE_LIMIT_PAUSE_MS = 5 * 60 * 1000;
+/** Pause after any other error; doubles on every further failure. */
+const ERROR_PAUSE_BASE_MS = 30 * 1000;
+/** Upper bound for a pause. */
+const MAX_PAUSE_MS = 30 * 60 * 1000;
+/** Debug log for soft (temporary) errors is throttled to once per interval and source. */
+const SOFT_ERROR_LOG_INTERVAL_MS = 5 * 60 * 1000;
+/** Minimum spacing between two requests to the same source (airplanes.live and adsb.fi: 1 request/second). */
+const MIN_SPACING_MS: Record<string, number> = { 'airplanes.live': 1100, 'adsb.fi': 1100 };
+
+interface SourceHealth {
+	failures: number;
+	pausedUntil: number;
+	lastSoftLog: number;
+	lastRequest: number;
+}
+
+const SOURCE_HEALTH: Record<string, SourceHealth> = {};
+
+interface AdsbSource {
+	name: string;
+	url: string;
+}
+
+function health(name: string): SourceHealth {
+	if (!SOURCE_HEALTH[name]) {
+		SOURCE_HEALTH[name] = { failures: 0, pausedUntil: 0, lastSoftLog: 0, lastRequest: 0 };
+	}
+	return SOURCE_HEALTH[name];
+}
+
+/** Resets all remembered source states (used by tests). */
+export function resetAdsbSourceHealth(): void {
+	for (const k of Object.keys(SOURCE_HEALTH)) {
+		delete SOURCE_HEALTH[k];
+	}
+}
+
+/**
+ * Orders sources: all that are not paused (in configured order). If every
+ * source is paused, only the one whose pause ends first is tried, so the
+ * adapter never goes blind but also does not hammer rate-limited hosts.
+ *
+ * @param sources configured sources, preferred first
+ * @param now current time in ms
+ */
+function selectSources(sources: AdsbSource[], now: number): AdsbSource[] {
+	const available = sources.filter(s => health(s.name).pausedUntil <= now);
+	if (available.length > 0) {
+		return available;
+	}
+	const earliest = [...sources].sort((a, b) => health(a.name).pausedUntil - health(b.name).pausedUntil)[0];
+	return earliest ? [earliest] : [];
+}
+
+function markFailure(name: string, errText: string, now: number): number {
+	const h = health(name);
+	h.failures++;
+	const base = errText.includes('HTTP 429') ? RATE_LIMIT_PAUSE_MS : ERROR_PAUSE_BASE_MS;
+	const pause = Math.min(MAX_PAUSE_MS, base * 2 ** Math.min(h.failures - 1, 10));
+	h.pausedUntil = now + pause;
+	return pause;
+}
+
+function markSuccess(name: string): void {
+	const h = health(name);
+	h.failures = 0;
+	h.pausedUntil = 0;
+}
 
 function clean(v: unknown): string {
 	if (v === null || v === undefined) {
@@ -46,7 +114,9 @@ function parseAltitude(v: unknown): number {
 
 /**
  * Fetches current ADS-B traffic for the configured airport/area.
- * Tries adsb.lol first, falling back to adsb.fi on error.
+ * Sources in order: adsb.fi, adsb.lol, airplanes.live. A source that fails
+ * (HTTP 429 in particular) is paused with a growing backoff and skipped until
+ * the pause is over, so a rate-limited host is not asked again every cycle.
  *
  * @param config adapter configuration
  * @param httpJsonRaw HTTP helper that fetches and parses JSON
@@ -54,83 +124,77 @@ function parseAltitude(v: unknown): number {
  *   is always `this.delay.bind(this)` from the adapter base class, so the
  *   retry pause is properly tracked and cancelled by ioBroker on unload.
  * @param logDebug optional debug logger
+ * @param nowFn clock (replaceable for tests)
  */
 export async function fetchAdsb(
 	config: JetFrameConfig,
 	httpJsonRaw: HttpJsonRaw,
 	delayFn: (ms: number) => Promise<void>,
 	logDebug?: (msg: string) => void,
+	nowFn: () => number = Date.now,
 ): Promise<any> {
 	const urls = buildAdsbUrls(config);
 
 	const aircraftByKey: Record<string, any> = {};
 
 	for (const primaryUrl of urls) {
-		const sources: Array<{ name: string; url: string }> = [{ name: 'adsb.lol', url: primaryUrl }];
-
-		const fallbackUrl = buildAdsbFiFallbackUrl(primaryUrl);
-
-		if (fallbackUrl) {
-			sources.push({ name: 'adsb.fi', url: fallbackUrl });
-		}
+		// adsb.fi first, adsb.lol as backup (its public API is often rate-limited per IP), airplanes.live last
+		const [fiSource, airplanesSource] = buildFallbackSources(primaryUrl);
+		const configured: AdsbSource[] =
+			fiSource && airplanesSource
+				? [fiSource, { name: 'adsb.lol', url: primaryUrl }, airplanesSource]
+				: [{ name: 'adsb.lol', url: primaryUrl }];
 
 		let body: any = null;
 		let usedSource = '';
 
-		for (const source of sources) {
+		for (const source of selectSources(configured, nowFn())) {
+			const h = health(source.name);
+			const spacing = MIN_SPACING_MS[source.name] || 0;
 			const maxAttempts = source.name === 'adsb.lol' ? 1 : 2;
 
-			if (source.name !== 'adsb.lol') {
-				logDebug?.(`ADSB adsb.lol failed – trying ${source.name} fallback`);
+			if (source !== configured[0]) {
+				logDebug?.(`ADSB ${configured[0].name} paused or failed – using ${source.name}`);
 			}
 
 			for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+				const wait = spacing - (nowFn() - h.lastRequest);
+				if (wait > 0) {
+					await delayFn(wait);
+				}
+				h.lastRequest = nowFn();
+
 				try {
 					body = await httpJsonRaw(source.url);
 					usedSource = source.name;
-
-					if (source.name !== 'adsb.lol') {
-						logDebug?.(`ADSB fallback active: ${source.name}`);
-					}
-
-					logDebug?.(`ADSB source: ${source.name}`);
-
+					markSuccess(source.name);
 					break;
 				} catch (e) {
 					const errText = errorText(e);
-					const isSoftAdsbError =
+					const now = nowFn();
+					const isRateLimit = errText.includes('HTTP 429');
+					const isSoft =
+						isRateLimit ||
 						errText.includes('HTTP 502') ||
 						errText.includes('HTTP 503') ||
 						errText.toLowerCase().includes('timeout') ||
 						errText.includes('Received HTML instead of JSON');
 
-					const key = `${source.name}:${source.url}`;
-					const now = Date.now();
-					const st = ADSB_ERROR_STATE[key] || { count: 0, lastWarn: 0 };
+					const pauseMs = markFailure(source.name, errText, now);
 
-					st.count++;
-
-					if (!isSoftAdsbError || now - st.lastWarn > 300000) {
-						if (isSoftAdsbError) {
-							logDebug?.(`ADSB ${source.name} temporarily unreachable (${errText})`);
-						} else {
-							logDebug?.(`ADSB ${source.name} error attempt ${attempt}: ${errText}`);
-						}
-
-						st.lastWarn = now;
-					}
-
-					ADSB_ERROR_STATE[key] = st;
-
-					// Defensive bound: this map is normally tiny (one entry per
-					// configured ADS-B source), but reset it if it ever grows
-					// unexpectedly large instead of retaining entries forever.
-					if (Object.keys(ADSB_ERROR_STATE).length > ADSB_ERROR_STATE_MAX_KEYS) {
-						for (const k of Object.keys(ADSB_ERROR_STATE)) {
-							delete ADSB_ERROR_STATE[k];
+					if (!isSoft || now - h.lastSoftLog > SOFT_ERROR_LOG_INTERVAL_MS) {
+						logDebug?.(
+							`ADSB ${source.name} error: ${errText} – paused for ${Math.round(pauseMs / 1000)} s`,
+						);
+						if (isSoft) {
+							h.lastSoftLog = now;
 						}
 					}
 
+					// Rate limit: do not retry right away, the next source takes over.
+					if (isRateLimit) {
+						break;
+					}
 					if (attempt < maxAttempts) {
 						await delayFn(1500);
 					}
@@ -146,9 +210,7 @@ export async function fetchAdsb(
 			continue;
 		}
 
-		if (usedSource) {
-			logDebug?.(`ADSB data received via ${usedSource}`);
-		}
+		logDebug?.(`ADSB data received via ${usedSource}`);
 
 		const arr = Array.isArray(body?.aircraft) ? body.aircraft : Array.isArray(body?.ac) ? body.ac : [];
 
@@ -206,22 +268,25 @@ function buildAdsbUrls(config: JetFrameConfig): string[] {
 	return urls;
 }
 
-function buildAdsbFiFallbackUrl(url: string): string {
+function buildFallbackSources(url: string): AdsbSource[] {
 	const m = String(url || '').match(/\/lat\/([^/]+)\/lon\/([^/]+)\/dist\/([^/?#]+)/);
 
 	if (!m) {
-		return '';
+		return [];
 	}
 
-	const lat = m[1];
-	const lon = m[2];
-	const dist = m[3];
+	const [, lat, lon, dist] = m;
 
 	if (!lat || !lon || !dist) {
-		return '';
+		return [];
 	}
 
-	return `https://opendata.adsb.fi/api/v3/lat/${lat}/lon/${lon}/dist/${dist}`;
+	const distNm = Math.min(Math.max(Number(dist) || 1, 1), 250);
+
+	return [
+		{ name: 'adsb.fi', url: `https://opendata.adsb.fi/api/v3/lat/${lat}/lon/${lon}/dist/${dist}` },
+		{ name: 'airplanes.live', url: `https://api.airplanes.live/v2/point/${lat}/${lon}/${distNm}` },
+	];
 }
 
 function replaceAdsbUrlTokens(url: string, config: JetFrameConfig): string {
