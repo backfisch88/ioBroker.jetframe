@@ -3,9 +3,10 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 
 // The 'img' directory tree is created and managed entirely at runtime by
-// images.ts (aircraft/airline logo caches) and is never part of the
-// admin/ source folder. It must never be touched by the cleanup below.
-const RUNTIME_MANAGED_TOP_LEVEL_DIRS = ['img'];
+// images.ts (aircraft/airline logo caches), 'standing' by standingData.ts
+// (downloaded route/airline/airport tables). Neither is part of the admin/
+// source folder and they must never be touched by the cleanup below.
+const RUNTIME_MANAGED_TOP_LEVEL_DIRS = ['img', 'standing'];
 
 /**
  *

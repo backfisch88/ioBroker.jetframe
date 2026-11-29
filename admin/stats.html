@@ -10,13 +10,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#050709">
-  <link rel="stylesheet" href="jetframe.css?v=20260522-fix14">
+  <meta name="theme-color" content="#5b97d4">
+  <link rel="stylesheet" href="jetframe.css?v=20261126c">
+	<link rel="stylesheet" href="jetframeRender.css?v=20261127m139">
+	<script src="jetframeSky.js?v=20261127m139"></script>
 </head>
 <body class="jf-page-stats">
 
 <div id="simpleApiWarning" class="simpleApiWarning">
-  ⚠️ JetFrame server unreachable<br>
+  <svg class="jfIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9.5 16.5h-19zM12 10v4.5M12 17.4v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> JetFrame server unreachable<br>
 </div>
 
 <div id="app">
@@ -24,7 +26,7 @@
     <div class="header">
       <a class="backBtn" href="index.html" aria-label="{{t.back}}">‹</a>
       <div>
-        <div class="title">✈️ JetFrame</div>
+        <div class="title"><svg class="jfIco jfTitleIco" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c.9 0 1.5.8 1.5 1.8v5.2l7.5 4.6v2.2l-7.5-2.3v3.7l2 1.6V21l-3.5-1-3.5 1v-1.2l2-1.6v-3.7L3 16v-2.2l7.5-4.6V4c0-1 .6-1.8 1.5-1.8z" transform="rotate(90 12 12)"/></svg>JetFrame</div>
         <div id="dateText" class="sub">Statistics</div>
       </div>
       <div class="livePill">

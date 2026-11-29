@@ -1,6 +1,7 @@
 import type { AdapterLike } from './types';
 import * as https from 'node:https';
 import * as http from 'node:http';
+import { hasStateData, isStateFresh } from './stateCache';
 
 /**
  *
@@ -46,6 +47,9 @@ export interface SpecialLiveryEntry {
 
 const SPECIAL_LIVERIES_URL = 'https://airportwebcams.net/special-liveries/';
 
+/** The special liveries list is refreshed at most this often. */
+const SPECIAL_LIVERIES_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
 /**
  *
  */
@@ -54,7 +58,21 @@ export async function updateSpecialLiveries(
 	logDebug?: (msg: string, level?: number) => void,
 	logWarn?: (msg: string) => void,
 ): Promise<void> {
+	const dataId = `${adapter.namespace}.specialLiveries`;
+
 	try {
+		if (
+			await isStateFresh(
+				adapter,
+				dataId,
+				`${adapter.namespace}.specialLiveriesLastUpdate`,
+				SPECIAL_LIVERIES_MAX_AGE_MS,
+			)
+		) {
+			logDebug?.('Special liveries database is up to date, no download needed', 1);
+			return;
+		}
+
 		logDebug?.('Loading special liveries database...', 1);
 
 		const html = await downloadText(SPECIAL_LIVERIES_URL);
@@ -73,7 +91,11 @@ export async function updateSpecialLiveries(
 
 		logDebug?.(`Special liveries DB updated: ${liveries.length} entries`, 1);
 	} catch (e) {
-		logWarn?.(`Special liveries DB error: ${errorText(e)}`);
+		if (await hasStateData(adapter, dataId)) {
+			logDebug?.(`Special liveries refresh failed, keeping existing data: ${errorText(e)}`, 1);
+		} else {
+			logWarn?.(`Special liveries DB error: ${errorText(e)}`);
+		}
 	}
 }
 

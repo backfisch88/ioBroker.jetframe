@@ -34,9 +34,21 @@ __export(specialLiveries_exports, {
 module.exports = __toCommonJS(specialLiveries_exports);
 var https = __toESM(require("node:https"));
 var http = __toESM(require("node:http"));
+var import_stateCache = require("./stateCache");
 const SPECIAL_LIVERIES_URL = "https://airportwebcams.net/special-liveries/";
+const SPECIAL_LIVERIES_MAX_AGE_MS = 24 * 60 * 60 * 1e3;
 async function updateSpecialLiveries(adapter, logDebug, logWarn) {
+  const dataId = `${adapter.namespace}.specialLiveries`;
   try {
+    if (await (0, import_stateCache.isStateFresh)(
+      adapter,
+      dataId,
+      `${adapter.namespace}.specialLiveriesLastUpdate`,
+      SPECIAL_LIVERIES_MAX_AGE_MS
+    )) {
+      logDebug == null ? void 0 : logDebug("Special liveries database is up to date, no download needed", 1);
+      return;
+    }
     logDebug == null ? void 0 : logDebug("Loading special liveries database...", 1);
     const html = await downloadText(SPECIAL_LIVERIES_URL);
     logDebug == null ? void 0 : logDebug(`Special liveries HTML length: ${html.length}`, 1);
@@ -50,7 +62,11 @@ async function updateSpecialLiveries(adapter, logDebug, logWarn) {
     );
     logDebug == null ? void 0 : logDebug(`Special liveries DB updated: ${liveries.length} entries`, 1);
   } catch (e) {
-    logWarn == null ? void 0 : logWarn(`Special liveries DB error: ${errorText(e)}`);
+    if (await (0, import_stateCache.hasStateData)(adapter, dataId)) {
+      logDebug == null ? void 0 : logDebug(`Special liveries refresh failed, keeping existing data: ${errorText(e)}`, 1);
+    } else {
+      logWarn == null ? void 0 : logWarn(`Special liveries DB error: ${errorText(e)}`);
+    }
   }
 }
 function parseSpecialLiveriesHtml(html) {

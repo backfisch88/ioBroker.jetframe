@@ -19,11 +19,48 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: tru
 var adsb_exports = {};
 __export(adsb_exports, {
   fetchAdsb: () => fetchAdsb,
-  parseAircraft: () => parseAircraft
+  parseAircraft: () => parseAircraft,
+  resetAdsbSourceHealth: () => resetAdsbSourceHealth
 });
 module.exports = __toCommonJS(adsb_exports);
-const ADSB_ERROR_STATE = {};
-const ADSB_ERROR_STATE_MAX_KEYS = 20;
+const RATE_LIMIT_PAUSE_MS = 5 * 60 * 1e3;
+const ERROR_PAUSE_BASE_MS = 30 * 1e3;
+const MAX_PAUSE_MS = 30 * 60 * 1e3;
+const SOFT_ERROR_LOG_INTERVAL_MS = 5 * 60 * 1e3;
+const MIN_SPACING_MS = { "airplanes.live": 1100, "adsb.fi": 1100 };
+const SOURCE_HEALTH = {};
+function health(name) {
+  if (!SOURCE_HEALTH[name]) {
+    SOURCE_HEALTH[name] = { failures: 0, pausedUntil: 0, lastSoftLog: 0, lastRequest: 0 };
+  }
+  return SOURCE_HEALTH[name];
+}
+function resetAdsbSourceHealth() {
+  for (const k of Object.keys(SOURCE_HEALTH)) {
+    delete SOURCE_HEALTH[k];
+  }
+}
+function selectSources(sources, now) {
+  const available = sources.filter((s) => health(s.name).pausedUntil <= now);
+  if (available.length > 0) {
+    return available;
+  }
+  const earliest = [...sources].sort((a, b) => health(a.name).pausedUntil - health(b.name).pausedUntil)[0];
+  return earliest ? [earliest] : [];
+}
+function markFailure(name, errText, now) {
+  const h = health(name);
+  h.failures++;
+  const base = errText.includes("HTTP 429") ? RATE_LIMIT_PAUSE_MS : ERROR_PAUSE_BASE_MS;
+  const pause = Math.min(MAX_PAUSE_MS, base * 2 ** Math.min(h.failures - 1, 10));
+  h.pausedUntil = now + pause;
+  return pause;
+}
+function markSuccess(name) {
+  const h = health(name);
+  h.failures = 0;
+  h.pausedUntil = 0;
+}
 function clean(v) {
   if (v === null || v === void 0) {
     return "";
@@ -57,51 +94,48 @@ function parseAltitude(v) {
   const n = Number(v);
   return Number.isFinite(n) ? n : 0;
 }
-async function fetchAdsb(config, httpJsonRaw, delayFn, logDebug) {
+async function fetchAdsb(config, httpJsonRaw, delayFn, logDebug, nowFn = Date.now) {
   const urls = buildAdsbUrls(config);
   const aircraftByKey = {};
   for (const primaryUrl of urls) {
-    const sources = [{ name: "adsb.lol", url: primaryUrl }];
-    const fallbackUrl = buildAdsbFiFallbackUrl(primaryUrl);
-    if (fallbackUrl) {
-      sources.push({ name: "adsb.fi", url: fallbackUrl });
-    }
+    const [fiSource, airplanesSource] = buildFallbackSources(primaryUrl);
+    const configured = fiSource && airplanesSource ? [fiSource, { name: "adsb.lol", url: primaryUrl }, airplanesSource] : [{ name: "adsb.lol", url: primaryUrl }];
     let body = null;
     let usedSource = "";
-    for (const source of sources) {
+    for (const source of selectSources(configured, nowFn())) {
+      const h = health(source.name);
+      const spacing = MIN_SPACING_MS[source.name] || 0;
       const maxAttempts = source.name === "adsb.lol" ? 1 : 2;
-      if (source.name !== "adsb.lol") {
-        logDebug == null ? void 0 : logDebug(`ADSB adsb.lol failed \u2013 trying ${source.name} fallback`);
+      if (source !== configured[0]) {
+        logDebug == null ? void 0 : logDebug(`ADSB ${configured[0].name} paused or failed \u2013 using ${source.name}`);
       }
       for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        const wait = spacing - (nowFn() - h.lastRequest);
+        if (wait > 0) {
+          await delayFn(wait);
+        }
+        h.lastRequest = nowFn();
         try {
           body = await httpJsonRaw(source.url);
           usedSource = source.name;
-          if (source.name !== "adsb.lol") {
-            logDebug == null ? void 0 : logDebug(`ADSB fallback active: ${source.name}`);
-          }
-          logDebug == null ? void 0 : logDebug(`ADSB source: ${source.name}`);
+          markSuccess(source.name);
           break;
         } catch (e) {
           const errText = errorText(e);
-          const isSoftAdsbError = errText.includes("HTTP 502") || errText.includes("HTTP 503") || errText.toLowerCase().includes("timeout") || errText.includes("Received HTML instead of JSON");
-          const key = `${source.name}:${source.url}`;
-          const now = Date.now();
-          const st = ADSB_ERROR_STATE[key] || { count: 0, lastWarn: 0 };
-          st.count++;
-          if (!isSoftAdsbError || now - st.lastWarn > 3e5) {
-            if (isSoftAdsbError) {
-              logDebug == null ? void 0 : logDebug(`ADSB ${source.name} temporarily unreachable (${errText})`);
-            } else {
-              logDebug == null ? void 0 : logDebug(`ADSB ${source.name} error attempt ${attempt}: ${errText}`);
+          const now = nowFn();
+          const isRateLimit = errText.includes("HTTP 429");
+          const isSoft = isRateLimit || errText.includes("HTTP 502") || errText.includes("HTTP 503") || errText.toLowerCase().includes("timeout") || errText.includes("Received HTML instead of JSON");
+          const pauseMs = markFailure(source.name, errText, now);
+          if (!isSoft || now - h.lastSoftLog > SOFT_ERROR_LOG_INTERVAL_MS) {
+            logDebug == null ? void 0 : logDebug(
+              `ADSB ${source.name} error: ${errText} \u2013 paused for ${Math.round(pauseMs / 1e3)} s`
+            );
+            if (isSoft) {
+              h.lastSoftLog = now;
             }
-            st.lastWarn = now;
           }
-          ADSB_ERROR_STATE[key] = st;
-          if (Object.keys(ADSB_ERROR_STATE).length > ADSB_ERROR_STATE_MAX_KEYS) {
-            for (const k of Object.keys(ADSB_ERROR_STATE)) {
-              delete ADSB_ERROR_STATE[k];
-            }
+          if (isRateLimit) {
+            break;
           }
           if (attempt < maxAttempts) {
             await delayFn(1500);
@@ -115,9 +149,7 @@ async function fetchAdsb(config, httpJsonRaw, delayFn, logDebug) {
     if (!body) {
       continue;
     }
-    if (usedSource) {
-      logDebug == null ? void 0 : logDebug(`ADSB data received via ${usedSource}`);
-    }
+    logDebug == null ? void 0 : logDebug(`ADSB data received via ${usedSource}`);
     const arr = Array.isArray(body == null ? void 0 : body.aircraft) ? body.aircraft : Array.isArray(body == null ? void 0 : body.ac) ? body.ac : [];
     for (const item of arr) {
       const key = clean(
@@ -153,18 +185,20 @@ function buildAdsbUrls(config) {
   }
   return urls;
 }
-function buildAdsbFiFallbackUrl(url) {
+function buildFallbackSources(url) {
   const m = String(url || "").match(/\/lat\/([^/]+)\/lon\/([^/]+)\/dist\/([^/?#]+)/);
   if (!m) {
-    return "";
+    return [];
   }
-  const lat = m[1];
-  const lon = m[2];
-  const dist = m[3];
+  const [, lat, lon, dist] = m;
   if (!lat || !lon || !dist) {
-    return "";
+    return [];
   }
-  return `https://opendata.adsb.fi/api/v3/lat/${lat}/lon/${lon}/dist/${dist}`;
+  const distNm = Math.min(Math.max(Number(dist) || 1, 1), 250);
+  return [
+    { name: "adsb.fi", url: `https://opendata.adsb.fi/api/v3/lat/${lat}/lon/${lon}/dist/${dist}` },
+    { name: "airplanes.live", url: `https://api.airplanes.live/v2/point/${lat}/${lon}/${distNm}` }
+  ];
 }
 function replaceAdsbUrlTokens(url, config) {
   var _a, _b, _c, _d, _e, _f;
@@ -222,6 +256,7 @@ function errorText(e) {
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   fetchAdsb,
-  parseAircraft
+  parseAircraft,
+  resetAdsbSourceHealth
 });
 //# sourceMappingURL=adsb.js.map

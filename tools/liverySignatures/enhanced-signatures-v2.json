@@ -1,0 +1,1412 @@
+{
+  "schemaVersion": "flightdisplay-livery-signatures-v2",
+  "created": "2026-11-23",
+  "focus": "Mehr erkennbare Airline-Rumpfdesigns OHNE Flugzeugtyp-Änderungen und OHNE Airline-Namen auf dem Rumpf",
+  "coordinateSystem": {
+    "x": "0 Heckanschluss, 100 Nase; lokal innerhalb des sichtbaren Rumpfs",
+    "y": "0 obere Rumpfhaut, 100 untere Rumpfhaut",
+    "appliedTo": "vom vorhandenen Master-Fuselage-Maskenpolygon aufgelöste relative Regionen",
+    "accuracy": "Werte schematisch; keine originalgetreuen Lackierschablonen"
+  },
+  "layerOrder": [
+    "base_aircraft",
+    "fuselage_color_paths_clipped",
+    "belly_and_accent_stripes",
+    "engine_and_winglet_optional",
+    "tail_svg_existing",
+    "windows_doors_cockpit_panel_lines_shadows_restored"
+  ],
+  "globalRules": [
+    "Alle Flugzeuge schauen nach rechts; Mastergeometrie nicht verändern.",
+    "Tail SVG muss erhalten bleiben, nicht neu generieren, nicht verzerren.",
+    "Keine Airline-Namen, Wortmarken, Kennzeichen oder Zusatzschrift auf den Flugzeugrumpf zeichnen.",
+    "Keine vollständige Fuselage-Einfärbung nur weil die Airline eine Markenfarbe besitzt.",
+    "Farbgrenzen als Bézierkurven erzeugen und an Rumpfmasken clippen, nicht als harte Rechtecke über das komplette Bild legen.",
+    "Schatten und Highlights des Bildes multiplizieren/einmischen, nicht 100 % deckende Volltonfläche darüber legen.",
+    "Engine: nur äußere Gondel, Einlauf/Lüfter/Pylone und Reflexe schützen.",
+    "Landeklappen, Tragflächen, Triebwerke, Fenster und Türen niemals aus dem Rumpfmuster heraus mitmalen.",
+    "Variantenauswahl ausschließlich aus expliziten Daten: keine zufällige Condor- oder JetBlue-Variante.",
+    "Airline-Namen dürfen in UI-Metadaten vorkommen, aber nicht auf dem gerenderten Flugzeug."
+  ],
+  "qualityBar": {
+    "minimumSignatureFeatures": 2,
+    "target": "1 Hauptfläche + 1 geformter Übergang/Akzent + passendes Tail und ggf. Triebwerk",
+    "allowMinimalismWhenAuthentic": true,
+    "avoid": "bloßer horizontaler Halbierungsstrich, quadratische Heckbox, beliebige Streifen, vorlagenübergreifende Einheitsoptik"
+  },
+  "signatures": {
+    "DLH": {
+      "icao": "DLH",
+      "name": "Lufthansa",
+      "priority": "P0",
+      "style": "clean-white-with-tail-root-wedge",
+      "visualSignature": "Vorwiegend weiß, hinten satter nach unten verlängerter navyblauer Leitwerkskeil.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "retain_white",
+          "region": "full_fuselage",
+          "color": "#FFFFFF"
+        },
+        {
+          "operation": "curved_wedge",
+          "region": "aft_lower_fuselage",
+          "color": "#042552",
+          "anchor": "vertical_tail_root",
+          "reachPercentOfFuselage": "9-17",
+          "edge": "slightly-curved",
+          "tip": "taper-toward-nose",
+          "clip": "fuselage",
+          "strength": "medium"
+        },
+        {
+          "operation": "preserve_brightness",
+          "region": "main_fuselage",
+          "color": "#FFFFFF",
+          "allowLightGrayShadows": true
+        },
+        {
+          "operation": "restore_detail",
+          "region": "surface",
+          "color": "original",
+          "layers": [
+            "windows",
+            "doors",
+            "panels",
+            "lights",
+            "shading"
+          ]
+        }
+      ],
+      "geometrySuggestions": {
+        "rearWedge": "Die tiefblaue Heckfarbe setzt die Leitwerkfläche optisch nach unten fort und läuft auf dem Rumpf sauber spitz aus; keine dicke waagerechte Linie.",
+        "size": "Heckkeil als Akzent; mindestens 80 % des Rumpfes weiß lassen.",
+        "tailplane": "Höhenleitwerk als separate Maske belassen und nur nach Referenzbild dunkelblau einfärben; niemals automatisch komplett dunkelblau machen."
+      },
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [
+        "Im Nutzer-Screenshot aktuell zu kantiger Keil: Form harmonischer führen.",
+        "Keinen neuen gelben Streifen oder Lufthansa-Schriftzug ergänzen."
+      ],
+      "referenceUrls": [
+        "https://newsroom.lufthansagroup.com/en/heritage-meets-the-future-lufthansa-presents-a-new-brand-design/",
+        "https://www.lufthansa.com/at/en/articles/explore-flying/anniversary-super-crane-special"
+      ],
+      "legacyPattern": "clean_white"
+    },
+    "KLM": {
+      "icao": "KLM",
+      "name": "KLM",
+      "priority": "P0",
+      "style": "blue-upper-body-with-swoop",
+      "visualSignature": "Hellblaue obere Rumpfzone, eine geschwungene blau-weiße Trennkante mit dünner dunkler Linie, je nach Ausführung blaue Nase.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "fill",
+          "region": "upper_fuselage",
+          "color": "#009FD9",
+          "upperBoundary": "skin_top",
+          "lowerBoundary": "swoop_centerline",
+          "coverage": "top-third-to-half"
+        },
+        {
+          "operation": "curve_divider",
+          "region": "blue_white_boundary",
+          "color": "#174A7D",
+          "weight": "thin",
+          "shape": "shallow-wave",
+          "thickenAt": "none"
+        },
+        {
+          "operation": "fill",
+          "region": "lower_fuselage",
+          "color": "#FFFFFF"
+        },
+        {
+          "operation": "type_override",
+          "region": "nose_blue",
+          "color": "#009FD9",
+          "when": {
+            "icaoAircraft": [
+              "A21N"
+            ]
+          },
+          "mask": "radome+nose_body",
+          "edge": "smooth_downward_swoop"
+        },
+        {
+          "operation": "restore_detail",
+          "region": "surface",
+          "color": "original",
+          "layers": [
+            "windows",
+            "doors",
+            "panels",
+            "shading"
+          ]
+        }
+      ],
+      "geometrySuggestions": {
+        "curve": "Zwischen Heck und Tragfläche relativ flach; im vorderen Bereich stärker zum Bauch hin nach unten ziehen. Keine horizontal gerade Mittellinie.",
+        "nose": "Beim A321neo geht die blaue Farbfläche bis über die vollständige Nasenkappe.",
+        "tail": "Weißer Tailgrund mit blauem KLM-Tail-Logo aus SVG, nicht KLM-Rumpffarbe einfach auf Heck fortsetzen."
+      },
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [
+        "KLM A321neo blaue Nase offiziell von KLM bestätigt."
+      ],
+      "referenceUrls": [
+        "https://news.klm.com/klm-reveals-new-a321neo-livery/",
+        "https://www.klm.nl/en/information/sustainability/fleet-renewal"
+      ],
+      "legacyPattern": "upper_colored_curve"
+    },
+    "RYR": {
+      "icao": "RYR",
+      "name": "Ryanair",
+      "priority": "P0",
+      "style": "navy-belly-with-yellow-hairline",
+      "visualSignature": "Weißer oberer Rumpf, tiefer dunkelblauer Bauch, hauchdünne gelbe Linie an leicht gebogener Oberkante.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "fill",
+          "region": "lower_belly",
+          "color": "#16389C",
+          "boundary": "belly_sweep",
+          "height": "roughly_lower_quarter_to_third"
+        },
+        {
+          "operation": "narrow_band",
+          "region": "belly_top_edge",
+          "color": "#F1C931",
+          "width": "very-thin",
+          "path": "follow-belly-sweep"
+        },
+        {
+          "operation": "soft_rear_taper",
+          "region": "aft_belly",
+          "color": "#16389C",
+          "toward": "tail_base"
+        },
+        {
+          "operation": "restore_detail",
+          "region": "surface",
+          "color": "original",
+          "layers": [
+            "doors",
+            "windows",
+            "panels",
+            "shadows"
+          ]
+        }
+      ],
+      "geometrySuggestions": {
+        "belly": "Bauchlinie muss zum Bug und Heck natürlich ansteigen; nicht wie rechteckige Unterkante.",
+        "yellow": "Gelb nur als schmale Akzentlinie, nicht breite gelbe Bauchfläche."
+      },
+      "nacelles": "mostly_white_with_optional_navy_trim",
+      "winglets": "type-dependent-navy-or-white",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [
+        "Keine riesige blaue Oberrumpf-Fläche."
+      ],
+      "referenceUrls": [
+        "https://tails.ab4.ca/",
+        "https://aviation.racetagger.cloud/blog/european-low-cost-airline-liveries-identification-guide"
+      ],
+      "legacyPattern": "belly_with_line"
+    },
+    "EZY": {
+      "icao": "EZY",
+      "name": "easyJet",
+      "priority": "P0",
+      "style": "orange-aft-shell-plus-diagonal-ribbon",
+      "visualSignature": "Weißer Rumpf mit kräftigem orangem Heckansatz und schmaler dynamischer oranger Diagonale über oberen Rumpf.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "curved_wedge",
+          "region": "aft_fuselage",
+          "color": "#FF6600",
+          "anchor": "tail_base",
+          "reachPercentOfFuselage": "15-25",
+          "shape": "angled_sweep",
+          "keepWindowsClear": true
+        },
+        {
+          "operation": "diagonal_ribbon",
+          "region": "upper_forward_fuselage",
+          "color": "#FF6600",
+          "start": "above_cockpit",
+          "end": "upper-mid-fuselage",
+          "width": "slender-to-medium",
+          "edge": "smooth"
+        },
+        {
+          "operation": "preserve",
+          "region": "main_mid_lower_fuselage",
+          "color": "#FFFFFF"
+        },
+        {
+          "operation": "paint_nacelle",
+          "region": "engine_outer",
+          "color": "#FF6600",
+          "preserve": [
+            "intake_lip",
+            "fan",
+            "pylon",
+            "highlights"
+          ]
+        }
+      ],
+      "geometrySuggestions": {
+        "doNot": "Nicht den gesamten oberen Rumpf gleichförmig orange einfärben, wie im bisherigen Testbild.",
+        "rear": "Orange Fläche vom Seitenleitwerk ein Stück auf den hinteren Rumpf führen; geometrisch an Heckwurzel ausrichten.",
+        "ribbon": "Orange dynamische Diagonale im vorderen oberen Rumpfbereich, keine durchgehende flächige Decke."
+      },
+      "nacelles": "orange",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [
+        "Kein Wortlogo „easyJet“ auf den Rumpf; Tail-SVG darf gemäß Benutzerwunsch bestehen bleiben."
+      ],
+      "referenceUrls": [
+        "https://corporate.easyjet.com/about/easyJet-Airline/default.aspx",
+        "https://www.designweek.co.uk/holmes-wood-designs-new-easyjet-livery/",
+        "https://feitenradar.nl/2025/01/17/easyjet-slightly-adjusts-its-livery/"
+      ],
+      "legacyPattern": "upper_ribbon"
+    },
+    "OCN": {
+      "icao": "OCN",
+      "name": "Discover Airlines",
+      "priority": "P0",
+      "style": "blue-skyline-rear-bands",
+      "visualSignature": "Weißer Haupt-Rumpf mit gestaffelten dunklen, mittelblauen und türkisfarbenen Bändern, die aus der Heckfläche in den Rumpf laufen.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "rear_wedge",
+          "region": "aft_fuselage",
+          "color": "#103E72",
+          "width": "20-35%",
+          "anchor": "tail_root"
+        },
+        {
+          "operation": "curved_ribbons",
+          "region": "aft_mid_fuselage",
+          "color": [
+            "#103E72",
+            "#357DB7",
+            "#6BB2CE"
+          ],
+          "count": 3,
+          "orientation": "diagonal-from-rear",
+          "width": "unequal",
+          "roundedEnds": true
+        },
+        {
+          "operation": "fine_accent",
+          "region": "rear_upper_area",
+          "color": "#E8BB49",
+          "maxWidth": "very_small",
+          "optional": true
+        },
+        {
+          "operation": "thin_separator",
+          "region": "tail_leading_extension",
+          "color": "#FFFFFF",
+          "shape": "slanted-to-lower-fuselage"
+        }
+      ],
+      "geometrySuggestions": {
+        "skyline": "Bänder nicht als drei gleichförmige gerade Streifen über den ganzen Rumpf ziehen; ungleiche Längen und weiche schräge Enden.",
+        "leadingEdge": "Die weiße leading-edge-Linie führt den Tail optisch nach unten."
+      },
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [
+        "Official Discover design notes blue skies and the straight white leading edge."
+      ],
+      "referenceUrls": [
+        "https://www.discover-airlines.com/us/en/about-us/discover-airlines",
+        "https://www.discover-airlines.com/xx/en/discover/travel-classes/fleet",
+        "https://newsroom.discover-airlines.com/pressreleases/mit-neuem-markenauftritt-auf-wachstumskurs-aus-eurowings-discover-wird-discover-airlines-3270820"
+      ],
+      "legacyPattern": "rear_ribbons"
+    },
+    "CFG": {
+      "icao": "CFG",
+      "name": "Condor",
+      "priority": "P0",
+      "style": "alternating-vertical-stripes",
+      "visualSignature": "Große regelmäßige, vertikale Rumpfstreifen in Weiß und einer einzigen registrierungsabhängigen Akzentfarbe.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "pattern",
+          "region": "full_fuselage",
+          "color": "registration-resolved",
+          "type": "even_vertical_stripes",
+          "axis": "fuselage_x",
+          "colors": [
+            "#FFFFFF",
+            "selectedVariant"
+          ],
+          "stripeWidth": "approx-6-to-10%-of-fuselage-length",
+          "phase": "aligned-per-airframe"
+        },
+        {
+          "operation": "preserve",
+          "region": "windows_cockpit_doors",
+          "color": "original"
+        },
+        {
+          "operation": "map_variant",
+          "region": "tail_and_fuselage",
+          "color": "registrationLookup",
+          "onUnknown": "neutral-white-plus-unresolved-tail"
+        }
+      ],
+      "geometrySuggestions": {
+        "variation": "Keine beliebige zufällige Farbe und kein gleichzeitiger Farbmix; fünf Hauptfarben aus Condor-Registrierungsdatenbank.",
+        "aroundWing": "Flügel verdecken Streifen, nicht umgekehrt; Engine-Farbe falls vorhanden separat maskieren."
+      },
+      "nacelles": "color_by_known_variant_or_white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "registration-dependent",
+      "reviewNotes": [
+        "Optional „FlyPink“ oder Eintracht nur mit gesicherter Registrierungs-Sonderregel."
+      ],
+      "referenceUrls": [
+        "https://www.condor.com/de-de/entdecken/aktionen-specials/match-the-stripes/",
+        "https://tails.ab4.ca/"
+      ],
+      "legacyPattern": "vertical_stripes"
+    },
+    "EWG": {
+      "icao": "EWG",
+      "name": "Eurowings",
+      "priority": "P1",
+      "style": "magenta-turquoise-rear-ribbons",
+      "visualSignature": "Großflächig weiß; hinten zwei gebogene magenta- und türkisfarbene Akzente, die aus dem Tail-Bereich kommen.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "curved_ribbons",
+          "region": "aft_fuselage",
+          "color": [
+            "#B32265",
+            "#39A6B4"
+          ],
+          "count": 2,
+          "fromAnchor": "tail_root",
+          "reach": "short",
+          "shape": "overlapping-swoosh"
+        },
+        {
+          "operation": "preserve",
+          "region": "front_and_middle_fuselage",
+          "color": "#FFFFFF"
+        }
+      ],
+      "geometrySuggestions": {
+        "doNot": "Nicht den gesamten Rumpf magenta/türkis machen; Wiedererkennung über Heck und Tail."
+      },
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [],
+      "referenceUrls": [
+        "https://www.lufthansagroup.com/en/company/fleet/eurowings/airbus-a320neo.html",
+        "https://newscloud.eurowings.com/en/eurowings-unveils-new-corporate-design/"
+      ],
+      "legacyPattern": "clean_white"
+    },
+    "THY": {
+      "icao": "THY",
+      "name": "Turkish Airlines",
+      "priority": "P1",
+      "style": "white-red-tail-minimal",
+      "visualSignature": "Überwiegend weiß; rotes Heck mit weißem Tail-Symbol, Rumpf nur sehr dezente Tail-Anbindung.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "preserve",
+          "region": "full_fuselage",
+          "color": "#FFFFFF"
+        },
+        {
+          "operation": "subtle_rear_accent",
+          "region": "tail_root",
+          "color": "#C90019",
+          "reach": "tiny",
+          "optional": true
+        }
+      ],
+      "geometrySuggestions": {
+        "accent": "Keine unbelegte große rote Wellenlinie auf den Rumpf malen."
+      },
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [],
+      "referenceUrls": [
+        "https://airlinegeeks.com/2026/10/09/livery-of-the-week-turkish-airlines/",
+        "https://tails.ab4.ca/"
+      ],
+      "legacyPattern": "clean_white"
+    },
+    "WZZ": {
+      "icao": "WZZ",
+      "name": "Wizz Air",
+      "priority": "P1",
+      "style": "magenta-violet-aft-swoosh",
+      "visualSignature": "Weißer Rumpf, nach hinten zunehmende breite magenta-violette Keile und Schwünge.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "overlap_curved_blocks",
+          "region": "aft_fuselage",
+          "color": [
+            "#C91B80",
+            "#263981"
+          ],
+          "order": [
+            "violet-under",
+            "magenta-over"
+          ],
+          "reach": "approximately-25-35%"
+        },
+        {
+          "operation": "fade_to_white",
+          "region": "mid_fuselage",
+          "color": "#FFFFFF",
+          "edge": "sharp_curved_not_gradient"
+        },
+        {
+          "operation": "preserve",
+          "region": "forebody",
+          "color": "#FFFFFF"
+        }
+      ],
+      "geometrySuggestions": {
+        "effect": "Dynamischer zweifarbiger Heckübergang, keine gleichförmige Halbierung."
+      },
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [],
+      "referenceUrls": [
+        "https://aviation.racetagger.cloud/blog/european-low-cost-airline-liveries-identification-guide",
+        "https://presse.unique-relations.at/news-wizz-air-enthuellt-spezielle-flugzeug-lackierung-zum-20-jaehrigen-jubilaeum?id=202547&l=deutsch&menueid=18760"
+      ],
+      "legacyPattern": "rear_blocks"
+    },
+    "BAW": {
+      "icao": "BAW",
+      "name": "British Airways",
+      "priority": "P1",
+      "style": "navy-belly-dark-to-white",
+      "visualSignature": "Weißer Oberrumpf, dunkler unterer Bauch mit geschwungener Trennlinie.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "fill",
+          "region": "belly",
+          "color": "#17304D",
+          "height": "lower-third",
+          "upperEdge": "shallow_swoop"
+        },
+        {
+          "operation": "taper",
+          "region": "nose_and_aft_belly",
+          "color": "#17304D",
+          "toward": "natural_body_end"
+        }
+      ],
+      "geometrySuggestions": {
+        "avoid": "Keine dicken roten Streifen frei erfinden; Tail Union-Flag-Design als SVG."
+      },
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [],
+      "referenceUrls": [
+        "https://www.aviation.wiki/commercial/british-airways",
+        "https://yesterdaysairlines.com/ba-liveries-1974-2015/"
+      ],
+      "legacyPattern": "belly_solid"
+    },
+    "AFR": {
+      "icao": "AFR",
+      "name": "Air France",
+      "priority": "P1",
+      "style": "white-minimal-blue-tail",
+      "visualSignature": "Hauptsächlich reines Weiß, sehr dezente Blau/Rot-Akzente nur soweit am echten Vorbild erkennbar.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "preserve",
+          "region": "fuselage",
+          "color": "#FFFFFF"
+        },
+        {
+          "operation": "subtle_accent",
+          "region": "aft_detail",
+          "color": "#0E3F75",
+          "optional": true,
+          "size": "tiny"
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [
+        "Ohne Air-France-Wortlogo ist das Tail der wichtigste Marker."
+      ],
+      "referenceUrls": [
+        "https://corporate.airfrance.com/sites/default/files/media-document/2025/01/af_dossier-de-presse_a220_en_0.pdf",
+        "https://airlinegeeks.com/2025/01/17/livery-of-the-week-air-france/"
+      ],
+      "legacyPattern": "clean_white"
+    },
+    "SWR": {
+      "icao": "SWR",
+      "name": "Swiss Air",
+      "priority": "P1",
+      "style": "white-red-tail-minimal",
+      "visualSignature": "Klassisch weiß, Tail sattrot; sehr zurückhaltender roter Tail-Ansatz nur soweit Referenz.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "preserve",
+          "region": "fuselage",
+          "color": "#FFFFFF"
+        },
+        {
+          "operation": "subtle_rear_accent",
+          "region": "tail_root",
+          "color": "#DD162D",
+          "optional": true,
+          "maxReach": "very-small"
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [
+        "Keine rote Fläche im vorderen Rumpf erfinden."
+      ],
+      "referenceUrls": [
+        "https://www.swiss.com/magazine/en/inside-swiss/behind-the-scenes/first-a350-with-a-swiss-cross"
+      ],
+      "legacyPattern": "clean_white"
+    },
+    "AUA": {
+      "icao": "AUA",
+      "name": "Austrian Airlines",
+      "priority": "P1",
+      "style": "red-tail-root-swoosh",
+      "visualSignature": "Weißer Rumpf, rote dynamische Hinterrumpf-Kurve vom Leitwerk zum Unterrumpf.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "curved_wedge",
+          "region": "aft_fuselage",
+          "color": "#CE1C32",
+          "reach": "approx-16-24%",
+          "edge": "swept_forward"
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [
+        "Rest bleibt vorwiegend weiß."
+      ],
+      "referenceUrls": [
+        "https://www.austrianairlines.ag/en/2019/02/25/retro-airbus-of-austrian-airlines-to-take-off-starting-tomorrow/",
+        "https://www.planetrackapp.com/de/blog/sonderlackierungen-oesterreich-schweiz"
+      ],
+      "legacyPattern": "rear_swoosh"
+    },
+    "ITY": {
+      "icao": "ITY",
+      "name": "ITA Airways",
+      "priority": "P1",
+      "style": "all-over-italian-blue",
+      "visualSignature": "Perlendes tiefblau über Rumpf und Leitwerk, Triebwerksgondeln weiß; feine Kontrastdetails erhalten.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "fill",
+          "region": "full_fuselage",
+          "color": "#164BB6",
+          "preserveLighting": true
+        },
+        {
+          "operation": "restore_detail",
+          "region": "surface",
+          "color": "original",
+          "layers": [
+            "window",
+            "doors",
+            "panels",
+            "shadows"
+          ]
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "blue-or-model-dependent",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [
+        "Tatsächliche ITA-Wortmarke wird wie gewünscht ausgelassen."
+      ],
+      "referenceUrls": [
+        "https://madegooddesigns.com/ita-airways-brand-guidelines/",
+        "https://de.wikipedia.org/wiki/ITA_Airways"
+      ],
+      "legacyPattern": "full_color"
+    },
+    "TUI": {
+      "icao": "TUI",
+      "name": "TUI fly",
+      "priority": "P1",
+      "style": "white-light-blue-rear-and-red-smile",
+      "visualSignature": "Weißer Grund mit hellblauem Hinterrumpf-Übergang, roter geschwungener Akzent nur wenn geometrisch glaubhaft.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "rear_wedge",
+          "region": "aft_fuselage",
+          "color": "#1B9BDA",
+          "reach": "medium",
+          "edge": "diagonal"
+        },
+        {
+          "operation": "thin_curved_accent",
+          "region": "rear_mid_fuselage",
+          "color": "#DA283A",
+          "optional": true,
+          "width": "subtle"
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [
+        "Tail-Smile über SVG nicht doppelt auf den Rumpf malen."
+      ],
+      "referenceUrls": [],
+      "legacyPattern": "rear_ribbons"
+    },
+    "SXS": {
+      "icao": "SXS",
+      "name": "SunExpress",
+      "priority": "P1",
+      "style": "blue-belly-yellow-accent",
+      "visualSignature": "Weiß mit tiefblauem Unterrumpf und warmgelber, entlang der Farbgrenze geführter Akzentlinie.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "fill",
+          "region": "belly",
+          "color": "#164879",
+          "height": "lower-third",
+          "upperEdge": "smooth_curve"
+        },
+        {
+          "operation": "narrow_band",
+          "region": "belly_top_edge",
+          "color": "#ECA537",
+          "width": "slim"
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [],
+      "referenceUrls": [
+        "https://www.sunexpress.com/de-de/unternehmen/die-sunexpress-welt/flugzeugflotte/",
+        "https://flyings.net/de/flight/xq131"
+      ],
+      "legacyPattern": "belly_with_line"
+    },
+    "PGT": {
+      "icao": "PGT",
+      "name": "Pegasus Airlines",
+      "priority": "P1",
+      "style": "red-and-yellow-tail-minimal",
+      "visualSignature": "Weiß, kräftige rot-gelbe Hecksignatur, auf Rumpf nur wenig zusätzliche Fläche.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "curved_wedge",
+          "region": "aft_fuselage",
+          "color": "#D52E42",
+          "reach": "short",
+          "optional": true
+        },
+        {
+          "operation": "small_accent",
+          "region": "rear",
+          "color": "#F5BE25",
+          "optional": true
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [],
+      "referenceUrls": [
+        "https://www.planetrackapp.com/airlines/turkey/pegasus-airlines",
+        "https://www.flypgs.com/en/press-room/press-releases/pegasus-takes-delivery-of-its-100th-aircraft-cumhuriyet"
+      ],
+      "legacyPattern": "clean_white"
+    },
+    "UAE": {
+      "icao": "UAE",
+      "name": "Emirates",
+      "priority": "P1",
+      "style": "white-body-flag-tail",
+      "visualSignature": "Weißer Rumpf, UAE-Flaggenmotiv am Tail; mit höchstens zartem goldenen Dekorakzent ohne Wortmarke.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "preserve",
+          "region": "fuselage",
+          "color": "#FFFFFF"
+        },
+        {
+          "operation": "fine_accent",
+          "region": "fuselage_upper",
+          "color": "#C69C5A",
+          "optional": true,
+          "avoidIfNotVerified": true
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "very-schematic",
+      "reviewNotes": [
+        "Goldene Emirates-Schriftzüge nicht durch frei erfundene Goldbänder ersetzen."
+      ],
+      "referenceUrls": [
+        "https://www.emirates.com/media-centre/emirates-unveils-new-signature-livery-for-its-fleet/",
+        "https://www.emirates.com/media-centre/emirates-unveils-a-striking-new-uae-flag-livery-on-its-a380/"
+      ],
+      "legacyPattern": "clean_white"
+    },
+    "QTR": {
+      "icao": "QTR",
+      "name": "Qatar Airways",
+      "priority": "P1",
+      "style": "gray-white-wine-red-tail",
+      "visualSignature": "Sehr heller grau-weißer Rumpf, tief bordeauxrotes Tail-Symbol, nur dezente Heckanbindung.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "fill",
+          "region": "fuselage",
+          "color": "#F5F3F4"
+        },
+        {
+          "operation": "subtle_accent",
+          "region": "aft",
+          "color": "#772E50",
+          "optional": true,
+          "maxReach": "tiny"
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [],
+      "referenceUrls": [
+        "https://airlinegeeks.com/2026/09/04/livery-of-the-week-qatar-airways/",
+        "https://www.qatarairways.com/en-ge/press-releases/2006/Sep/aboutus_news_20sep06.html"
+      ],
+      "legacyPattern": "clean_white"
+    },
+    "EIN": {
+      "icao": "EIN",
+      "name": "Aer Lingus",
+      "priority": "P1",
+      "style": "white-green-tail",
+      "visualSignature": "Weißer Rumpf mit grünem Heckübergang und gegebenenfalls grünem Bauchdetail.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "rear_wedge",
+          "region": "aft_fuselage",
+          "color": "#007B62",
+          "reach": "medium",
+          "edge": "soft_curve",
+          "optional": true
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [],
+      "referenceUrls": [
+        "https://mediacentre.aerlingus.com/news/17012019/aer-lingus-unveils-brand-refresh"
+      ],
+      "legacyPattern": "clean_white"
+    },
+    "ACA": {
+      "icao": "ACA",
+      "name": "Air Canada",
+      "priority": "P1",
+      "style": "white-dark-belly-red-tail",
+      "visualSignature": "Weißer Hauptkörper mit dunklem Bauch und rotem Tail-Motiv.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "fill",
+          "region": "lower_belly",
+          "color": "#111111",
+          "upperEdge": "tapered_curve",
+          "height": "lower-quarter"
+        },
+        {
+          "operation": "restore_detail",
+          "region": "surface",
+          "color": "original",
+          "layers": [
+            "doors",
+            "windows",
+            "panel"
+          ]
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [
+        "Die Bauchfläche ist in der aktuellen Flotte und Lackierungsgeneration zu prüfen; bei Unsicherheit weglassen."
+      ],
+      "referenceUrls": [
+        "https://www.aircanada.com/ca/en/aco/home/about/media/new-livery.html",
+        "https://www.aircanada.com/content/dam/aircanada/portal/documents/PDF/media/livery/illustrative_guide_en.pdf"
+      ],
+      "legacyPattern": "belly_solid"
+    },
+    "UAL": {
+      "icao": "UAL",
+      "name": "United",
+      "priority": "P1",
+      "style": "blue-aft-bands-and-white",
+      "visualSignature": "Weißer Rumpf mit blauem Heck und eher kurzen, übereinander liegenden Blautönen am Hinterrumpf.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "curved_ribbons",
+          "region": "aft_fuselage",
+          "color": [
+            "#0C4D92",
+            "#5DA7D5"
+          ],
+          "count": 2,
+          "reach": "short",
+          "softEdges": true,
+          "optional": true
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [
+        "Bei United überwiegt häufig der weiße Rumpf; keine riesigen blauen Flächen hinzuerfinden."
+      ],
+      "referenceUrls": [
+        "https://united.mediaroom.com/2019-04-24-Out-with-the-Gold-in-with-the-Blue-United-Airlines-Unveils-its-Next-Fleet-Paint-Design"
+      ],
+      "legacyPattern": "rear_ribbons"
+    },
+    "DAL": {
+      "icao": "DAL",
+      "name": "Delta",
+      "priority": "P1",
+      "style": "white-upper-dark-blue-belly",
+      "visualSignature": "Oberrumpf weiß und unterer Bauch dunkelblau, rotes Heck-Element über Tail-SVG.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "fill",
+          "region": "lower_belly",
+          "color": "#152C56",
+          "height": "lower-quarter-to-third",
+          "edge": "tapered"
+        },
+        {
+          "operation": "preserve",
+          "region": "top_fuselage",
+          "color": "#FFFFFF"
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [],
+      "referenceUrls": [
+        "https://deltamuseum.org/research/history/delta-brand/aircraft-livery/mainline-livery-1029-present"
+      ],
+      "legacyPattern": "belly_solid"
+    },
+    "FIN": {
+      "icao": "FIN",
+      "name": "Finnair",
+      "priority": "P2",
+      "style": "white-navy-tail-minimal",
+      "visualSignature": "Weiße Maschine, dunkles Tail-Symbol, allenfalls sehr kleine blaue Akzente.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "preserve",
+          "region": "full_fuselage",
+          "color": "#FFFFFF"
+        },
+        {
+          "operation": "subtle_accent",
+          "region": "small_rear",
+          "color": "#123B71",
+          "optional": true
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [],
+      "referenceUrls": [],
+      "legacyPattern": "clean_white"
+    },
+    "IBE": {
+      "icao": "IBE",
+      "name": "Iberia",
+      "priority": "P2",
+      "style": "white-red-yellow-tail",
+      "visualSignature": "Weißes Flugzeug mit rot-gelbem Tail-Design und zurückhaltendem Heckansatz.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "preserve",
+          "region": "full_fuselage",
+          "color": "#FFFFFF"
+        },
+        {
+          "operation": "curved_wedge",
+          "region": "aft_fuselage",
+          "color": "#C42132",
+          "optional": true,
+          "reach": "short"
+        },
+        {
+          "operation": "narrow_band",
+          "region": "aft_accent",
+          "color": "#F4B53A",
+          "optional": true
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [],
+      "referenceUrls": [
+        "https://airlinegeeks.com/2026/11/20/livery-of-the-week-iberias-red-and-yellow-design/"
+      ],
+      "legacyPattern": "clean_white"
+    },
+    "TAP": {
+      "icao": "TAP",
+      "name": "TAP Air Portugal",
+      "priority": "P2",
+      "style": "white-red-green-rear",
+      "visualSignature": "Weißer Rumpf, wenige dynamische rot-grüne Heckakzente.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "curved_ribbons",
+          "region": "aft_fuselage",
+          "color": [
+            "#148E57",
+            "#EE3E43"
+          ],
+          "count": 2,
+          "reach": "short",
+          "optional": true
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [],
+      "referenceUrls": [],
+      "legacyPattern": "rear_swoosh"
+    },
+    "BTI": {
+      "icao": "BTI",
+      "name": "airBaltic",
+      "priority": "P2",
+      "style": "white-green-underbody",
+      "visualSignature": "Überwiegend weiß mit sattgrünem Tail und grüner, über den unteren Hinterrumpf reichender Fläche.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "rear_wedge",
+          "region": "aft_lower_fuselage",
+          "color": "#B9D532",
+          "reach": "medium",
+          "edge": "smooth"
+        },
+        {
+          "operation": "preserve",
+          "region": "upper_and_nose",
+          "color": "#FFFFFF"
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [],
+      "referenceUrls": [],
+      "legacyPattern": "rear_swoosh"
+    },
+    "ETD": {
+      "icao": "ETD",
+      "name": "Etihad Airways",
+      "priority": "P2",
+      "style": "gold-geometric-tail",
+      "visualSignature": "Heller sandfarbener Rumpf, geometrische Gold-/Beige-Pattern nur hinten, markantes Tail.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "fill",
+          "region": "fuselage",
+          "color": "#FAF8F2"
+        },
+        {
+          "operation": "angled_polygons",
+          "region": "aft_fuselage",
+          "color": [
+            "#C4AF8D",
+            "#E0D2BB"
+          ],
+          "count": 3,
+          "coverage": "moderate"
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [],
+      "referenceUrls": [],
+      "legacyPattern": "geometric_rear"
+    },
+    "SIA": {
+      "icao": "SIA",
+      "name": "Singapore Airlines",
+      "priority": "P2",
+      "style": "navy-gold-cheatlines",
+      "visualSignature": "Cremeweißer Rumpf mit dünnem, horizontal leicht gebogenem dunkelblau-goldenem Zierband.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "narrow_band",
+          "region": "upper_mid_fuselage",
+          "color": "#142B5C",
+          "width": "thin"
+        },
+        {
+          "operation": "narrow_band",
+          "region": "under_navy",
+          "color": "#BC9A45",
+          "width": "very-thin"
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [],
+      "referenceUrls": [],
+      "legacyPattern": "cheatline"
+    },
+    "AIC": {
+      "icao": "AIC",
+      "name": "Air India",
+      "priority": "P2",
+      "style": "white-red-burgundy-geometric",
+      "visualSignature": "Heller Rumpf mit dekorativ roter/bordeauxroter Heckgeometrie, grob vereinfacht.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "angled_polygons",
+          "region": "aft_fuselage",
+          "color": [
+            "#9E143E",
+            "#442656"
+          ],
+          "count": 2,
+          "coverage": "moderate"
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [
+        "Bei Air India 2023+ Entwurf und ältere Flugzeuge unterscheiden; nicht sämtliche Registrierungen gleichsetzen."
+      ],
+      "referenceUrls": [],
+      "legacyPattern": "geometric_rear"
+    },
+    "SAS": {
+      "icao": "SAS",
+      "name": "SAS",
+      "priority": "P2",
+      "style": "white-deep-blue-rear",
+      "visualSignature": "Heller Rumpf mit großem, aber kurzem dunkelblauem Tail-Ansatz.",
+      "orderedPaintInstructions": [
+        {
+          "operation": "curved_wedge",
+          "region": "aft_fuselage",
+          "color": "#153B9C",
+          "reach": "medium",
+          "edge": "smooth"
+        }
+      ],
+      "geometrySuggestions": {},
+      "nacelles": "white",
+      "winglets": "retain-original",
+      "tail": "existing-ab4-tail-svg",
+      "avoid": [
+        "Airline-Namen, Buchstaben und Nummern auf Rumpf/Triebwerken",
+        "flächige Farbe über Fenster/Cockpit/Eingänge",
+        "geradlinige Farbkanten an Stellen, die im Vorbild geschwungen sind",
+        "unnötige erfundene Streifen, wenn das Original bewusst minimalistisch ist"
+      ],
+      "accuracy": "schematic",
+      "reviewNotes": [],
+      "referenceUrls": [],
+      "legacyPattern": "rear_swoosh"
+    }
+  },
+  "fallbackRules": {
+    "preserveOld163Profiles": true,
+    "unreviewed": "Bestehende v1-Signatur beibehalten, aber nicht behaupten, sie sei geprüft",
+    "neutral": "Weißer Rumpf + fertiges Tail-SVG; nicht zusätzliche Fantasie-Farbe auftragen"
+  },
+  "outOfScope": [
+    "Flugzeugtypen und Flugzeuggeometrie",
+    "Maskenerkennung aus Fotos",
+    "Außenbeleuchtung",
+    "Sonderlackierungen, außer separat registrierungsbestätigt"
+  ]
+}

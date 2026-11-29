@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-23",
+  "links": [
+    {
+      "title": "FAA AIP – Use of Aircraft Lights",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_1.1.html",
+      "supports": "generic on/off use, caveats and below-10000-ft recommendation"
+    },
+    {
+      "title": "Lufthansa – Aircraft lights explained, Sep 2026",
+      "url": "https://www.lufthansa.com/ir/en/articles/explore-flying/aircraft-lights-explained",
+      "supports": "red/green/white NAV, Airbus often double, Boeing typically single strobe"
+    },
+    {
+      "title": "US 14 CFR 25.1401",
+      "url": "https://www.law.cornell.edu/cfr/text/14/25.1401",
+      "supports": "effective anticollision flash frequency 40–100 cycles per minute"
+    },
+    {
+      "title": "FlyByWire A32NX – Exterior lighting",
+      "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/ext-lt/",
+      "supports": "A320 wingtip+tail synchronized strobe, beacon, logo, wing, nose, gear logic; simulator-oriented"
+    },
+    {
+      "title": "737 NG exterior lighting",
+      "url": "https://v1prep.com/library/b737-lighting.html",
+      "supports": "NG landing, taxi and wingroot turnoff locations; FCOM-based instructor site"
+    },
+    {
+      "title": "B747-400 external lighting",
+      "url": "https://preflightbase.com/en/b747/general.html",
+      "supports": "B744 landing wing leading edges, turnoff nose gear, strobes/tail and beacon"
+    },
+    {
+      "title": "B787-9 exterior lights",
+      "url": "https://preflightbase.com/en/787/guide-01-2-lights.html",
+      "supports": "787 gear-dependent nose lights, wingroot landing, NAV and strobe positions"
+    },
+    {
+      "title": "Embraer E190/195 – Exterior light maintenance training text",
+      "url": "https://pdfcoffee.com/maintenance-training-manual-embraer-erj-190-195-ge-cf34-pdf-free.html",
+      "supports": "E190 4 wingtip strobes and alternate front/aft on same wing (legacy), aft wingtip white NAV, upper/lower beacon"
+    },
+    {
+      "title": "ATR 72-600 FCOM (web-transcribed)",
+      "url": "https://studylib.net/doc/27619606/atr-72-600-fcom",
+      "supports": "ATR top-fin beacon, gear fairing landing lights, nose taxi lights, optional logo"
+    },
+    {
+      "title": "Airbus – exterior lights overview",
+      "url": "https://www.airbus.com/en/newsroom/news/2017-05-red-green-and-white-shedding-light-on-aircraft-illumination",
+      "supports": "23 exterior lights A320, 41 A350 (manufacturer source)"
+    }
+  ]
+}

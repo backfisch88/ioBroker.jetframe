@@ -1,0 +1,595 @@
+{
+  "schemaVersion": "1.0.0",
+  "units": {
+    "periodMs": "ms",
+    "pulsesOffsetMs": "ms",
+    "durationMs": "ms"
+  },
+  "renderingNotes": {
+    "orientation": "Every aircraft nose points right. Light colors are defined by AIRCRAFT PORT/STARBOARD, not screen-left/screen-right. Configure visibleSide explicitly.",
+    "farWing": "Use wing geometry and occlusion; do not draw both red and green navigation lights on the same visible wingtip.",
+    "intensity": "Strobes shortest and brightest, beacon medium bright red, steady NAV weak, landing very bright with forward glow",
+    "stablePhase": "Compute flashes against common monotonic simulation clock. Keep deterministic phase per aircraft; do not randomize each animation frame.",
+    "strobePatternCaveat": "Airbus often appears double-flash and Boeing often single-flash (Lufthansa 2026); varies by installation and LED retrofit. All durations below are visual presets, not certified hardware timing.",
+    "beaconPatternCaveat": "Approx 50-60 cycles/min visual simulation; light-system requirements specify 40-100 effective cycles/min; do not assume all families have same physical hardware."
+  },
+  "groups": {
+    "AIRBUS_A320": {
+      "icao": [
+        "A318",
+        "A319",
+        "A19N",
+        "A320",
+        "A20N",
+        "A321",
+        "A21N"
+      ],
+      "manufacturer": "Airbus",
+      "profileFor": "A320 family",
+      "strobe": {
+        "visualPreset": "double",
+        "periodMs": 1100,
+        "pulsesOffsetMs": [
+          0,
+          140
+        ],
+        "durationMs": 55,
+        "locations": [
+          "port_wingtip",
+          "starboard_wingtip",
+          "tailcone"
+        ]
+      },
+      "beacon": {
+        "periodMs": 1050,
+        "durationMs": 115,
+        "locations": [
+          "fuselage_top",
+          "fuselage_bottom"
+        ]
+      },
+      "nav": {
+        "steady": true,
+        "locations": [
+          "port_red",
+          "starboard_green",
+          "aft_white"
+        ]
+      },
+      "landing": {
+        "mount": [
+          "two retractable underwing fixtures"
+        ],
+        "gearIndependent": true
+      },
+      "taxi": {
+        "mount": [
+          "nose_gear_strut"
+        ],
+        "offWhenNoseGearRetracted": true
+      },
+      "turnoff": {
+        "mount": [
+          "nose_gear_strut"
+        ],
+        "offWhenNoseGearRetracted": true
+      },
+      "logo": {
+        "mountedOn": "horizontal stabilizer pointing at fin",
+        "autoIllumination": "NAV+LOGO selected AND (ground struts compressed OR slats extended); equipment dependent"
+      },
+      "wingInspection": {
+        "mount": "fuselage lights illuminating leading edges/intakes",
+        "default": false
+      },
+      "confidence": "documented with Airbus-family simulator and FCOM-oriented sources; flash microtiming illustrative"
+    },
+    "AIRBUS_WIDEBODY": {
+      "icao": [
+        "A332",
+        "A333",
+        "A338",
+        "A339",
+        "A343",
+        "A346",
+        "A359",
+        "A35K",
+        "A388"
+      ],
+      "manufacturer": "Airbus",
+      "profileFor": "A330/A340/A350/A380 shared behavior only",
+      "strobe": {
+        "visualPreset": "double_approx",
+        "periodMs": 1100,
+        "pulsesOffsetMs": [
+          0,
+          140
+        ],
+        "durationMs": 55,
+        "locations": [
+          "wingtips",
+          "tail"
+        ]
+      },
+      "beacon": {
+        "periodMs": 1050,
+        "durationMs": 115,
+        "locations": [
+          "fuselage_top",
+          "fuselage_bottom"
+        ]
+      },
+      "nav": {
+        "steady": true,
+        "locations": [
+          "port_red",
+          "starboard_green",
+          "aft_white"
+        ]
+      },
+      "landing": {
+        "mount": [
+          "type-specific"
+        ],
+        "gearIndependent": "varies"
+      },
+      "taxi": {
+        "mount": [
+          "nose_landing_gear or other type-specific"
+        ],
+        "offWhenNoseGearRetracted": true
+      },
+      "turnoff": {
+        "mount": [
+          "type-specific"
+        ],
+        "offWhenNoseGearRetracted": "varies"
+      },
+      "logo": {
+        "mountedOn": "illuminates fin, type/option-dependent"
+      },
+      "wingInspection": {
+        "default": false
+      },
+      "confidence": "specific A350 exterior-light distribution confirmed, positions and exact flash need type-specific masking"
+    },
+    "BOEING_737": {
+      "icao": [
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B37M",
+        "B38M",
+        "B39M",
+        "B3XM"
+      ],
+      "manufacturer": "Boeing",
+      "profileFor": "737 Classic/NG/MAX; NG mounting details, variants differ",
+      "strobe": {
+        "visualPreset": "single",
+        "periodMs": 1100,
+        "pulsesOffsetMs": [
+          0
+        ],
+        "durationMs": 70,
+        "locations": [
+          "port_wingtip",
+          "starboard_wingtip",
+          "aft_strobe"
+        ]
+      },
+      "beacon": {
+        "periodMs": 1050,
+        "durationMs": 115,
+        "locations": [
+          "fuselage_top",
+          "fuselage_bottom"
+        ]
+      },
+      "nav": {
+        "steady": true,
+        "locations": [
+          "port_red",
+          "starboard_green",
+          "aft_white_wingtips"
+        ]
+      },
+      "landing": {
+        "mount": [
+          "NG fixed wing leading-edge lights",
+          "NG retractable lower-fuselage lights"
+        ],
+        "gearIndependent": true,
+        "note": "NG details, some MAX configurations differ"
+      },
+      "taxi": {
+        "mount": [
+          "nose_gear_strut"
+        ],
+        "offWhenNoseGearRetracted": true
+      },
+      "turnoff": {
+        "mount": [
+          "wing_roots"
+        ],
+        "offWhenNoseGearRetracted": false
+      },
+      "logo": {
+        "mountedOn": "lights fin at night; independently switched"
+      },
+      "wingInspection": {
+        "default": false
+      },
+      "confidence": "B737NG locations documented; MAX differences require airframe-specific optional override"
+    },
+    "BOEING_747": {
+      "icao": [
+        "B741",
+        "B742",
+        "B743",
+        "B744",
+        "B748"
+      ],
+      "manufacturer": "Boeing",
+      "profileFor": "747-400 as documented; B748 positions override after checking",
+      "strobe": {
+        "visualPreset": "single",
+        "periodMs": 1100,
+        "pulsesOffsetMs": [
+          0
+        ],
+        "durationMs": 70,
+        "locations": [
+          "port_wingtip",
+          "starboard_wingtip",
+          "tailcone"
+        ]
+      },
+      "beacon": {
+        "periodMs": 1050,
+        "durationMs": 115,
+        "locations": [
+          "fuselage_top",
+          "fuselage_bottom"
+        ]
+      },
+      "nav": {
+        "steady": true,
+        "locations": [
+          "port_red",
+          "starboard_green",
+          "tail_white"
+        ]
+      },
+      "landing": {
+        "mount": [
+          "two landing lights in each wing leading edge on B744"
+        ],
+        "gearIndependent": true
+      },
+      "taxi": {
+        "mount": [
+          "nose_gear"
+        ],
+        "offWhenNoseGearRetracted": true
+      },
+      "turnoff": {
+        "mount": [
+          "nose_gear"
+        ],
+        "offWhenNoseGearRetracted": true
+      },
+      "logo": {
+        "mountedOn": "horizontal stabilizer illuminating fin"
+      },
+      "wingInspection": {
+        "default": false
+      },
+      "confidence": "B744 details verified from FCOM-oriented source; B748 uses fallback until separate light location review"
+    },
+    "BOEING_787": {
+      "icao": [
+        "B788",
+        "B789",
+        "B78X"
+      ],
+      "manufacturer": "Boeing",
+      "profileFor": "787 Dreamliner",
+      "strobe": {
+        "visualPreset": "single_approx",
+        "periodMs": 1100,
+        "pulsesOffsetMs": [
+          0
+        ],
+        "durationMs": 70,
+        "locations": [
+          "port_wingtip",
+          "starboard_wingtip",
+          "tailcone"
+        ]
+      },
+      "beacon": {
+        "periodMs": 1050,
+        "durationMs": 115,
+        "locations": [
+          "fuselage_top",
+          "fuselage_bottom"
+        ]
+      },
+      "nav": {
+        "steady": true,
+        "locations": [
+          "port_red",
+          "starboard_green",
+          "aft_white_wingtips_and_tailcone"
+        ]
+      },
+      "landing": {
+        "mount": [
+          "wing-root landing",
+          "nose-gear landing"
+        ],
+        "note": "nose-gear-mounted landing lights only when gear down"
+      },
+      "taxi": {
+        "mount": [
+          "nose_gear"
+        ],
+        "offWhenNoseGearRetracted": true
+      },
+      "turnoff": {
+        "mount": [
+          "wing_roots"
+        ],
+        "offWhenNoseGearRetracted": false
+      },
+      "logo": {
+        "mountedOn": "stabilizers illuminating fin"
+      },
+      "wingInspection": {
+        "default": false
+      },
+      "confidence": "documented via B787 FCOM-oriented instructional source; flash pattern is approximation"
+    },
+    "BOEING_OTHER": {
+      "icao": [
+        "B752",
+        "B753",
+        "B762",
+        "B763",
+        "B764",
+        "B772",
+        "B77L",
+        "B773",
+        "B77W",
+        "B778",
+        "B779"
+      ],
+      "manufacturer": "Boeing",
+      "profileFor": "shared Boeing procedural fallback; do not assume one fixture layout",
+      "strobe": {
+        "visualPreset": "single_approx",
+        "periodMs": 1100,
+        "pulsesOffsetMs": [
+          0
+        ],
+        "durationMs": 70,
+        "locations": [
+          "wingtips",
+          "tail_if_installed"
+        ]
+      },
+      "beacon": {
+        "periodMs": 1050,
+        "durationMs": 115,
+        "locations": [
+          "fuselage_top",
+          "fuselage_bottom"
+        ]
+      },
+      "nav": {
+        "steady": true,
+        "locations": [
+          "port_red",
+          "starboard_green",
+          "aft_white"
+        ]
+      },
+      "landing": {
+        "mount": [
+          "type-specific"
+        ],
+        "gearIndependent": "varies"
+      },
+      "taxi": {
+        "mount": [
+          "type-specific"
+        ],
+        "offWhenNoseGearRetracted": "if gear-mounted"
+      },
+      "turnoff": {
+        "mount": [
+          "type-specific"
+        ]
+      },
+      "logo": {
+        "mountedOn": "type-specific"
+      },
+      "wingInspection": {
+        "default": false
+      },
+      "confidence": "generic Boeing fallback only, location verification required"
+    },
+    "EMBRAER_EJET": {
+      "icao": [
+        "E170",
+        "E175",
+        "E75L",
+        "E75S",
+        "E190",
+        "E195",
+        "E135",
+        "E145"
+      ],
+      "manufacturer": "Embraer",
+      "profileFor": "E170/175/190/195 classic",
+      "strobe": {
+        "visualPreset": "alternating_front_rear_per_wing",
+        "periodMs": 1200,
+        "pulsesOffsetMs": [
+          0,
+          600
+        ],
+        "durationMs": 60,
+        "locations": [
+          "port_wingtip_front",
+          "port_wingtip_rear",
+          "starboard_wingtip_front",
+          "starboard_wingtip_rear"
+        ],
+        "note": "strobe units on same side flash alternately for legacy non-LED equipment; verify LED units"
+      },
+      "beacon": {
+        "periodMs": 1100,
+        "durationMs": 110,
+        "locations": [
+          "fuselage_top",
+          "wing_to_fuselage_fairing_bottom"
+        ]
+      },
+      "nav": {
+        "steady": true,
+        "locations": [
+          "port_wingtip_forward_red",
+          "starboard_wingtip_forward_green",
+          "aft_white_port_wingtip",
+          "aft_white_starboard_wingtip"
+        ]
+      },
+      "landing": {
+        "mount": [
+          "wing_root/lower fairing and nose areas, configuration specific"
+        ]
+      },
+      "taxi": {
+        "mount": [
+          "two wing-fuselage fairing lights",
+          "one nose gear light"
+        ],
+        "offWhenNoseGearRetracted": "nose light only"
+      },
+      "turnoff": {
+        "mount": [
+          "not assumed until individual model verification"
+        ]
+      },
+      "logo": {
+        "mountedOn": "illuminates vertical fin"
+      },
+      "wingInspection": {
+        "default": false
+      },
+      "confidence": "Embraer training material supports 4 strobes and two aft white navigation lights; microtiming visual only"
+    },
+    "EMBRAER_E2": {
+      "icao": [
+        "E290",
+        "E295",
+        "E2A0",
+        "E2A5"
+      ],
+      "manufacturer": "Embraer",
+      "profileFor": "E2 needs dedicated fixture verification",
+      "inherits": "EMBRAER_EJET",
+      "strobe": {
+        "visualPreset": "single_unknown",
+        "periodMs": 1150,
+        "pulsesOffsetMs": [
+          0
+        ],
+        "durationMs": 60,
+        "locations": [
+          "type_specific_wingtips"
+        ],
+        "note": "do not assume alternating pattern verified for E2"
+      },
+      "confidence": "fallback, not model-verified"
+    },
+    "ATR_42_72": {
+      "icao": [
+        "AT43",
+        "AT45",
+        "AT46",
+        "AT72",
+        "AT75",
+        "AT76"
+      ],
+      "manufacturer": "ATR",
+      "profileFor": "ATR 42/72",
+      "strobe": {
+        "visualPreset": "single_approx",
+        "periodMs": 1150,
+        "pulsesOffsetMs": [
+          0
+        ],
+        "durationMs": 65,
+        "locations": [
+          "port_wingtip",
+          "starboard_wingtip",
+          "tailcone"
+        ]
+      },
+      "beacon": {
+        "periodMs": 1050,
+        "durationMs": 120,
+        "locations": [
+          "TOP_OF_VERTICAL_FIN",
+          "center_fuselage_bottom"
+        ]
+      },
+      "nav": {
+        "steady": true,
+        "locations": [
+          "port_red",
+          "starboard_green",
+          "tailcone_white"
+        ]
+      },
+      "landing": {
+        "mount": [
+          "forward_main_landing_gear_fairing_bay_l/r"
+        ],
+        "gearIndependent": true
+      },
+      "taxi": {
+        "mount": [
+          "TWO_nose_gear_lights"
+        ],
+        "offWhenNoseGearRetracted": true
+      },
+      "turnoff": {
+        "mount": [
+          "not separately specified"
+        ]
+      },
+      "logo": {
+        "mountedOn": "optional under horizontal stabilizer"
+      },
+      "wingInspection": {
+        "mount": "fuselage illuminates leading edges and engine intakes",
+        "default": false
+      },
+      "confidence": "ATR72 FCOM details confirmed; visual blink timing approximate"
+    }
+  },
+  "unknownType": {
+    "profile": "GENERIC_JET",
+    "fallback": true,
+    "warning": "Use common light behavior only. No exact geometry or strobe cadence. Never treat a helicopter as an airliner."
+  }
+}

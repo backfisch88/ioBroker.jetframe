@@ -18,6 +18,7 @@ var __copyProps = (to, from, except, desc) => {
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 var states_exports = {};
 __export(states_exports, {
+  cityOnly: () => cityOnly,
   clearFlight: () => clearFlight,
   desiredReadWrite: () => desiredReadWrite,
   ensureBaseStates: () => ensureBaseStates,
@@ -30,7 +31,6 @@ __export(states_exports, {
 });
 module.exports = __toCommonJS(states_exports);
 var import_geo = require("./geo");
-var import_images = require("./images");
 var import_lang = require("./lang");
 const LAST_SPEECH_TRIGGER = {};
 const READ_ONLY_ROLES = /* @__PURE__ */ new Set(["value", "indicator"]);
@@ -90,7 +90,6 @@ async function ensureBaseStates(adapter, config) {
   await ensureState(adapter, `${config.dpRoot}.lastUpdate`, "", "string", "text");
   await ensureState(adapter, `${config.dpRoot}.allCount`, 0, "number", "value");
   await ensureState(adapter, `${config.dpRoot}.matchCount`, 0, "number", "value");
-  await ensureState(adapter, `${config.dpRoot}.clearImageCache`, false, "boolean", "button");
   await ensureState(adapter, config.airportJsonDp, "[]", "string", "json");
   await ensureState(adapter, `${config.dpRoot}.airportjsonLastUpdate`, "", "string", "text");
   await ensureState(adapter, `${config.dpRoot}.specialLiveries`, "[]", "string", "json");
@@ -158,6 +157,7 @@ async function ensureFlightStates(adapter, base) {
     ".airlineName",
     ".airlineIata",
     ".airlineIcao",
+    ".ownerName",
     ".originIata",
     ".destIata",
     ".originName",
@@ -176,25 +176,18 @@ async function ensureFlightStates(adapter, base) {
     ".aircraftType",
     ".registration",
     ".manufacturer",
-    ".manufacturerLogoText",
-    ".manufacturerLogoUrl",
     ".aircraftTypeText",
     ".aircraftSize",
     ".squawk",
     ".emergency",
     ".emergencyType",
     ".emergencyText",
-    ".logoUrl",
-    ".jetphotosUrl",
-    ".jetphotosImageUrl",
-    ".localLogoUrl",
-    ".localImageUrl",
-    ".finalImageUrl",
     ".specialText",
     ".specialLiveryTitle",
     ".specialLiveryDescription",
     ".specialLiveryFull",
     ".specialLiveryVisText",
+    ".specialLiveryKey",
     ".specialDisplayText",
     ".speechText"
   ];
@@ -296,7 +289,7 @@ async function setForeignStateChanged(adapter, id, value, ack = true) {
 }
 async function writeFlight(adapter, config, base, a) {
   const routeCallsign = String(a.routeCallsign || a.callsign || "").trim().toUpperCase();
-  const display = await buildDisplayInfo(adapter, config, a);
+  const display = buildDisplayInfo(adapter, config, a);
   display.speechText = await buildSpeechTextForWrite(adapter, base, a, display);
   await setForeignStateChanged(adapter, `${base}.text`, buildMessage(a, config.contentLang), true);
   const rawCallsign = String(a.rawCallsign || a.callsign || "").trim();
@@ -327,6 +320,7 @@ async function writeFlight(adapter, config, base, a) {
   await setForeignStateChanged(adapter, `${base}.airlineName`, a.airlineName || "", true);
   await setForeignStateChanged(adapter, `${base}.airlineIata`, a.airlineIata || "", true);
   await setForeignStateChanged(adapter, `${base}.airlineIcao`, a.airlineIcao || "", true);
+  await setForeignStateChanged(adapter, `${base}.ownerName`, a.ownerName || "", true);
   await setForeignStateChanged(adapter, `${base}.originIata`, a.originIata || "", true);
   await setForeignStateChanged(adapter, `${base}.destIata`, a.destIata || "", true);
   await setForeignStateChanged(adapter, `${base}.originName`, a.originName || "", true);
@@ -346,24 +340,12 @@ async function writeFlight(adapter, config, base, a) {
   await setForeignStateChanged(adapter, `${base}.aircraftType`, a.aircraftType || a.type || "", true);
   await setForeignStateChanged(adapter, `${base}.registration`, a.registration || "", true);
   await setForeignStateChanged(adapter, `${base}.manufacturer`, display.manufacturer, true);
-  await setForeignStateChanged(adapter, `${base}.manufacturerLogoText`, display.manufacturerLogoText, true);
-  await setForeignStateChanged(adapter, `${base}.manufacturerLogoUrl`, display.manufacturerLogoUrl, true);
   await setForeignStateChanged(adapter, `${base}.aircraftTypeText`, display.aircraftTypeText, true);
   await setForeignStateChanged(adapter, `${base}.aircraftSize`, display.aircraftSize, true);
   await setForeignStateChanged(adapter, `${base}.squawk`, a.squawk || "", true);
   await setForeignStateChanged(adapter, `${base}.emergency`, a.emergency || "", true);
   await setForeignStateChanged(adapter, `${base}.emergencyType`, a.emergencyType || "", true);
   await setForeignStateChanged(adapter, `${base}.emergencyText`, a.emergencyText || "", true);
-  await setForeignStateChanged(adapter, `${base}.logoUrl`, a.logoUrl || "", true);
-  await setForeignStateChanged(adapter, `${base}.jetphotosUrl`, a.jetphotosUrl || "", true);
-  await setForeignStateChanged(adapter, `${base}.jetphotosImageUrl`, a.jetphotosImageUrl || "", true);
-  const localLogoUrl = await keepExistingStringState(adapter, `${base}.localLogoUrl`, a.localLogoUrl);
-  const localImageUrl = await keepExistingStringState(adapter, `${base}.localImageUrl`, a.localImageUrl);
-  const preferredImage = a.jetphotosImageUrl || a.finalImageUrl || localImageUrl || "";
-  const finalImageUrl = await keepExistingStringState(adapter, `${base}.finalImageUrl`, preferredImage);
-  await setForeignStateChanged(adapter, `${base}.localLogoUrl`, localLogoUrl, true);
-  await setForeignStateChanged(adapter, `${base}.localImageUrl`, localImageUrl, true);
-  await setForeignStateChanged(adapter, `${base}.finalImageUrl`, finalImageUrl, true);
   await setForeignStateChanged(adapter, `${base}.altitudeFt`, Math.round(a.altFt || 0), true);
   await setForeignStateChanged(adapter, `${base}.speedKt`, Math.round(a.speedKt || 0), true);
   await setForeignStateChanged(adapter, `${base}.verticalRate`, Math.round(a.verticalRate || 0), true);
@@ -404,6 +386,7 @@ async function writeFlight(adapter, config, base, a) {
   await setForeignStateChanged(adapter, `${base}.specialLiveryDescription`, a.specialLiveryDescription || "", true);
   await setForeignStateChanged(adapter, `${base}.specialLiveryFull`, a.specialLiveryFull || "", true);
   await setForeignStateChanged(adapter, `${base}.specialLiveryVisText`, a.specialLiveryVisText || "", true);
+  await setForeignStateChanged(adapter, `${base}.specialLiveryKey`, a.specialLiveryKey || "", true);
   await setForeignStateChanged(adapter, `${base}.specialDisplayText`, display.specialDisplayText, true);
   await setForeignStateChanged(adapter, `${base}.speechText`, display.speechText, true);
   await setForeignStateChanged(adapter, `${base}.isSpecial`, !!a.isSpecial, true);
@@ -426,6 +409,7 @@ async function clearFlight(adapter, base) {
     ".airlineName",
     ".airlineIata",
     ".airlineIcao",
+    ".ownerName",
     ".originIata",
     ".destIata",
     ".originName",
@@ -444,21 +428,14 @@ async function clearFlight(adapter, base) {
     ".aircraftType",
     ".registration",
     ".manufacturer",
-    ".manufacturerLogoText",
-    ".manufacturerLogoUrl",
     ".aircraftTypeText",
     ".aircraftSize",
-    ".logoUrl",
-    ".jetphotosUrl",
-    ".jetphotosImageUrl",
-    ".localLogoUrl",
-    ".localImageUrl",
-    ".finalImageUrl",
     ".specialText",
     ".specialLiveryTitle",
     ".specialLiveryDescription",
     ".specialLiveryFull",
     ".specialLiveryVisText",
+    ".specialLiveryKey",
     ".specialDisplayText",
     ".speechText"
   ];
@@ -491,7 +468,7 @@ async function clearFlight(adapter, base) {
   await setForeignStateChanged(adapter, `${base}.isEmergency`, false, true);
   await setForeignStateChanged(adapter, `${base}.speechTrigger`, false, true);
 }
-async function buildDisplayInfo(adapter, config, a) {
+function buildDisplayInfo(adapter, config, a) {
   var _a, _b, _c;
   const originDisplayName = cityOnly(a.originName) || String(a.originIata || "").trim() || "\u2014";
   const destDisplayName = cityOnly(a.destName) || String(a.destIata || "").trim() || "\u2014";
@@ -506,7 +483,7 @@ async function buildDisplayInfo(adapter, config, a) {
   const approachAirport = airportLabel(destDisplayName, a.destIata) || (mode === "LANDING" ? configuredAirportLabel : "");
   const modeVisText = modeVisTextFromFlight(a, originDisplayName, destDisplayName, config.contentLang);
   const window = windowPositionInfo(a, config.contentLang);
-  const aircraft = await aircraftDisplayInfo(adapter, config, a);
+  const aircraft = aircraftDisplayInfo(adapter, config, a);
   const specialDisplayText = String(a.specialLiveryVisText || a.specialLiveryFull || a.specialText || "").trim();
   return {
     modeVisText,
@@ -521,8 +498,6 @@ async function buildDisplayInfo(adapter, config, a) {
     routeCodesText,
     specialDisplayText,
     manufacturer: aircraft.manufacturer,
-    manufacturerLogoText: aircraft.manufacturerLogoText,
-    manufacturerLogoUrl: aircraft.manufacturerLogoUrl,
     aircraftTypeText: aircraft.aircraftTypeText,
     aircraftSize: aircraft.aircraftSize
   };
@@ -585,124 +560,60 @@ function windowPositionInfo(a, lang) {
     speechText: (0, import_lang.t)(lang, "rightOfWindow")
   };
 }
-async function aircraftDisplayInfo(adapter, config, a) {
+function aircraftDisplayInfo(adapter, config, a) {
   const raw = String(a.aircraftModel || a.aircraftType || a.type || "").trim();
   const type = String(a.aircraftType || a.type || "").trim().toUpperCase();
   const model = String(a.aircraftModel || "").trim().toUpperCase();
   const all = `${type} ${model} ${raw}`.toUpperCase();
   let manufacturer = (0, import_lang.t)(config.contentLang, "manufacturerFallback");
-  let manufacturerLogoText = "\u2708";
   let aircraftTypeText = raw || type || "\u2014";
   if (all.includes("AIRBUS") || /^A\d/.test(type)) {
     manufacturer = "Airbus";
-    manufacturerLogoText = "A";
     if (type && /^A\d/.test(type)) {
       aircraftTypeText = `Airbus ${type}`;
     }
   } else if (all.includes("BOEING") || /^B\d/.test(type)) {
     manufacturer = "Boeing";
-    manufacturerLogoText = "B";
     if (type && /^B\d/.test(type)) {
       aircraftTypeText = `Boeing ${type}`;
     }
   } else if (all.includes("EMBRAER") || /^E\d/.test(type) || all.includes("E-JET")) {
     manufacturer = "Embraer";
-    manufacturerLogoText = "E";
     if (type) {
       aircraftTypeText = `Embraer ${type}`;
     }
   } else if (all.includes("ATR") || /^AT\d/.test(type)) {
     manufacturer = "ATR";
-    manufacturerLogoText = "ATR";
     if (type) {
       aircraftTypeText = `ATR ${type}`;
     }
   } else if (all.includes("DASSAULT") || all.includes("FALCON")) {
     manufacturer = "Dassault";
-    manufacturerLogoText = "D";
     if (type) {
       aircraftTypeText = `Dassault ${type}`;
     }
   } else if (all.includes("LOCKHEED") || all.includes("HERCULES") || all.includes("C130")) {
     manufacturer = "Lockheed";
-    manufacturerLogoText = "L";
     if (type) {
       aircraftTypeText = `Lockheed ${type}`;
     }
   } else if (all.includes("HONDA") || all.includes("HONDAJET")) {
     manufacturer = "Honda";
-    manufacturerLogoText = "H";
     if (type) {
       aircraftTypeText = `HondaJet ${type}`;
     }
   } else if (all.includes("BOMBARDIER") || all.includes("CRJ") || all.includes("CSERIES") || all.includes("A220")) {
     manufacturer = all.includes("A220") ? "Airbus" : "Bombardier";
-    manufacturerLogoText = manufacturer === "Airbus" ? "A" : "B";
     if (type) {
       aircraftTypeText = `${manufacturer} ${type}`;
     }
   }
   const aircraftSize = aircraftSizeLabel(all);
-  let manufacturerLogoUrl = findConfiguredManufacturerLogo(config, manufacturer, all);
-  if (manufacturerLogoUrl && config.cacheExternalImages) {
-    manufacturerLogoUrl = await (0, import_images.cacheExternalLogoUrl)(
-      adapter,
-      manufacturerLogoUrl,
-      manufacturer,
-      import_images.MANUFACTURER_LOGO_CACHE_DIR,
-      adapter.log.debug.bind(adapter.log),
-      adapter.log.warn.bind(adapter.log)
-    );
-  }
   return {
     manufacturer,
-    manufacturerLogoText,
-    manufacturerLogoUrl,
     aircraftTypeText,
     aircraftSize
   };
-}
-function findConfiguredManufacturerLogo(config, manufacturer, allText) {
-  if (!config.externalManufacturerLogos) {
-    return "";
-  }
-  const entries = parseManufacturerLogoConfig(config.manufacturerLogoUrls);
-  if (!entries.length) {
-    return "";
-  }
-  const haystack = `${manufacturer} ${allText}`.toUpperCase();
-  for (const entry of entries) {
-    if (haystack.includes(entry.key)) {
-      return entry.url;
-    }
-  }
-  return "";
-}
-function parseManufacturerLogoConfig(raw) {
-  const text = String(raw || "").trim();
-  if (!text) {
-    return [];
-  }
-  try {
-    const obj = JSON.parse(text);
-    if (obj && typeof obj === "object" && !Array.isArray(obj)) {
-      return Object.entries(obj).map(([key, url]) => ({
-        key: String(key || "").trim().toUpperCase(),
-        url: String(url || "").trim()
-      })).filter((entry) => !!entry.key && /^https?:\/\//i.test(entry.url));
-    }
-  } catch {
-  }
-  return text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
-    const idx = line.indexOf("=");
-    if (idx < 1) {
-      return null;
-    }
-    return {
-      key: line.slice(0, idx).trim().toUpperCase(),
-      url: line.slice(idx + 1).trim()
-    };
-  }).filter((entry) => !!(entry == null ? void 0 : entry.key) && /^https?:\/\//i.test(entry.url));
 }
 function aircraftSizeLabel(allText) {
   const all = String(allText || "").toUpperCase().replace(/[\s_-]/g, "");
@@ -836,7 +747,7 @@ function buildSpeechTextFromTemplate(a, display, template) {
   return String(template || "").replace(/\{([a-zA-Z0-9_]+)\}/g, (_match, key) => values[key] || "").replace(/\s+/g, " ").replace(/\s+\./g, ".").trim();
 }
 function cityOnly(name) {
-  const v = (typeof name === "string" ? name : "").replace(/\bAirport\b/gi, "").replace(/\bInternational\b/gi, "").replace(/\bIntl\b/gi, "").replace(/\bFlughafen\b/gi, "").replace(/\bFort Worth\b/gi, "").replace(/\bMain\b/gi, "").replace(/\s+/g, " ").trim();
+  const v = (typeof name === "string" ? name : "").replace(/\s*[([][^)\]]*[)\]]/g, "").replace(/\bAirport\b/gi, "").replace(/\bInternational\b/gi, "").replace(/\bIntl\b/gi, "").replace(/\bFlughafen\b/gi, "").replace(/\bFort Worth\b/gi, "").replace(/\bMain\b/gi, "").replace(/\s+/g, " ").replace(/^[\s/\-–]+|[\s/\-–]+$/g, "").trim();
   if (v === "Frankfurt am") {
     return "Frankfurt";
   }
@@ -904,20 +815,9 @@ function modeText(mode, lang) {
 async function ensureStates(adapter, config) {
   await ensureBaseStates(adapter, config);
 }
-async function keepExistingStringState(adapter, id, value) {
-  const next = (typeof value === "string" ? value : "").trim();
-  if (next) {
-    return next;
-  }
-  try {
-    const oldState = await adapter.getForeignStateAsync(id);
-    return String((oldState == null ? void 0 : oldState.val) || "").trim();
-  } catch {
-    return "";
-  }
-}
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
+  cityOnly,
   clearFlight,
   desiredReadWrite,
   ensureBaseStates,

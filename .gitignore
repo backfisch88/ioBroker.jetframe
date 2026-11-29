@@ -37,3 +37,6 @@ temp/
 # Release-script leftover file
 .commitinfo
 jetframe.zip
+
+# Third-party airline tail artwork (private use only, see tools/syncTails.py)
+admin/aircraft/tails/

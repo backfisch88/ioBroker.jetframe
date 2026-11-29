@@ -115,8 +115,7 @@
       "flight",
       "adsb",
       "aircraft",
-      "tracking",
-      "fr24"
+      "tracking"
     ],
     "licenseInformation": {
       "type": "free",
@@ -181,11 +180,6 @@
     "visualSource": "current",
     "webPort": 8189,
     "webLanguage": "auto",
-    "externalManufacturerLogos": false,
-    "manufacturerLogoUrls": "",
-    "externalAirlineLogos": false,
-    "airlineLogoBaseUrl": "",
-    "cacheExternalImages": false,
     "adsbCustomUrl": "",
     "priorityEnabled": true,
     "prioritySpecialLivery": true,

@@ -1,6 +1,7 @@
 import type { AdapterLike } from './types';
 import * as https from 'node:https';
 import { loadGermanIataNames } from './airportNamesDe';
+import { hasStateData, isStateFresh } from './stateCache';
 
 /**
  *
@@ -79,8 +80,11 @@ export interface RunwayEntry {
 	heHeadingDeg: number | null;
 }
 
-const AIRPORTS_URL = 'https://ourairports.com/data/airports.csv';
-const RUNWAYS_URL = 'https://ourairports.com/data/runways.csv';
+const AIRPORTS_URL = 'https://davidmegginson.github.io/ourairports-data/airports.csv';
+const RUNWAYS_URL = 'https://davidmegginson.github.io/ourairports-data/runways.csv';
+
+/** The airport database is refreshed at most this often. */
+const AIRPORT_DB_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
 function countryFlagEmoji(countryCode: string): string {
 	if (!countryCode || countryCode.length !== 2) {
@@ -98,7 +102,14 @@ export async function updateAirportJson(
 	logDebug?: (msg: string, level?: number) => void,
 	logWarn?: (msg: string) => void,
 ): Promise<void> {
+	const dataId = `${adapter.namespace}.airportjson`;
+
 	try {
+		if (await isStateFresh(adapter, dataId, `${adapter.namespace}.airportjsonLastUpdate`, AIRPORT_DB_MAX_AGE_MS)) {
+			logDebug?.('Airport database is up to date, no download needed', 1);
+			return;
+		}
+
 		logDebug?.('Loading airport database...', 1);
 
 		const csv = await downloadCsv(AIRPORTS_URL, 0, 'iata_code');
@@ -137,7 +148,12 @@ export async function updateAirportJson(
 
 		logDebug?.('Airport database updated', 1);
 	} catch (e: any) {
-		logWarn?.(`Airport DB error: ${e?.message || e}`);
+		// With an existing database the old data stays in use, so this is no warning.
+		if (await hasStateData(adapter, dataId)) {
+			logDebug?.(`Airport DB refresh failed, keeping existing data: ${e?.message || e}`, 1);
+		} else {
+			logWarn?.(`Airport DB error: ${e?.message || e}`);
+		}
 	}
 }
 

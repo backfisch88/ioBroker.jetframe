@@ -22,6 +22,7 @@ export interface AdapterLike {
 	getForeignObjectAsync(id: string): Promise<ioBroker.Object | null | undefined>;
 	setForeignObjectAsync(id: string, obj: any): Promise<any>;
 	extendForeignObjectAsync(id: string, obj: any): Promise<any>;
+	delForeignObjectAsync(id: string, options?: any): Promise<any>;
 
 	readDirAsync(adapter: string, path: string): Promise<any[]>;
 	readFileAsync(adapter: string, path: string): Promise<any>;
@@ -106,12 +107,6 @@ export interface JetFrameConfig {
 	emergencySquawk7600: boolean;
 	emergencySquawk7700: boolean;
 
-	externalManufacturerLogos: boolean;
-	manufacturerLogoUrls: string;
-	externalAirlineLogos: boolean;
-	airlineLogoBaseUrl: string;
-	cacheExternalImages: boolean;
-
 	overflightMaxDistanceNm: number;
 
 	overflightMinAltitudeFt: number;
@@ -132,6 +127,11 @@ export interface JetFrameConfig {
 
 	webPort: number;
 	webLanguage: 'auto' | 'en' | 'de';
+	tailLivery: boolean;
+	/** Airline emblems from Soaring Symbols (loaded by the browser at runtime); off by default */
+	logoSoaring: boolean;
+	/** Publishable logo.dev key (pk_...) of the user; empty = logo mode off */
+	logoDevKey: string;
 	contentLang: 'en' | 'de';
 }
 
@@ -203,6 +203,9 @@ export interface Aircraft {
 
 	airlineIcao?: string;
 
+	/** Registered owner of the aircraft (HexDB), may differ from the airline of the callsign (wet lease) */
+	ownerName?: string;
+
 	originIata?: string;
 
 	destIata?: string;
@@ -225,18 +228,6 @@ export interface Aircraft {
 
 	aircraftType?: string;
 
-	logoUrl?: string;
-
-	jetphotosUrl?: string;
-
-	jetphotosImageUrl?: string;
-
-	localLogoUrl?: string;
-
-	localImageUrl?: string;
-
-	finalImageUrl?: string;
-
 	specialText?: string;
 
 	speechText?: string;
@@ -248,6 +239,10 @@ export interface Aircraft {
 	specialLiveryFull?: string;
 
 	specialLiveryVisText?: string;
+	/**
+	 * Airline + title of the special livery list entry (lower case), links a flight to its drawn design
+	 */
+	specialLiveryKey?: string;
 
 	specialDisplayText?: string;
 
@@ -275,10 +270,6 @@ export interface Aircraft {
 	routeCodesText?: string;
 
 	manufacturer?: string;
-
-	manufacturerLogoText?: string;
-
-	manufacturerLogoUrl?: string;
 
 	aircraftTypeText?: string;
 
