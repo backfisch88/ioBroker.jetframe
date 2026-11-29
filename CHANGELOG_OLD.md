@@ -25,6 +25,10 @@
 ### 0.1.0 (2026-02-01)
 
 - (backfisch88) Initial release
+## 1.2.0 (2026-08-07)
+
+- (backfisch88) JetFrame now runs its own built-in web server for the user-facing pages (index.html, frame.html, heatmap.html, stats.html) - no external Simple-API adapter is required anymore. New `webPort` setting (default 8189). Simple-API config is now optional and only used for classic ioBroker VIS widget integration.
+
 ## 1.1.0 (2026-08-07)
 
 - (backfisch88) Full English localization (logs, state values, web UI), button role fix (read=false), interval validation, image cache size limit, restored admin settings page, orphaned static file cleanup
