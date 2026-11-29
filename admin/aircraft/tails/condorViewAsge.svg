@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="514" height="462" viewBox="0 0 514 462" role="img" aria-label="JetFrame own tail artwork: Eintracht emblem on the Condor stripes"><defs><clipPath id="tailClip"><path d="M70 1 C44 1 14 4 8 30 C4 39 9 58 14 80 L105 443 Q108 459 126 459 L469 459 Q500 459 484 426 L140 32 Q109 -1 70 1 Z"/></clipPath></defs><g clip-path="url(#tailClip)"><rect x="-10" y="-70" width="540" height="540" fill="#fff"/><rect x="-10" y="-70" width="132.5" height="540" fill="#151515"/><rect x="237.4" y="-70" width="122.5" height="540" fill="#151515"/><g transform="translate(105 168) scale(.6667)">
+<circle cx="150" cy="150" r="147.5" fill="#fff" stroke="#E1000F" stroke-width="5"/>
+<circle cx="150" cy="150" r="126.5" fill="none" stroke="#E1000F" stroke-width="21"/>
+<g transform="translate(150 150) scale(.82) translate(-150 -154)" fill="#E1000F">
+<path d="M170 126 C190 104 218 74 240 44 C240 66 234 82 226 96 C236 92 248 88 258 82 C254 100 246 110 237 118 C245 116 252 114 256 110 C250 126 240 134 229 140 C237 140 242 139 244 138 C236 150 224 158 211 162 C203 168 188 174 174 170 Z"/>
+<path d="M170 126 C190 104 218 74 240 44 C240 66 234 82 226 96 C236 92 248 88 258 82 C254 100 246 110 237 118 C245 116 252 114 256 110 C250 126 240 134 229 140 C237 140 242 139 244 138 C236 150 224 158 211 162 C203 168 188 174 174 170 Z" transform="translate(300 0) scale(-1 1)"/>
+<path d="M150 98 C167 98 178 112 178 136 C178 160 168 186 158 206 L142 206 C132 186 122 160 122 136 C122 112 133 98 150 98Z"/>
+<path d="M130 205 L110 252 L128 241 L137 258 L146 243 L150 262 L154 243 L163 258 L172 241 L190 252 L170 205Z"/>
+<path d="M128 196 L106 214 L108 222 L116 220 L114 227 L124 222 L136 210Z"/>
+<path d="M172 196 L194 214 L192 222 L184 220 L186 227 L176 222 L164 210Z"/>
+<circle cx="150" cy="86" r="15"/>
+<path d="M160 80 L184 87 L160 94Z"/>
+<path d="M138 70 L138 57 L144 63 L150 52 L156 63 L162 57 L162 70Z"/>
+<circle cx="155" cy="83" r="3" fill="#fff"/>
+<path d="M135 119 H165 V148 C165 159 159 165 150 169 C141 165 135 159 135 148Z" fill="#fff"/>
+<path d="M143 127 H158 V132 H148 V139 H155 V144 H148 V151 H158 V156 H143Z"/>
+</g></g></g></svg>

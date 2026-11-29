@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="514" height="462" viewBox="0 0 514 462" role="img" aria-label="JetFrame custom fin: Biman Bangladesh-inspired sun and sweep"><defs><clipPath id="tailClip"><path d="M70 1 C44 1 14 4 8 30 C4 39 9 58 14 80 L105 443 Q108 459 126 459 L469 459 Q500 459 484 426 L140 32 Q109 -1 70 1 Z"/></clipPath></defs><g clip-path="url(#tailClip)">
+<rect width="514" height="462" fill="#ffffff"/>
+<path d="M78 64 C120 92 166 132 218 184 C188 210 162 240 138 274 C116 306 98 340 82 378 L60 378 C68 328 72 280 72 238 C72 178 74 120 78 64 Z" fill="#006b4a"/>
+<circle cx="210" cy="238" r="78" fill="#d32027"/>
+<path d="M96 290 C152 260 214 246 282 248 C336 250 386 260 430 280 C388 286 350 300 314 322 C278 344 244 374 212 414 C194 392 176 370 156 350 C136 330 116 312 96 290 Z" fill="#0b7b52"/>
+<path d="M156 208 C198 192 244 186 292 190 C268 208 246 230 226 258 C208 284 190 314 176 348 C164 324 154 298 146 270 C138 242 140 222 156 208 Z" fill="#ffffff" opacity="0.42"/>
+</g></svg>
