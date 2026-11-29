@@ -118,9 +118,9 @@ Daily statistics with flight count, landings, departures, overflights, best spot
 
 The live page draws the aircraft from neutral aircraft models shipped with the adapter. JetFrame does not download aircraft photos or airline/manufacturer logos.
 
-The aircraft models, the liveries (paint schemes, lettering, tail artwork I drew myself) and the masks that go with them are AI-generated. They are artistic approximations and not official or true-to-scale depictions of the real aircraft, airlines or their liveries. The airline tail drawings from abbyfour (see below) are the exception.
+The aircraft models, the liveries (paint schemes, lettering, tail artwork) and the masks that go with them are AI-generated. They are artistic approximations and not official or true-to-scale depictions of the real aircraft, airlines or their liveries. The airline tail drawings from abbyfour (see below) are the exception.
 
-The airline tail drawings come from [abbyfour/airline-tails](https://github.com/abbyfour/airline-tails) (Apache License 2.0). I ship them with the adapter, adjusted to the fin frame and mirrored for the port side; the licence text and the list of changes are in `admin/aircraft/tails` (`LICENSEabbyfour`, `NOTICE.md`). Airlines that are not covered there use simplified fins I drew myself.
+The airline tail drawings come from [abbyfour/airline-tails](https://github.com/abbyfour/airline-tails) (Apache License 2.0). I ship them with the adapter, adjusted to the fin frame and mirrored for the port side; the licence text and the list of changes are in `admin/aircraft/tails` (`LICENSEabbyfour`, `NOTICE.md`). Airlines that are not covered there use simplified fins that I also created with AI.
 
 ## Privacy & Legal Notice
 
