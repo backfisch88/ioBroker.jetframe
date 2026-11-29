@@ -12,8 +12,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#5b97d4">
   <link rel="stylesheet" href="jetframe.css?v=20261126c">
-  <link rel="stylesheet" href="jetframeRender.css?v=20261127m140">
-  <script src="jetframeSky.js?v=20261127m140"></script>
+  <link rel="stylesheet" href="jetframeRender.css?v=20261127m141">
+  <script src="jetframeSky.js?v=20261127m141"></script>
   <style>
     /* Gallery of every aircraft picture and every livery. Uses only the files the adapter already serves. */
     .gTop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; flex-shrink: 0; }
@@ -65,35 +65,6 @@
     .dFinImgs { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; padding: 8px; }
     .dFinImgs div { background: linear-gradient(180deg, var(--pg-top, #5f9ad8), var(--pg-mid, #cfe3f6)); border-radius: 10px; padding: 8px 8px 4px; text-align: center; font-size: 11px; font-weight: 800; color: #0d2b4a; }
     .dFinImgs img { width: 100%; aspect-ratio: 514 / 462; object-fit: contain; display: block; margin-bottom: 3px; }
-    #pdfDlg { width: min(460px, calc(100vw - 20px)); }
-    .pdfBody { padding: 4px 16px 16px; display: grid; gap: 10px; }
-    .pdfBody label { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; }
-    .pdfBody input[type=radio] { accent-color: var(--blue); width: 18px; height: 18px; }
-    .pdfBody .gTags { font-size: 12px; }
-    .pdfBody progress { width: 100%; accent-color: var(--blue); }
-    .pdfRow { display: flex; gap: 8px; justify-content: flex-end; }
-    #printRoot { display: none; }
-    @media print {
-      @page { size: A4; margin: 10mm; }
-      html, body { height: auto !important; overflow: visible !important; background: #fff !important; display: block !important; position: static !important; }
-      body > *:not(#printRoot) { display: none !important; }
-      #printRoot { display: block; color: #111; font-family: var(--font); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      #printRoot h1 { font-size: 18pt; margin: 0 0 1mm; }
-      #printRoot h2 { font-size: 13pt; margin: 6mm 0 3mm; break-after: avoid; }
-      #printRoot .pSub { font-size: 9pt; color: #555; margin-bottom: 3mm; }
-      .pGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
-      .pGrid.pTl { grid-template-columns: repeat(2, 1fr); }
-      .pCard { break-inside: avoid; border: .25mm solid #c9d3df; border-radius: 2mm; overflow: hidden; }
-      .pSky { aspect-ratio: 2.3 / 1; background: linear-gradient(180deg, #5f9ad8, #cfe3f6); display: grid; place-items: center; padding: 1.5mm; }
-      .pTl .pSky { aspect-ratio: 3.3 / 1; grid-template-columns: 1fr 1fr 1fr; gap: 1mm; }
-      .pSky img.pRaw { background: #fff; border-radius: 1.5mm; padding: 1mm; }
-      .pSky img { width: 100%; height: 100%; object-fit: contain; }
-      img.fin { background: var(--finBase) center / contain no-repeat; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      img.fin[src*="abby-"] { background: none; }
-      .pMeta { padding: 1.5mm 2mm 2mm; font-size: 8pt; line-height: 1.25; overflow-wrap: anywhere; }
-      .pMeta b { display: block; font-size: 8pt; color: #1d5fa8; }
-      .pMeta strong { font-size: 9.5pt; }
-    }
     dialog { border: 1px solid var(--border-hi); border-radius: 22px; background: #121722; color: #fff; padding: 0; width: min(1100px, calc(100vw - 20px)); max-height: calc(100dvh - 20px); overflow: auto; font-family: var(--font); }
     dialog::backdrop { background: rgba(3,5,10,.72); }
     .dHead { display: flex; align-items: center; gap: 10px; padding: 14px 16px 8px; }
@@ -130,7 +101,6 @@
     dialog::backdrop { background: rgba(20,40,70,.5); }
     .dCtl output, .dInfo b { color: var(--text); }
     .dInfo a { color: var(--blue); }
-    #pdfGo { color: #fff !important; }
     @media (max-width: 560px) { .dBig, .dLv { margin-inline: 8px; } .dHead, .dCtl, .dInfo { padding-inline: 10px; } .dCtl input[type=range] { width: 120px; } }
   </style>
 </head>
@@ -158,26 +128,12 @@
       <select class="gSel" id="selAc" aria-label="{{t.galleryPreviewType}}" hidden></select>
       <select class="gSel" id="selHeli" aria-label="{{t.galleryPreviewType}}" hidden></select>
       <button class="gBtn" id="logoChk" hidden>{{t.galleryLogoCheck}}</button>
-      <button class="gBtn" id="pdfBtn">{{t.galleryPdf}}</button>
     </div>
     <div class="gTop"><div class="gChips" id="chips"></div><span class="gCount" id="count"></span></div>
 
     <div class="gScroll"><div class="gGrid" id="grid"></div><div class="gNone" id="none" hidden>{{t.galleryNone}}</div></div>
   </div>
 </div>
-
-<dialog id="pdfDlg" aria-labelledby="pdfTitle">
-  <div class="dHead"><h2 id="pdfTitle">{{t.galleryPdfTitle}}</h2></div>
-  <div class="pdfBody">
-    <label><input type="radio" name="pdfScope" value="cur" checked><span id="pdfCurT"></span></label>
-    <label><input type="radio" name="pdfScope" value="all"><span id="pdfAllT"></span></label>
-    <div class="gTags">{{t.galleryPdfNote}}</div>
-    <progress id="pdfProg" value="0" max="1" hidden></progress>
-    <div class="gTags" id="pdfState"></div>
-    <div class="pdfRow"><button class="gBtn" id="pdfCancel">{{t.galleryCancel}}</button><button class="gBtn" id="pdfGo" style="background:var(--blue);border-color:var(--blue);color:#06121f">{{t.galleryPdfMake}}</button></div>
-  </div>
-</dialog>
-<div id="printRoot" aria-hidden="true"></div>
 
 <dialog id="dlg" aria-labelledby="dTitle">
   <div class="dHead">
@@ -192,7 +148,7 @@
 <script>
 window.T = {{T_JSON}};
 let LOGOKEY = '';                       // the user's public logo.dev key (adapter setting), empty = logo mode off
-const AIRCRAFT_URL = '/aircraft/', TAILS_URL = '/aircraft/tails/', V = '?v=20261127m140';
+const AIRCRAFT_URL = '/aircraft/', TAILS_URL = '/aircraft/tails/', V = '?v=20261127m141';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const qs = window.location.search || '';
@@ -741,127 +697,6 @@ async function loadLiveries() {
   TL.forEach(g => { if (g.variants > 1 && !g.sub) g.sub = g.variants + ' ' + T.galleryVariants; });
   TL.sort((a, b) => a.name.localeCompare(b.name));
 }
-
-
-/* PDF: builds a print layout (#printRoot) of the current view or of everything and opens the print dialog ("Save as PDF").
-   Livery pictures are rendered by the same hidden renderer as the cards (cached ones are instant). */
-const PDF = { busy: false, cancel: false };
-const pdfTitle = k => k === 'ac' ? T.galleryTabAircraft : k === 'tl' ? T.galleryTabTails : T.galleryTabLiveries;
-function pdfSections(all) { return all ? [['ac', AC_ITEMS], ['lv', LIV], ['tl', TL]] : [[tab, view.slice()]]; }
-function pdfOpen() {
-  $('pdfCurT').textContent = T.galleryPdfCurrent + ' (' + view.length + ' ' + unitOf(tab) + ')';
-  $('pdfAllT').textContent = T.galleryPdfAll + ' (' + (AC_ITEMS.length + LIV.length + TL.length) + ': ' + [['ac', AC_ITEMS], ['lv', LIV], ['tl', TL]].map(([k, a]) => a.length + ' ' + unitOf(k)).join(' + ') + ')';
-  $('pdfProg').hidden = true; $('pdfState').textContent = ''; $('pdfGo').disabled = false;
-  $('pdfDlg').showModal();
-}
-
-/* real PDF download (A4, JPEG pages), independent of the browser's print dialog and of the paper format of the last used printer */
-async function pdfBuild(secs, jobs, st, name) {
-  const S = 150 / 25.4, PW = Math.round(210 * S), PH = Math.round(297 * S), M = 10 * S, GAP = 4 * S, PT = 150 / 72, FIN = new Path2D('M70 1 C44 1 14 4 8 30 C4 39 9 58 14 80 L105 443 Q108 459 126 459 L469 459 Q500 459 484 426 L140 32 Q109 -1 70 1 Z');
-  const FONT = '"JF Sans", system-ui, "Helvetica Neue", Arial, sans-serif', pages = []; let cv = null, g = null, y = 0;
-  const flush = async () => { if (!cv) return; const b = await new Promise(r => cv.toBlob(r, 'image/jpeg', .86)); if (!b) throw new Error('jpeg'); pages.push(new Uint8Array(await b.arrayBuffer())); cv.width = cv.height = 1; cv = null; };
-  const newPage = async () => { await flush(); cv = document.createElement('canvas'); cv.width = PW; cv.height = PH; g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, PW, PH); y = M; };
-  const fit = (t, w) => { t = String(t || ''); if (g.measureText(t).width <= w) return t; while (t.length > 1 && g.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; };
-  const txt = (t, x, yy, size, weight, color, w) => { g.font = weight + ' ' + size * PT + 'px ' + FONT; g.fillStyle = color; g.textBaseline = 'top'; g.fillText(fit(t, w), x, yy); };
-  const rr = (x, yy, w, h, r) => { g.beginPath(); g.moveTo(x + r, yy); g.arcTo(x + w, yy, x + w, yy + h, r); g.arcTo(x + w, yy + h, x, yy + h, r); g.arcTo(x, yy + h, x, yy, r); g.arcTo(x, yy, x + w, yy, r); g.closePath(); };
-  const contain = (im, x, yy, w, h, flip, fin) => {
-    const nw = im.naturalWidth || 1, nh = im.naturalHeight || 1;
-    if (fin) { const r0 = Math.min(w / 514, h / 462); g.save(); g.translate(x + (w - 514 * r0) / 2, yy + (h - 462 * r0) / 2); g.scale(r0, r0); if (fin === 'b') { g.translate(514, 0); g.scale(-1, 1); } g.fillStyle = '#fff'; g.fill(FIN); g.restore(); }
-    const r = Math.min(w / nw, h / nh), dw = nw * r, dh = nh * r; g.save(); g.translate(x + w / 2, yy + h / 2); if (flip) g.scale(-1, 1); g.drawImage(im, -dw / 2, -dh / 2, dw, dh); g.restore();
-  };
-  await newPage();
-  txt('JetFrame ' + T.galleryTitle, M, y, 18, 800, '#111', PW - 2 * M); y += 18 * PT * 1.25;
-  let ji = 0;
-  for (const [kind, items] of secs) {
-    const tl = kind === 'tl', cols = tl ? 2 : 3, cw = (PW - 2 * M - (cols - 1) * GAP) / cols, skyH = cw / (tl ? 3.3 : 2.3), metaH = 12 * S, ch = skyH + metaH;
-    if (y + 13 * PT * 2 + ch > PH - M) await newPage();
-    y += 4 * S; txt(pdfTitle(kind) + ' · ' + items.length, M, y, 13, 800, '#111', PW - 2 * M); y += 13 * PT * 1.4 + 2 * S;
-    for (let i = 0; i < items.length; i += cols) {
-      if (y + ch > PH - M) await newPage();
-      for (let c = 0; c < cols && i + c < items.length; c++, ji++) {
-        const [, , sky, mb, mn, ms] = jobs[ji], x = M + c * (cw + GAP);
-        g.save(); rr(x, y, cw, ch, 2 * S); g.clip();
-        const gr = g.createLinearGradient(0, y, 0, y + skyH); gr.addColorStop(0, '#5f9ad8'); gr.addColorStop(1, '#cfe3f6'); g.fillStyle = gr; g.fillRect(x, y, cw, skyH);
-        const ims = [...sky.querySelectorAll('img')], pad = 1.5 * S;
-        if (tl) { const gp = 1 * S, w3 = (cw - 2 * pad - 2 * gp) / 3; ims.forEach((im, n) => { const cx0 = x + pad + n * (w3 + gp), cy0 = y + pad, hh = skyH - 2 * pad; if (im.classList.contains('pRaw')) { g.fillStyle = '#fff'; rr(cx0, cy0, w3, hh, 1.5 * S); g.fill(); contain(im, cx0 + S, cy0 + S, w3 - 2 * S, hh - 2 * S, false, false); } else contain(im, cx0, cy0, w3, hh, false, /abby-/.test(im.src) ? false : im.classList.contains('b') ? 'b' : true); }); }
-        else ims.forEach(im => contain(im, x + pad, y + pad, cw - 2 * pad, skyH - 2 * pad, /scaleX\(-1\)/.test(im.style.transform || ''), false));
-        g.fillStyle = '#fff'; g.fillRect(x, y + skyH, cw, metaH);
-        const tx = x + 2 * S, tw = cw - 4 * S; txt(mb, tx, y + skyH + 1.5 * S, 8, 700, '#1d5fa8', tw); txt(mn, tx, y + skyH + 1.5 * S + 8 * PT * 1.25, 9.5, 800, '#111', tw); if (ms) txt(ms, tx, y + skyH + 1.5 * S + (8 + 9.5) * PT * 1.25, 8, 400, '#555', tw);
-        g.restore(); g.strokeStyle = '#c9d3df'; g.lineWidth = .25 * S; rr(x, y, cw, ch, 2 * S); g.stroke();
-      }
-      y += ch + GAP;
-      st.textContent = 'PDF ' + Math.min(ji, jobs.length) + ' / ' + jobs.length;
-      await new Promise(r => setTimeout(r, 0));
-    }
-  }
-  await flush();
-  const enc = new TextEncoder(), parts = [], off = []; let len = 0;
-  const add = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
-  const n = pages.length; add('%PDF-1.4\n'); off[1] = len; add('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n'); off[2] = len;
-  add('2 0 obj\n<< /Type /Pages /Count ' + n + ' /Kids [' + pages.map((_, i) => (3 + 3 * i) + ' 0 R').join(' ') + '] >>\nendobj\n');
-  pages.forEach((jpg, i) => {
-    const po = 3 + 3 * i, co = po + 1, io = po + 2, cs = 'q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
-    off[po] = len; add(po + ' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ' + io + ' 0 R >> >> /Contents ' + co + ' 0 R >>\nendobj\n');
-    off[co] = len; add(co + ' 0 obj\n<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream\nendobj\n');
-    off[io] = len; add(io + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + PW + ' /Height ' + PH + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpg.length + ' >>\nstream\n'); add(jpg); add('\nendstream\nendobj\n');
-  });
-  const total = 3 + 3 * n, xr = len; add('xref\n0 ' + total + '\n0000000000 65535 f \n'); for (let i = 1; i < total; i++) add(String(off[i]).padStart(10, '0') + ' 00000 n \n');
-  add('trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + xr + '\n%%EOF\n');
-  const url = URL.createObjectURL(new Blob(parts, { type: 'application/pdf' })), a = document.createElement('a'); a.href = url; a.download = 'jetframe-' + name + '.pdf'; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 120000);
-}
-async function pdfMake() {
-  if (PDF.busy) return;
-  const all = document.querySelector('input[name=pdfScope]:checked').value === 'all', secs = pdfSections(all);
-  const total = secs.reduce((n, s) => n + s[1].length, 0);
-  if (!total) return;
-  PDF.busy = true; PDF.cancel = false; $('pdfGo').disabled = true;
-  const prog = $('pdfProg'), st = $('pdfState'), root = $('printRoot'); prog.hidden = false; prog.max = total; prog.value = 0; root.textContent = '';
-  const h1 = document.createElement('h1'); h1.textContent = 'JetFrame ' + T.galleryTitle; root.appendChild(h1);
-  let done = 0; const jobs = [];
-  for (const [kind, items] of secs) {
-    const h = document.createElement('h2'); h.textContent = pdfTitle(kind) + ' · ' + items.length; root.appendChild(h);
-    const g = document.createElement('div'); g.className = 'pGrid' + (kind === 'tl' ? ' pTl' : ''); root.appendChild(g);
-    for (const it of items) {
-      const c = document.createElement('div'); c.className = 'pCard';
-      const sky = document.createElement('div'); sky.className = 'pSky'; c.appendChild(sky);
-      const m = document.createElement('div'); m.className = 'pMeta';
-      let mb, ms;
-      if (kind === 'ac') { mb = it.code; ms = T[GROUPS[it.group]] + (it.gear && !it.fixed ? '' : ' · ' + T.galleryFixedGear); m.innerHTML = '<b>' + it.code + '</b><strong>' + esc(it.name) + '</strong><br>' + ms; }
-      else { mb = shownCodes(it).slice(0, 4).join(' · '); ms = it.sub || ''; m.innerHTML = '<b>' + esc(mb) + '</b><strong>' + esc(it.name) + '</strong>' + (it.sub ? '<br>' + esc(it.sub) : ''); }
-      c.appendChild(m); g.appendChild(c); jobs.push([kind, it, sky, mb, it.name, ms]);
-    }
-  }
-  const small = src => new Promise(res => { const im = new Image(); im.onload = () => { try { const w = 900, c = document.createElement('canvas'); c.width = w; c.height = Math.round(w * im.naturalHeight / im.naturalWidth); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); c.toBlob(b => res(b ? URL.createObjectURL(b) : src), 'image/png'); } catch (e) { res(src); } }; im.onerror = () => res(src); im.src = src; });
-  const put = async (sky, src, flip, fin) => { if (!src) return; const im = new Image(); im.alt = ''; if (fin) im.className = fin === 'b' ? 'fin b' : 'fin'; if (flip) im.style.transform = 'scaleX(-1)'; await new Promise(r => { im.onload = im.onerror = r; im.src = src; }); sky.appendChild(im); };
-  let k = 0;
-  const lane = async () => {
-    while (k < jobs.length && !PDF.cancel) {
-      const [kind, it, sky] = jobs[k++];
-      try {
-        if (kind === 'ac') await put(sky, await small(TAILS_URL + 's-' + it.code + '.png' + V), flipAll);
-        else if (kind === 'tl') { await put(sky, await finComposed(it) || finUrl(it.file), false, true); await put(sky, await finComposed(it, true) || finUrl(it.file, true), false, 'b');
-          const raw = logoRaw(it); if (raw) { const im = new Image(); im.alt = ''; im.className = 'pRaw'; await new Promise(r => { im.onload = r; im.onerror = () => { im.remove(); r(); }; im.src = raw; }); if (im.naturalWidth) sky.appendChild(im); } }       // the original logo beside both sides
-        else await put(sky, await thumbUrl(it, flipAll));
-      } catch (e) {}
-      prog.value = ++done; st.textContent = T.galleryPdfWork + ' ' + done + ' / ' + total;
-    }
-  };
-  await Promise.all(Array.from({ length: 8 }, lane));
-  PDF.busy = false; $('pdfGo').disabled = false;
-  if (PDF.cancel) { root.textContent = ''; return; }
-  try { await pdfBuild(secs, jobs, st, all ? 'gallery' : tab === 'ac' ? 'aircraft' : tab === 'tl' ? 'tails' : 'liveries'); $('pdfDlg').close(); root.textContent = ''; return; }
-  catch (e) { st.textContent = 'PDF: ' + (e && e.message || e) + ' – Druckdialog'; }
-  $('pdfDlg').close();
-  const old = document.title; document.title = 'jetframe-' + (all ? 'gallery' : tab === 'ac' ? 'aircraft' : tab === 'tl' ? 'tails' : 'liveries');
-  window.addEventListener('afterprint', () => { document.title = old; }, { once: true });
-  setTimeout(() => window.print(), 150);
-}
-$('pdfBtn').addEventListener('click', pdfOpen);
-$('pdfGo').addEventListener('click', pdfMake);
-$('pdfCancel').addEventListener('click', () => { PDF.cancel = true; $('pdfDlg').close(); });
-$('pdfDlg').addEventListener('close', () => { if (PDF.busy) PDF.cancel = true; });
-
 
 /* Logo check: every logo of the logo mode is loaded by the browser (through the hidden renderer frame, the same code as the display uses) and tested:
    found, CORS, background removable, colour, shape. The result goes into a small file (no pictures) that can be sent along. */
