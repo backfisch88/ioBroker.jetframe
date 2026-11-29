@@ -146,22 +146,16 @@ This adapter is intended exclusively for private, informational, non-commercial 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.0.0 (2026-11-29)
 
-- (backfisch88) Fixed: wing vapour on landing starts at the wing's trailing edge. Gallery: previews and the detail view show the real sky; livery thumbnails render in parallel, nearest card first, with cached type data.
-- (backfisch88) New: complete redesign. All pages (live display, statistics, heatmap, gallery) share one sky background that follows the sun and the real weather at home.
-- (backfisch88) New: the live display no longer shows photos. The aircraft is drawn as a side-view model (120 types: airliners, regional jets, turboprops, business jets, light aircraft, helicopters) and painted live in the airline's livery with lettering and tail fin, starboard and port side.
-- (backfisch88) New: liveries for about 545 airlines, special liveries and helicopter operators by registration; fleet lists decide which airline flies which type.
-- (backfisch88) New: landing gear that follows the flight phase, position lights, beacons and strobes, turning propellers and rotors, wing vapour on approach.
+- (backfisch88) New: complete redesign. The live display draws the aircraft as a side-view model instead of showing a photo (120 types) and paints it live in the airline's livery (about 545 airlines, special liveries, helicopter operators), starboard and port side.
+- (backfisch88) New: sky on all pages follows the sun and the real weather at home: day, dusk, night, clouds, rain, snow, fog, thunderstorm.
+- (backfisch88) New: landing gear, position lights, beacons, strobes, turning propellers and rotors, wing vapour on humid approaches.
 - (backfisch88) New: gallery of all models, liveries and fins with search, filters, gear and mirror toggle and PDF export.
-- (backfisch88) New: tail fins from abbyfour/airline-tails (Apache-2.0, licence shipped); logos are only loaded at run time from Soaring Symbols or logo.dev (own key, cached in the browser), Norwegian fin heroes from Wikimedia Commons; a source line is shown wherever they appear.
-- (backfisch88) Removed: obsolete states `logoUrl`, `jetphotosUrl`, `jetphotosImageUrl`, `localLogoUrl`, `localImageUrl`, `finalImageUrl`, `manufacturerLogoText`, `manufacturerLogoUrl` and `clearImageCache` (deleted on start).
-- (backfisch88) Removed: classic view and all photo and logo downloads; no more scraping of Flightradar24 and Flightera (routes come from standing data, HexDB, adsbdb and adsb.lol).
-- (backfisch88) New: adsb.lol route API as last route fallback (checked against the aircraft position).
-- (backfisch88) Fixed: frame page: colour below the info panel on iPhone.
-- (backfisch88) Changed: frame page: info panel sits lower on iPhone, more room for the aircraft; press and hold the title for layout diagnostics.
-- (backfisch88) New: frame page: the arrow at "left/right of the window" turns live to the aircraft; Safari bars take the panel colour.
-- (backfisch88) Changed: ADS-B source order adsb.fi, adsb.lol (backup), airplanes.live; @iobroker/testing 6.3.4.
+- (backfisch88) New: frame page: arrow at "left/right of the window" turns live to the aircraft, info panel sits lower on iPhone.
+- (backfisch88) New: adsb.lol route API as last route fallback; ADS-B order adsb.fi, adsb.lol, airplanes.live.
+- (backfisch88) Changed: tail fins from abbyfour/airline-tails (Apache-2.0); logos are only loaded at run time from Soaring Symbols or logo.dev (own key).
+- (backfisch88) Removed: classic view, photo and logo downloads, Flightradar24 and Flightera scraping and the obsolete states `logoUrl`, `jetphotosUrl`, `jetphotosImageUrl`, `localLogoUrl`, `localImageUrl`, `finalImageUrl`, `manufacturerLogoText`, `manufacturerLogoUrl`, `clearImageCache` (deleted on start).
 - (backfisch88) Docs: aircraft models and liveries are AI-generated approximations, not official depictions.
 
 ### 1.3.3 (2026-08-11)
@@ -184,10 +178,6 @@ This adapter is intended exclusively for private, informational, non-commercial 
 - (backfisch88) HTTP 400/404 responses from external flight-data APIs (expected for aircraft with no available data) are now logged at debug level instead of warn.
 - (backfisch88) Fixed a visual flicker on the Live Frame page caused by redundant DOM updates every 5 seconds.
 - (backfisch88) Various smaller layout and translation fixes across the web UI.
-
-### 1.2.0 (2026-08-07)
-
-- (backfisch88) JetFrame now runs its own built-in web server for the user-facing pages (index.html, frame.html, heatmap.html, stats.html) - no external Simple-API adapter is required anymore. New `webPort` setting (default 8189). Simple-API config is now optional and only used for classic ioBroker VIS widget integration.
 
 Older entries can be found in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
