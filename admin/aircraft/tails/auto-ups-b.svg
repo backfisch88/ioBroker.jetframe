@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="514" height="462" viewBox="0 0 514 462" role="img" aria-label="JetFrame custom fin: UPS-inspired premium crest"><defs><clipPath id="tailClip"><path d="M70 1 C44 1 14 4 8 30 C4 39 9 58 14 80 L105 443 Q108 459 126 459 L469 459 Q500 459 484 426 L140 32 Q109 -1 70 1 Z"/></clipPath></defs><g transform="translate(514 0) scale(-1 1)"><g clip-path="url(#tailClip)">
+<rect width="514" height="462" fill="#351c15"/>
+<path d="M216 82 C272 52 334 52 388 82 C432 106 458 148 458 198 C458 258 420 312 352 362 C316 388 276 410 236 428 C196 410 160 388 130 358 C90 318 68 268 68 212 C68 156 94 112 140 86 C182 62 198 60 236 70 Z" fill="none" stroke="#c9a256" stroke-width="18" stroke-linejoin="round"/>
+<path d="M160 166 C198 138 250 122 312 124 C344 126 376 132 402 144 C366 150 336 170 310 204 C292 226 278 252 262 286 C246 320 224 352 192 382 C180 352 166 322 150 292 C132 258 118 230 108 206 C124 190 140 178 160 166 Z" fill="#c9a256" opacity="0.94"/>
+<path d="M286 108 C314 110 342 116 364 126 C342 132 320 146 298 166 C280 182 264 204 248 234 C232 262 218 288 200 314 C196 286 194 258 196 230 C198 194 206 166 222 144 C238 122 258 110 286 108 Z" fill="#f0d9a0" opacity="0.4"/>
+</g></g></svg>
