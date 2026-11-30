@@ -177,6 +177,8 @@ This adapter is intended exclusively for private, informational, non-commercial 
 ### 2.0.3 (2026-11-30)
 
 - (backfisch88) Changed: new settings page (Admin UI) with airport and address search and a map preview.
+- (backfisch88) Changed: speaker button is hidden when speech output is off.
+- (backfisch88) Changed: overflight and scan radius are on the first settings page, above the map.
 
 ### 2.0.2 (2026-11-29)
 
