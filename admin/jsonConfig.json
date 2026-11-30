@@ -14,15 +14,9 @@
                     "xs": 12
                 },
                 "airportSearch": {
-                    "type": "autocompleteSendTo",
+                    "type": "text",
                     "label": "Airport (code or city)",
-                    "help": "Type a code or city and pick a suggestion, then apply the airport.",
-                    "command": "airportSuggest",
-                    "jsonData": "{\"query\": ${JSON.stringify(data.airportSearch || \"\")}, \"lang\": ${JSON.stringify(_system && _system.language || \"en\")}}",
-                    "alsoDependsOn": [
-                        "airportSearch"
-                    ],
-                    "freeSolo": true,
+                    "help": "Type a code or city, then press the apply button.",
                     "newLine": true,
                     "xs": 12,
                     "sm": 6,
@@ -82,15 +76,9 @@
                     "xs": 12
                 },
                 "homeSearch": {
-                    "type": "autocompleteSendTo",
+                    "type": "text",
                     "label": "Address, place or postcode",
-                    "help": "Type an address and pick a suggestion, then apply it.",
-                    "command": "homeSuggest",
-                    "jsonData": "{\"query\": ${JSON.stringify(data.homeSearch || \"\")}, \"lang\": ${JSON.stringify(_system && _system.language || \"en\")}}",
-                    "alsoDependsOn": [
-                        "homeSearch"
-                    ],
-                    "freeSolo": true,
+                    "help": "Type an address, place or postcode, then press the apply button.",
                     "newLine": true,
                     "xs": 12,
                     "sm": 6,

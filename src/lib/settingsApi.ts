@@ -1,56 +1,11 @@
 /**
- * Backend of the admin settings page (jsonConfig): airport search, address search
+ * Backend of the admin settings page (jsonConfig): airport and address lookup
  * and the URL of the map preview. The admin UI asks for these with `sendTo`.
  */
 
 /** Default announcement text (same as in io-package.json) */
 export const DEFAULT_SPEECH_TEMPLATE =
 	'{modeSpeechText}: {airlineName} {bestCallsign} {routeDirectionText} {routeOtherAirport} in {altitudeFt} ft. {windowPositionSpeechText}.';
-
-/** Option of an autocomplete / select field */
-export interface SettingsOption {
-	/** text shown in the list */
-	label: string;
-	/** value written into the config */
-	value: string;
-	/** show the label as it is, without translation */
-	noTranslation?: boolean;
-}
-
-/**
- * Why the lists are never empty and start with the typed text: the admin field switches from a
- * plain text field to the dropdown as soon as it has at least one option. That swap replaces the
- * input, the phone keyboard closes after the first character, and the list scrolls to the typed
- * text when that is its last entry. So every list is non-empty and carries the typed text first.
- */
-function withTyped(query: string, options: SettingsOption[]): SettingsOption[] {
-	const typed = String(query || '');
-
-	if (!typed.trim() || options.some(o => o.value === typed)) {
-		return options;
-	}
-
-	return [{ label: typed, value: typed, noTranslation: true }, ...options];
-}
-
-/** Airports shown before anything is typed */
-const POPULAR_AIRPORTS = [
-	'FRA',
-	'MUC',
-	'BER',
-	'DUS',
-	'HAM',
-	'STR',
-	'CGN',
-	'HAJ',
-	'NUE',
-	'VIE',
-	'ZRH',
-	'AMS',
-	'CDG',
-	'LHR',
-	'IST',
-];
 
 /** Answer of a lookup: either new values for the form or an error text */
 export interface SettingsLookupResult {
@@ -89,60 +44,6 @@ function iataOf(a: any): string {
 function cityOf(a: any, lang: string): string {
 	const de = lang === 'de' ? String(a?.city_DE || '').trim() : '';
 	return de || String(a?.city || a?.municipality || a?.city_DE || '').trim();
-}
-
-/**
- * Suggestions for the airport field while typing: best matches first (exact IATA code,
- * code prefix, name prefix, then everything else that contains the text).
- *
- * Only entries that the admin field would not filter out again are returned, so the
- * short list is shown completely. Nothing is returned for an empty text.
- *
- * @param airports airport database
- * @param query text typed so far
- * @param lang language of the admin UI
- */
-export function suggestAirports(airports: any[], query: string, lang: string): SettingsOption[] {
-	const q = String(query || '').toLowerCase();
-
-	const popular = q.trim().length < 2;
-	const ranked: { rank: number; option: SettingsOption }[] = [];
-
-	for (const a of airports) {
-		const iata = iataOf(a);
-
-		if (!iata || a.scheduled === false) {
-			continue;
-		}
-
-		const city = cityOf(a, lang);
-		const name = String(a.name || '').trim();
-		const label = `${iata} - ${city || name}${city && name && !name.includes(city) ? ` (${name})` : ''}`;
-
-		if (
-			popular
-				? !POPULAR_AIRPORTS.includes(iata)
-				: !label.toLowerCase().includes(q) && !iata.toLowerCase().includes(q)
-		) {
-			continue;
-		}
-
-		const lc = iata.toLowerCase();
-		const rank = lc === q ? 0 : lc.startsWith(q) ? 1 : city.toLowerCase().startsWith(q) ? 2 : 3;
-
-		ranked.push({ rank, option: { label, value: iata } });
-	}
-
-	const list = ranked
-		.sort((x, y) => x.rank - y.rank || x.option.label.localeCompare(y.option.label))
-		.slice(0, 15)
-		.map(r => r.option);
-
-	if (!list.length) {
-		list.push({ label: 'No airport found', value: 'hint:airport' });
-	}
-
-	return withTyped(query, list);
 }
 
 /**
@@ -188,22 +89,15 @@ export function lookupAirport(airports: any[], query: string, lang: string): Set
 			airportName: cityOf(found, lang) || String(found.name || iataOf(found)),
 			airportLat: Number(lat.toFixed(6)),
 			airportLon: Number(lon.toFixed(6)),
-			airportSearch: iataOf(found),
 		},
 	};
 }
-
-/** Separates the typed text from the address in the value of a suggestion */
-const ADDRESS_SEP = ' :: ';
 
 interface AddressHit {
 	label: string;
 	lat: number;
 	lon: number;
 }
-
-/** Last address suggestions by option value, so a picked suggestion needs no second request */
-const ADDRESS_CACHE = new Map<string, AddressHit>();
 
 function photonLabel(p: Record<string, any>): string {
 	const street = [p.street || p.name, p.housenumber].filter(Boolean).join(' ');
@@ -240,62 +134,11 @@ async function fetchAddresses(httpJson: SettingsHttpJson, query: string, lang: s
 }
 
 /**
- * Address suggestions while typing (Photon, OpenStreetMap data).
- *
- * The admin field only shows options whose label or value contains the typed text, and a
- * formatted address rarely does ("str" vs. "Straße"). So the value of every suggestion
- * starts with the typed text, followed by the address.
+ * Finds the home coordinates of an address, place or postcode (Photon first, OpenStreetMap
+ * Nominatim as fallback) and returns the form values.
  *
  * @param httpJson HTTP helper
- * @param query text typed so far (or the value of an already picked suggestion)
- * @param lang language of the admin UI
- */
-export async function suggestAddresses(
-	httpJson: SettingsHttpJson,
-	query: string,
-	lang: string,
-): Promise<SettingsOption[]> {
-	const q = String(query || '');
-	const picked = ADDRESS_CACHE.get(q);
-
-	if (picked) {
-		return [{ label: picked.label, value: q }];
-	}
-
-	if (q.includes(ADDRESS_SEP)) {
-		return [];
-	}
-
-	if (q.trim().length < 3) {
-		return withTyped(q, [{ label: 'Start typing an address', value: 'hint:address' }]);
-	}
-
-	try {
-		const out: SettingsOption[] = [];
-
-		for (const hit of await fetchAddresses(httpJson, q.trim(), lang)) {
-			const value = `${q}${ADDRESS_SEP}${hit.label}`;
-
-			out.push({ label: hit.label, value });
-			ADDRESS_CACHE.set(value, hit);
-		}
-
-		while (ADDRESS_CACHE.size > 200) {
-			ADDRESS_CACHE.delete(ADDRESS_CACHE.keys().next().value as string);
-		}
-
-		return withTyped(q, out);
-	} catch {
-		return withTyped(q, []);
-	}
-}
-
-/**
- * Sets the home coordinates from a picked suggestion or from a free address
- * (Photon first, OpenStreetMap Nominatim as fallback).
- *
- * @param httpJson HTTP helper
- * @param query address, place or postcode, or the value of a picked suggestion
+ * @param query address, place or postcode as typed
  * @param lang language of the admin UI
  */
 export async function lookupHome(
@@ -312,11 +155,6 @@ export async function lookupHome(
 	const done = (hit: AddressHit): SettingsLookupResult => ({
 		native: { homeLat: Number(hit.lat.toFixed(6)), homeLon: Number(hit.lon.toFixed(6)), homeSearch: hit.label },
 	});
-	const cached = ADDRESS_CACHE.get(q);
-
-	if (cached) {
-		return done(cached);
-	}
 
 	try {
 		const first = (await fetchAddresses(httpJson, q, lang).catch(() => [] as AddressHit[]))[0];
