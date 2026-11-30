@@ -147,7 +147,7 @@
     "connectionType": "cloud",
     "dataSource": "poll",
     "adminUI": {
-      "config": "materialize"
+      "config": "json"
     },
     "dependencies": [
       {
@@ -158,7 +158,8 @@
       {
         "admin": ">=7.6.20"
       }
-    ]
+    ],
+    "messagebox": true
   },
   "native": {
     "enabled": true,
@@ -201,7 +202,10 @@
     "emergencyPriorityEnabled": true,
     "emergencySquawk7500": true,
     "emergencySquawk7600": true,
-    "emergencySquawk7700": true
+    "emergencySquawk7700": true,
+    "tailLivery": true,
+    "logoSoaring": false,
+    "logoDevKey": ""
   },
   "objects": [],
   "instanceObjects": []
