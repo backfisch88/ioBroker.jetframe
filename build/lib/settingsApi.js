@@ -22,10 +22,30 @@ __export(settingsApi_exports, {
   buildMapUrl: () => buildMapUrl,
   lookupAirport: () => lookupAirport,
   lookupHome: () => lookupHome,
-  normalizeSearchText: () => normalizeSearchText
+  normalizeSearchText: () => normalizeSearchText,
+  suggestAddresses: () => suggestAddresses,
+  suggestAirports: () => suggestAirports
 });
 module.exports = __toCommonJS(settingsApi_exports);
 const DEFAULT_SPEECH_TEMPLATE = "{modeSpeechText}: {airlineName} {bestCallsign} {routeDirectionText} {routeOtherAirport} in {altitudeFt} ft. {windowPositionSpeechText}.";
+const PICK_SEP = " :: ";
+const POPULAR_AIRPORTS = [
+  "FRA",
+  "MUC",
+  "BER",
+  "DUS",
+  "HAM",
+  "STR",
+  "CGN",
+  "HAJ",
+  "NUE",
+  "VIE",
+  "ZRH",
+  "AMS",
+  "CDG",
+  "LHR",
+  "IST"
+];
 function normalizeSearchText(text) {
   return String(text != null ? text : "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 }
@@ -36,8 +56,32 @@ function cityOf(a, lang) {
   const de = lang === "de" ? String((a == null ? void 0 : a.city_DE) || "").trim() : "";
   return de || String((a == null ? void 0 : a.city) || (a == null ? void 0 : a.municipality) || (a == null ? void 0 : a.city_DE) || "").trim();
 }
-function lookupAirport(airports, query, lang) {
-  const q = normalizeSearchText(query);
+function suggestAirports(airports, query, lang) {
+  const typed = String(query || "");
+  const q = normalizeSearchText(typed);
+  const popular = q.length < 2;
+  const ranked = [];
+  for (const a of airports) {
+    const iata = iataOf(a);
+    if (!iata || a.scheduled === false) {
+      continue;
+    }
+    const city = cityOf(a, lang);
+    const name = String(a.name || "").trim();
+    const label = `${iata} - ${city || name}${city && name && !name.includes(city) ? ` (${name})` : ""}`;
+    const lc = iata.toLowerCase();
+    if (popular ? !POPULAR_AIRPORTS.includes(iata) : !normalizeSearchText(`${label} ${a.name || ""}`).includes(q) && !lc.includes(q)) {
+      continue;
+    }
+    const rank = lc === q ? 0 : lc.startsWith(q) ? 1 : normalizeSearchText(city).startsWith(q) ? 2 : 3;
+    ranked.push({ rank, option: { label, value: `${typed}${PICK_SEP}${iata}` } });
+  }
+  const list = ranked.sort((x, y) => x.rank - y.rank || x.option.label.localeCompare(y.option.label)).slice(0, 15).map((r) => r.option);
+  return list.length ? list : [{ label: "No airport found", value: "hint:airport" }];
+}
+function lookupAirport(airports, query, lang, pick = "") {
+  const prefix = `${String(query || "")}${PICK_SEP}`;
+  const q = normalizeSearchText(String(pick || "").startsWith(prefix) ? String(pick).slice(prefix.length) : query);
   if (!q) {
     return { error: "Please enter an airport" };
   }
@@ -66,6 +110,7 @@ function lookupAirport(airports, query, lang) {
     }
   };
 }
+const ADDRESS_CACHE = /* @__PURE__ */ new Map();
 function photonLabel(p) {
   const street = [p.street || p.name, p.housenumber].filter(Boolean).join(" ");
   const place = [p.postcode, p.city || p.town || p.village || p.county].filter(Boolean).join(" ");
@@ -88,7 +133,28 @@ async function fetchAddresses(httpJson, query, lang) {
   }
   return out;
 }
-async function lookupHome(httpJson, query, lang = "en") {
+async function suggestAddresses(httpJson, query, lang) {
+  const q = String(query || "");
+  const hint = [{ label: "Start typing an address", value: "hint:address" }];
+  if (q.trim().length < 3) {
+    return hint;
+  }
+  try {
+    const out = [];
+    for (const hit of await fetchAddresses(httpJson, q.trim(), lang)) {
+      const value = `${q}${PICK_SEP}${hit.label}`;
+      out.push({ label: hit.label, value });
+      ADDRESS_CACHE.set(value, hit);
+    }
+    while (ADDRESS_CACHE.size > 200) {
+      ADDRESS_CACHE.delete(ADDRESS_CACHE.keys().next().value);
+    }
+    return out.length ? out : [{ label: "Address not found", value: "hint:address" }];
+  } catch {
+    return hint;
+  }
+}
+async function lookupHome(httpJson, query, lang = "en", pick = "") {
   const q = String(query || "").trim();
   if (!q) {
     return { error: "Please enter an address" };
@@ -96,6 +162,10 @@ async function lookupHome(httpJson, query, lang = "en") {
   const done = (hit) => ({
     native: { homeLat: Number(hit.lat.toFixed(6)), homeLon: Number(hit.lon.toFixed(6)), homeSearch: hit.label }
   });
+  const picked = String(pick || "").startsWith(`${String(query || "")}${PICK_SEP}`) ? ADDRESS_CACHE.get(pick) : void 0;
+  if (picked) {
+    return done(picked);
+  }
   try {
     const first = (await fetchAddresses(httpJson, q, lang).catch(() => []))[0];
     if (first) {
@@ -153,6 +223,8 @@ function buildMapUrl(msg) {
   buildMapUrl,
   lookupAirport,
   lookupHome,
-  normalizeSearchText
+  normalizeSearchText,
+  suggestAddresses,
+  suggestAirports
 });
 //# sourceMappingURL=settingsApi.js.map
