@@ -34,12 +34,12 @@
 
 ## Configuration
 
-After installation, configure the adapter under **Admin → JetFrame → Instance → Settings**. A map under *Location* previews home, airport and the window:
+After installation, configure the adapter under **Admin → JetFrame → Instance → Settings**:
 
 | Setting | Description |
 |---|---|
-| **Home coordinates** | Latitude and longitude of your location (also used for the sun position and the weather); an address search fills them in |
-| **Airport** | IATA code, name and coordinates of the nearest airport; pick it from the list and apply its data |
+| **Home coordinates** | Latitude and longitude of your location (also used for the sun position and the weather) |
+| **Airport** | IATA code, name and coordinates of the nearest airport |
 | **Search radius (nm)** | Radius around the airport used for ADS-B queries |
 | **Window direction / field of view** | Compass bearing your window faces (0° = north) and its field of view in degrees |
 | **Altitude limits** | Minimum/maximum altitude (ft) at which aircraft are shown |
@@ -174,10 +174,6 @@ This adapter is intended exclusively for private, informational, non-commercial 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
-
-- (backfisch88) Changed: settings page rebuilt with jsonConfig (Admin UI). The map is now a read-only preview of home, airport and window; airport and address are found with buttons.
-
 ### 2.0.2 (2026-11-29)
 
 - (backfisch88) Removed: PDF export of the gallery.

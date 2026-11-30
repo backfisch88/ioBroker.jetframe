@@ -1,0 +1,9 @@
+{
+	"jetframe adapter settings": "Paramètres d'adaptateur pour jetframe",
+	"speechMode": "Synthèse vocale",
+	"speechModeBrowser": "Navigateur interne",
+	"speechModeExternal": "Externe via point de données",
+	"speechModeBoth": "Navigateur + externe",
+	"speechModeOff": "Désactivé",
+	"speechTemplate": "Modèle d'annonce"
+}

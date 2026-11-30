@@ -1,0 +1,9 @@
+{
+	"jetframe adapter settings": "Настройки адаптера для jetframe",
+	"speechMode": "Голосовой вывод",
+	"speechModeBrowser": "Внутри браузера",
+	"speechModeExternal": "Внешний через точку данных",
+	"speechModeBoth": "Браузер + внешний",
+	"speechModeOff": "Выключено",
+	"speechTemplate": "Шаблон объявления"
+}
