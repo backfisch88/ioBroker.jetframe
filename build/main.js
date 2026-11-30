@@ -1534,8 +1534,11 @@ class Jetframe extends utils.Adapter {
     let result;
     try {
       switch (obj.command) {
-        case "airportList":
-          result = (0, import_settingsApi.buildAirportOptions)(await this.readAirportDb(), lang);
+        case "airportSuggest":
+          result = (0, import_settingsApi.suggestAirports)(await this.readAirportDb(), String(msg.query || ""), lang);
+          break;
+        case "homeSuggest":
+          result = await (0, import_settingsApi.suggestAddresses)(this.settingsHttpJson, String(msg.query || ""), lang);
           break;
         case "airportLookup":
           result = (0, import_settingsApi.lookupAirport)(await this.readAirportDb(), String(msg.query || ""), lang);
@@ -1568,6 +1571,16 @@ class Jetframe extends utils.Adapter {
     }
     this.sendTo(obj.from, obj.command, result, obj.callback);
   }
+  /** JSON request for the settings page lookups, with an identifying User-Agent as the services ask for */
+  settingsHttpJson = async (url) => JSON.parse(
+    await this.httpRequest(url, {
+      timeout: 12e3,
+      headers: {
+        "User-Agent": "ioBroker.jetframe (https://github.com/backfisch88/ioBroker.jetframe)",
+        Accept: "application/json"
+      }
+    })
+  );
   async readAirportDb() {
     try {
       const st = await this.getForeignStateAsync(`${this.namespace}.airportjson`);

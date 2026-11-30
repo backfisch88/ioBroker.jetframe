@@ -1,11 +1,12 @@
 import { expect } from 'chai';
 import {
 	DEFAULT_SPEECH_TEMPLATE,
-	buildAirportOptions,
 	buildMapUrl,
 	lookupAirport,
 	lookupHome,
 	normalizeSearchText,
+	suggestAddresses,
+	suggestAirports,
 } from './settingsApi';
 
 const AIRPORTS = [
@@ -37,11 +38,21 @@ describe('settingsApi', () => {
 		expect(normalizeSearchText('München')).to.equal('muenchen');
 	});
 
-	it('lists only airports with scheduled service', () => {
-		const list = buildAirportOptions(AIRPORTS, 'de');
-		expect(list.map(o => o.value)).to.deep.equal(['FRA', 'MUC']);
-		expect(list[1].label).to.equal('MUC - München (Munich Airport)');
-		expect(buildAirportOptions(AIRPORTS, 'en')[1].label).to.equal('MUC - Munich');
+	it('suggests airports best match first and only for typed text', () => {
+		expect(suggestAirports(AIRPORTS, '', 'de')).to.deep.equal([]);
+		expect(suggestAirports(AIRPORTS, 'f', 'de')).to.deep.equal([]);
+		const fra = suggestAirports(AIRPORTS, 'fra', 'de');
+		expect(fra.map(o => o.value)).to.deep.equal(['FRA']);
+		expect(suggestAirports(AIRPORTS, 'mün', 'de')[0].label).to.equal('MUC - München (Munich Airport)');
+		expect(suggestAirports(AIRPORTS, 'munich', 'en').map(o => o.value)).to.deep.equal(['MUC']);
+		// not scheduled airports are left out
+		expect(suggestAirports(AIRPORTS, 'xyz', 'de')).to.deep.equal([]);
+		// exact code before partial matches
+		const many = [
+			{ iata: 'AAA', name: 'Franz Field', city: 'Franz', scheduled: true },
+			{ iata: 'FRA', name: 'Frankfurt', city: 'Frankfurt', scheduled: true },
+		];
+		expect(suggestAirports(many, 'fra', 'en').map(o => o.value)).to.deep.equal(['FRA', 'AAA']);
 	});
 
 	it('finds airports by code and by city name', () => {
@@ -54,11 +65,63 @@ describe('settingsApi', () => {
 		expect(lookupAirport(AIRPORTS, '', 'de').error).to.be.a('string');
 	});
 
-	it('geocodes the home address', async () => {
-		const ok = await lookupHome(() => Promise.resolve([{ lat: '50.0863712', lon: '8.6916301' }]), 'Frankfurt');
-		expect(ok.native).to.deep.equal({ homeLat: 50.086371, homeLon: 8.69163 });
-		expect((await lookupHome(() => Promise.resolve([]), 'x')).error).to.equal('Address not found');
-		expect((await lookupHome(() => Promise.reject(new Error('net')), 'x')).error).to.equal('Address search failed');
+	const PHOTON = {
+		features: [
+			{
+				geometry: { coordinates: [8.700459, 50.017573] },
+				properties: {
+					street: 'Herrnröther Straße',
+					housenumber: '27',
+					postcode: '63303',
+					city: 'Dreieich',
+					country: 'Deutschland',
+				},
+			},
+			{ geometry: { coordinates: [8.7, 50.0] }, properties: { name: 'Dreieich', country: 'Deutschland' } },
+		],
+	};
+
+	it('suggests addresses whose value starts with the typed text', async () => {
+		const opts = await suggestAddresses(() => Promise.resolve(PHOTON), 'Herrnröther str 27', 'de');
+		expect(opts[0].label).to.equal('Herrnröther Straße 27, 63303 Dreieich, Deutschland');
+		expect(opts[0].value.toLowerCase()).to.contain('herrnröther str 27');
+		expect(opts[1].label).to.equal('Dreieich, Deutschland');
+		expect(await suggestAddresses(() => Promise.resolve(PHOTON), 'ab', 'de')).to.deep.equal([]);
+		expect(await suggestAddresses(() => Promise.reject(new Error('net')), 'Dreieich', 'de')).to.deep.equal([]);
+		// a picked suggestion is answered from the cache
+		const again = await suggestAddresses(() => Promise.reject(new Error('net')), opts[0].value, 'de');
+		expect(again).to.deep.equal([{ label: opts[0].label, value: opts[0].value }]);
+	});
+
+	it('sets the home coordinates from a picked suggestion or a free address', async () => {
+		const opts = await suggestAddresses(() => Promise.resolve(PHOTON), 'Herrnröther str 27', 'de');
+		const noNet = (): Promise<any> => Promise.reject(new Error('no request expected'));
+		const picked = await lookupHome(noNet, opts[0].value, 'de');
+		expect(picked.native).to.deep.equal({
+			homeLat: 50.017573,
+			homeLon: 8.700459,
+			homeSearch: 'Herrnröther Straße 27, 63303 Dreieich, Deutschland',
+		});
+		const free = await lookupHome(() => Promise.resolve(PHOTON), 'Dreieich Herrnröther 27', 'de');
+		expect(free.native?.homeLat).to.equal(50.017573);
+	});
+
+	it('falls back to Nominatim and reports errors', async () => {
+		const nominatim = (url: string): Promise<any> =>
+			url.includes('photon')
+				? Promise.resolve({ features: [] })
+				: Promise.resolve([{ lat: '50.1', lon: '8.7', display_name: 'Somewhere' }]);
+		expect((await lookupHome(nominatim, 'zz fallback test', 'de')).native).to.deep.equal({
+			homeLat: 50.1,
+			homeLon: 8.7,
+			homeSearch: 'Somewhere',
+		});
+		const empty = (url: string): Promise<any> => Promise.resolve(url.includes('photon') ? { features: [] } : []);
+		expect((await lookupHome(empty, 'qq nothing', 'de')).error).to.equal('Address not found');
+		expect((await lookupHome(() => Promise.reject(new Error('net')), 'x1 x2 x3', 'de')).error).to.equal(
+			'Address search failed',
+		);
+		expect((await lookupHome(empty, '', 'de')).error).to.equal('Please enter an address');
 	});
 
 	it('default speech text matches io-package', () => {

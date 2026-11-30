@@ -13,12 +13,15 @@
                     "newLine": true,
                     "xs": 12
                 },
-                "airportIata": {
+                "airportSearch": {
                     "type": "autocompleteSendTo",
-                    "label": "Airport (IATA code)",
-                    "help": "Pick or type an airport, then apply its data.",
-                    "command": "airportList",
-                    "jsonData": "{\"lang\": ${JSON.stringify(_system && _system.language || \"en\")}}",
+                    "label": "Airport (code or city)",
+                    "help": "Type a code or city and pick a suggestion, then apply the airport.",
+                    "command": "airportSuggest",
+                    "jsonData": "{\"query\": ${JSON.stringify(data.airportSearch || \"\")}, \"lang\": ${JSON.stringify(_system && _system.language || \"en\")}}",
+                    "alsoDependsOn": [
+                        "airportSearch"
+                    ],
                     "freeSolo": true,
                     "newLine": true,
                     "xs": 12,
@@ -30,16 +33,23 @@
                     "label": "Apply airport data",
                     "variant": "outlined",
                     "command": "airportLookup",
-                    "jsonData": "{\"query\": ${JSON.stringify(data.airportIata || \"\")}, \"lang\": ${JSON.stringify(_system && _system.language || \"en\")}}",
+                    "jsonData": "{\"query\": ${JSON.stringify(data.airportSearch || data.airportIata || \"\")}, \"lang\": ${JSON.stringify(_system && _system.language || \"en\")}}",
                     "useNative": true,
                     "xs": 12,
                     "sm": 6,
                     "md": 4
                 },
+                "airportIata": {
+                    "type": "text",
+                    "label": "IATA code",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 4,
+                    "md": 4
+                },
                 "airportName": {
                     "type": "text",
                     "label": "Name",
-                    "newLine": true,
                     "xs": 12,
                     "sm": 4,
                     "md": 4
@@ -72,8 +82,15 @@
                     "xs": 12
                 },
                 "homeSearch": {
-                    "type": "text",
+                    "type": "autocompleteSendTo",
                     "label": "Address, place or postcode",
+                    "help": "Type an address and pick a suggestion, then apply it.",
+                    "command": "homeSuggest",
+                    "jsonData": "{\"query\": ${JSON.stringify(data.homeSearch || \"\")}, \"lang\": ${JSON.stringify(_system && _system.language || \"en\")}}",
+                    "alsoDependsOn": [
+                        "homeSearch"
+                    ],
+                    "freeSolo": true,
                     "newLine": true,
                     "xs": 12,
                     "sm": 6,
@@ -81,10 +98,10 @@
                 },
                 "homeApply": {
                     "type": "sendTo",
-                    "label": "Find address",
+                    "label": "Apply address",
                     "variant": "outlined",
                     "command": "homeLookup",
-                    "jsonData": "{\"query\": ${JSON.stringify(data.homeSearch || \"\")}}",
+                    "jsonData": "{\"query\": ${JSON.stringify(data.homeSearch || \"\")}, \"lang\": ${JSON.stringify(_system && _system.language || \"en\")}}",
                     "useNative": true,
                     "xs": 12,
                     "sm": 6,
