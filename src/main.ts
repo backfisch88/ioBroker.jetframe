@@ -17,14 +17,7 @@ import { ensureStates, writeFlight, clearFlight, ensureChannel } from './lib/sta
 import { removeObsoleteImageData } from './lib/legacyCleanup';
 import { writeVisConfig } from './lib/visConfig';
 import { startWebServer } from './lib/webServer';
-import {
-	DEFAULT_SPEECH_TEMPLATE,
-	buildMapUrl,
-	lookupAirport,
-	lookupHome,
-	suggestAddresses,
-	suggestAirports,
-} from './lib/settingsApi';
+import { DEFAULT_SPEECH_TEMPLATE, buildMapUrl, lookupAirport, lookupHome } from './lib/settingsApi';
 import { FleetLearn, readFleetIndex } from './lib/fleetLearn';
 
 import { enrichFlightInfo } from './lib/flightInfo';
@@ -2051,12 +2044,6 @@ class Jetframe extends utils.Adapter {
 
 		try {
 			switch (obj.command) {
-				case 'airportSuggest':
-					result = suggestAirports(await this.readAirportDb(), String(msg.query || ''), lang);
-					break;
-				case 'homeSuggest':
-					result = await suggestAddresses(this.settingsHttpJson, String(msg.query || ''), lang);
-					break;
 				case 'airportLookup':
 					result = lookupAirport(await this.readAirportDb(), String(msg.query || ''), lang);
 					break;
@@ -2074,6 +2061,7 @@ class Jetframe extends utils.Adapter {
 								}),
 							),
 						String(msg.query || ''),
+						lang,
 					);
 					break;
 				case 'speechDefault':

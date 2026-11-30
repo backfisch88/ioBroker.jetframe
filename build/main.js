@@ -1534,12 +1534,6 @@ class Jetframe extends utils.Adapter {
     let result;
     try {
       switch (obj.command) {
-        case "airportSuggest":
-          result = (0, import_settingsApi.suggestAirports)(await this.readAirportDb(), String(msg.query || ""), lang);
-          break;
-        case "homeSuggest":
-          result = await (0, import_settingsApi.suggestAddresses)(this.settingsHttpJson, String(msg.query || ""), lang);
-          break;
         case "airportLookup":
           result = (0, import_settingsApi.lookupAirport)(await this.readAirportDb(), String(msg.query || ""), lang);
           break;
@@ -1554,7 +1548,8 @@ class Jetframe extends utils.Adapter {
                 }
               })
             ),
-            String(msg.query || "")
+            String(msg.query || ""),
+            lang
           );
           break;
         case "speechDefault":
