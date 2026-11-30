@@ -19,11 +19,12 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: tru
 var settingsApi_exports = {};
 __export(settingsApi_exports, {
   DEFAULT_SPEECH_TEMPLATE: () => DEFAULT_SPEECH_TEMPLATE,
-  buildAirportOptions: () => buildAirportOptions,
   buildMapUrl: () => buildMapUrl,
   lookupAirport: () => lookupAirport,
   lookupHome: () => lookupHome,
-  normalizeSearchText: () => normalizeSearchText
+  normalizeSearchText: () => normalizeSearchText,
+  suggestAddresses: () => suggestAddresses,
+  suggestAirports: () => suggestAirports
 });
 module.exports = __toCommonJS(settingsApi_exports);
 const DEFAULT_SPEECH_TEMPLATE = "{modeSpeechText}: {airlineName} {bestCallsign} {routeDirectionText} {routeOtherAirport} in {altitudeFt} ft. {windowPositionSpeechText}.";
@@ -37,8 +38,12 @@ function cityOf(a, lang) {
   const de = lang === "de" ? String((a == null ? void 0 : a.city_DE) || "").trim() : "";
   return de || String((a == null ? void 0 : a.city) || (a == null ? void 0 : a.municipality) || (a == null ? void 0 : a.city_DE) || "").trim();
 }
-function buildAirportOptions(airports, lang) {
-  const out = [];
+function suggestAirports(airports, query, lang) {
+  const q = String(query || "").toLowerCase();
+  if (q.trim().length < 2) {
+    return [];
+  }
+  const ranked = [];
   for (const a of airports) {
     const iata = iataOf(a);
     if (!iata || a.scheduled === false) {
@@ -47,9 +52,14 @@ function buildAirportOptions(airports, lang) {
     const city = cityOf(a, lang);
     const name = String(a.name || "").trim();
     const label = `${iata} - ${city || name}${city && name && !name.includes(city) ? ` (${name})` : ""}`;
-    out.push({ label, value: iata });
+    if (!label.toLowerCase().includes(q) && !iata.toLowerCase().includes(q)) {
+      continue;
+    }
+    const lc = iata.toLowerCase();
+    const rank = lc === q ? 0 : lc.startsWith(q) ? 1 : city.toLowerCase().startsWith(q) ? 2 : 3;
+    ranked.push({ rank, option: { label, value: iata } });
   }
-  return out;
+  return ranked.sort((x, y) => x.rank - y.rank || x.option.label.localeCompare(y.option.label)).slice(0, 15).map((r) => r.option);
 }
 function lookupAirport(airports, query, lang) {
   const q = normalizeSearchText(query);
@@ -77,16 +87,76 @@ function lookupAirport(airports, query, lang) {
       airportIata: iataOf(found),
       airportName: cityOf(found, lang) || String(found.name || iataOf(found)),
       airportLat: Number(lat.toFixed(6)),
-      airportLon: Number(lon.toFixed(6))
+      airportLon: Number(lon.toFixed(6)),
+      airportSearch: iataOf(found)
     }
   };
 }
-async function lookupHome(httpJson, query) {
+const ADDRESS_SEP = " :: ";
+const ADDRESS_CACHE = /* @__PURE__ */ new Map();
+function photonLabel(p) {
+  const street = [p.street || p.name, p.housenumber].filter(Boolean).join(" ");
+  const place = [p.postcode, p.city || p.town || p.village || p.county].filter(Boolean).join(" ");
+  return [street, place, p.country].filter(Boolean).join(", ");
+}
+async function fetchAddresses(httpJson, query, lang) {
+  var _a;
+  const params = new URLSearchParams({ q: query, limit: "6" });
+  if (["de", "en", "fr", "it"].includes(lang)) {
+    params.set("lang", lang);
+  }
+  const body = await httpJson(`https://photon.komoot.io/api/?${params.toString()}`);
+  const out = [];
+  for (const f of Array.isArray(body == null ? void 0 : body.features) ? body.features : []) {
+    const [lon, lat] = Array.isArray((_a = f == null ? void 0 : f.geometry) == null ? void 0 : _a.coordinates) ? f.geometry.coordinates : [];
+    const label = photonLabel((f == null ? void 0 : f.properties) || {});
+    if (label && Number.isFinite(Number(lat)) && Number.isFinite(Number(lon)) && !out.some((o) => o.label === label)) {
+      out.push({ label, lat: Number(lat), lon: Number(lon) });
+    }
+  }
+  return out;
+}
+async function suggestAddresses(httpJson, query, lang) {
+  const q = String(query || "");
+  const picked = ADDRESS_CACHE.get(q);
+  if (picked) {
+    return [{ label: picked.label, value: q }];
+  }
+  if (q.includes(ADDRESS_SEP) || q.trim().length < 3) {
+    return [];
+  }
+  try {
+    const out = [];
+    for (const hit of await fetchAddresses(httpJson, q.trim(), lang)) {
+      const value = `${q}${ADDRESS_SEP}${hit.label}`;
+      out.push({ label: hit.label, value });
+      ADDRESS_CACHE.set(value, hit);
+    }
+    while (ADDRESS_CACHE.size > 200) {
+      ADDRESS_CACHE.delete(ADDRESS_CACHE.keys().next().value);
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+async function lookupHome(httpJson, query, lang = "en") {
   const q = String(query || "").trim();
   if (!q) {
     return { error: "Please enter an address" };
   }
+  const done = (hit) => ({
+    native: { homeLat: Number(hit.lat.toFixed(6)), homeLon: Number(hit.lon.toFixed(6)), homeSearch: hit.label }
+  });
+  const cached = ADDRESS_CACHE.get(q);
+  if (cached) {
+    return done(cached);
+  }
   try {
+    const first = (await fetchAddresses(httpJson, q, lang).catch(() => []))[0];
+    if (first) {
+      return done(first);
+    }
     const result = await httpJson(
       `https://nominatim.openstreetmap.org/search?${new URLSearchParams({ q, format: "json", limit: "1" }).toString()}`
     );
@@ -96,7 +166,7 @@ async function lookupHome(httpJson, query) {
     if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
       return { error: "Address not found" };
     }
-    return { native: { homeLat: Number(lat.toFixed(6)), homeLon: Number(lon.toFixed(6)) } };
+    return done({ label: String(r.display_name || q), lat, lon });
   } catch {
     return { error: "Address search failed" };
   }
@@ -136,10 +206,11 @@ function buildMapUrl(msg) {
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   DEFAULT_SPEECH_TEMPLATE,
-  buildAirportOptions,
   buildMapUrl,
   lookupAirport,
   lookupHome,
-  normalizeSearchText
+  normalizeSearchText,
+  suggestAddresses,
+  suggestAirports
 });
 //# sourceMappingURL=settingsApi.js.map

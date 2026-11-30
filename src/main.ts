@@ -19,10 +19,11 @@ import { writeVisConfig } from './lib/visConfig';
 import { startWebServer } from './lib/webServer';
 import {
 	DEFAULT_SPEECH_TEMPLATE,
-	buildAirportOptions,
 	buildMapUrl,
 	lookupAirport,
 	lookupHome,
+	suggestAddresses,
+	suggestAirports,
 } from './lib/settingsApi';
 import { FleetLearn, readFleetIndex } from './lib/fleetLearn';
 
@@ -2050,8 +2051,11 @@ class Jetframe extends utils.Adapter {
 
 		try {
 			switch (obj.command) {
-				case 'airportList':
-					result = buildAirportOptions(await this.readAirportDb(), lang);
+				case 'airportSuggest':
+					result = suggestAirports(await this.readAirportDb(), String(msg.query || ''), lang);
+					break;
+				case 'homeSuggest':
+					result = await suggestAddresses(this.settingsHttpJson, String(msg.query || ''), lang);
 					break;
 				case 'airportLookup':
 					result = lookupAirport(await this.readAirportDb(), String(msg.query || ''), lang);
@@ -2087,6 +2091,18 @@ class Jetframe extends utils.Adapter {
 
 		this.sendTo(obj.from, obj.command, result, obj.callback);
 	}
+
+	/** JSON request for the settings page lookups, with an identifying User-Agent as the services ask for */
+	private readonly settingsHttpJson = async (url: string): Promise<any> =>
+		JSON.parse(
+			await this.httpRequest(url, {
+				timeout: 12000,
+				headers: {
+					'User-Agent': 'ioBroker.jetframe (https://github.com/backfisch88/ioBroker.jetframe)',
+					Accept: 'application/json',
+				},
+			}),
+		);
 
 	private async readAirportDb(): Promise<any[]> {
 		try {

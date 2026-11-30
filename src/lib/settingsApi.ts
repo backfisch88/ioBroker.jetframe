@@ -55,13 +55,24 @@ function cityOf(a: any, lang: string): string {
 }
 
 /**
- * Entries for the airport field: airports with scheduled service, "FRA - Frankfurt (Name)".
+ * Suggestions for the airport field while typing: best matches first (exact IATA code,
+ * code prefix, name prefix, then everything else that contains the text).
+ *
+ * Only entries that the admin field would not filter out again are returned, so the
+ * short list is shown completely. Nothing is returned for an empty text.
  *
  * @param airports airport database
+ * @param query text typed so far
  * @param lang language of the admin UI
  */
-export function buildAirportOptions(airports: any[], lang: string): SettingsOption[] {
-	const out: SettingsOption[] = [];
+export function suggestAirports(airports: any[], query: string, lang: string): SettingsOption[] {
+	const q = String(query || '').toLowerCase();
+
+	if (q.trim().length < 2) {
+		return [];
+	}
+
+	const ranked: { rank: number; option: SettingsOption }[] = [];
 
 	for (const a of airports) {
 		const iata = iataOf(a);
@@ -74,10 +85,20 @@ export function buildAirportOptions(airports: any[], lang: string): SettingsOpti
 		const name = String(a.name || '').trim();
 		const label = `${iata} - ${city || name}${city && name && !name.includes(city) ? ` (${name})` : ''}`;
 
-		out.push({ label, value: iata });
+		if (!label.toLowerCase().includes(q) && !iata.toLowerCase().includes(q)) {
+			continue;
+		}
+
+		const lc = iata.toLowerCase();
+		const rank = lc === q ? 0 : lc.startsWith(q) ? 1 : city.toLowerCase().startsWith(q) ? 2 : 3;
+
+		ranked.push({ rank, option: { label, value: iata } });
 	}
 
-	return out;
+	return ranked
+		.sort((x, y) => x.rank - y.rank || x.option.label.localeCompare(y.option.label))
+		.slice(0, 15)
+		.map(r => r.option);
 }
 
 /**
@@ -123,24 +144,139 @@ export function lookupAirport(airports: any[], query: string, lang: string): Set
 			airportName: cityOf(found, lang) || String(found.name || iataOf(found)),
 			airportLat: Number(lat.toFixed(6)),
 			airportLon: Number(lon.toFixed(6)),
+			airportSearch: iataOf(found),
 		},
 	};
 }
 
+/** Separates the typed text from the address in the value of a suggestion */
+const ADDRESS_SEP = ' :: ';
+
+interface AddressHit {
+	label: string;
+	lat: number;
+	lon: number;
+}
+
+/** Last address suggestions by option value, so a picked suggestion needs no second request */
+const ADDRESS_CACHE = new Map<string, AddressHit>();
+
+function photonLabel(p: Record<string, any>): string {
+	const street = [p.street || p.name, p.housenumber].filter(Boolean).join(' ');
+	const place = [p.postcode, p.city || p.town || p.village || p.county].filter(Boolean).join(' ');
+
+	return [street, place, p.country].filter(Boolean).join(', ');
+}
+
+async function fetchAddresses(httpJson: SettingsHttpJson, query: string, lang: string): Promise<AddressHit[]> {
+	const params = new URLSearchParams({ q: query, limit: '6' });
+
+	if (['de', 'en', 'fr', 'it'].includes(lang)) {
+		params.set('lang', lang);
+	}
+
+	const body = await httpJson(`https://photon.komoot.io/api/?${params.toString()}`);
+	const out: AddressHit[] = [];
+
+	for (const f of Array.isArray(body?.features) ? body.features : []) {
+		const [lon, lat] = Array.isArray(f?.geometry?.coordinates) ? f.geometry.coordinates : [];
+		const label = photonLabel(f?.properties || {});
+
+		if (
+			label &&
+			Number.isFinite(Number(lat)) &&
+			Number.isFinite(Number(lon)) &&
+			!out.some(o => o.label === label)
+		) {
+			out.push({ label, lat: Number(lat), lon: Number(lon) });
+		}
+	}
+
+	return out;
+}
+
 /**
- * Looks up an address with OpenStreetMap Nominatim and returns the home coordinates.
+ * Address suggestions while typing (Photon, OpenStreetMap data).
+ *
+ * The admin field only shows options whose label or value contains the typed text, and a
+ * formatted address rarely does ("str" vs. "Straße"). So the value of every suggestion
+ * starts with the typed text, followed by the address.
  *
  * @param httpJson HTTP helper
- * @param query address, place or postcode
+ * @param query text typed so far (or the value of an already picked suggestion)
+ * @param lang language of the admin UI
  */
-export async function lookupHome(httpJson: SettingsHttpJson, query: string): Promise<SettingsLookupResult> {
+export async function suggestAddresses(
+	httpJson: SettingsHttpJson,
+	query: string,
+	lang: string,
+): Promise<SettingsOption[]> {
+	const q = String(query || '');
+	const picked = ADDRESS_CACHE.get(q);
+
+	if (picked) {
+		return [{ label: picked.label, value: q }];
+	}
+
+	if (q.includes(ADDRESS_SEP) || q.trim().length < 3) {
+		return [];
+	}
+
+	try {
+		const out: SettingsOption[] = [];
+
+		for (const hit of await fetchAddresses(httpJson, q.trim(), lang)) {
+			const value = `${q}${ADDRESS_SEP}${hit.label}`;
+
+			out.push({ label: hit.label, value });
+			ADDRESS_CACHE.set(value, hit);
+		}
+
+		while (ADDRESS_CACHE.size > 200) {
+			ADDRESS_CACHE.delete(ADDRESS_CACHE.keys().next().value as string);
+		}
+
+		return out;
+	} catch {
+		return [];
+	}
+}
+
+/**
+ * Sets the home coordinates from a picked suggestion or from a free address
+ * (Photon first, OpenStreetMap Nominatim as fallback).
+ *
+ * @param httpJson HTTP helper
+ * @param query address, place or postcode, or the value of a picked suggestion
+ * @param lang language of the admin UI
+ */
+export async function lookupHome(
+	httpJson: SettingsHttpJson,
+	query: string,
+	lang = 'en',
+): Promise<SettingsLookupResult> {
 	const q = String(query || '').trim();
 
 	if (!q) {
 		return { error: 'Please enter an address' };
 	}
 
+	const done = (hit: AddressHit): SettingsLookupResult => ({
+		native: { homeLat: Number(hit.lat.toFixed(6)), homeLon: Number(hit.lon.toFixed(6)), homeSearch: hit.label },
+	});
+	const cached = ADDRESS_CACHE.get(q);
+
+	if (cached) {
+		return done(cached);
+	}
+
 	try {
+		const first = (await fetchAddresses(httpJson, q, lang).catch(() => [] as AddressHit[]))[0];
+
+		if (first) {
+			return done(first);
+		}
+
 		const result = await httpJson(
 			`https://nominatim.openstreetmap.org/search?${new URLSearchParams({ q, format: 'json', limit: '1' }).toString()}`,
 		);
@@ -152,7 +288,7 @@ export async function lookupHome(httpJson: SettingsHttpJson, query: string): Pro
 			return { error: 'Address not found' };
 		}
 
-		return { native: { homeLat: Number(lat.toFixed(6)), homeLon: Number(lon.toFixed(6)) } };
+		return done({ label: String(r.display_name || q), lat, lon });
 	} catch {
 		return { error: 'Address search failed' };
 	}
