@@ -192,6 +192,75 @@
                     "xs": 12,
                     "md": 4
                 },
+                "hScan": {
+                    "type": "header",
+                    "text": "ADS-B scan",
+                    "size": 3,
+                    "newLine": true,
+                    "xs": 12
+                },
+                "radiusNm": {
+                    "type": "number",
+                    "label": "ADS-B scan around the airport (NM)",
+                    "min": 1,
+                    "step": 0.5,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "hOverflight": {
+                    "type": "header",
+                    "text": "Overflight",
+                    "size": 3,
+                    "newLine": true,
+                    "xs": 12
+                },
+                "overflightEnabled": {
+                    "type": "checkbox",
+                    "label": "Overflight detection",
+                    "xs": 12
+                },
+                "overflightMaxDistanceNm": {
+                    "type": "slider",
+                    "label": "Max overflight distance",
+                    "min": 0.2,
+                    "max": 10,
+                    "step": 0.1,
+                    "unit": "NM",
+                    "newLine": true,
+                    "xs": 12,
+                    "md": 6
+                },
+                "overflightOnly": {
+                    "type": "checkbox",
+                    "label": "Overflight mode only",
+                    "help": "No takeoff/landing detection. ADS-B search runs only around home.",
+                    "newLine": true,
+                    "xs": 12
+                },
+                "overflightRequiresWindow": {
+                    "type": "checkbox",
+                    "label": "Only report overflights inside the window",
+                    "help": "If on, overflights are only reported when they are inside the configured window.",
+                    "newLine": true,
+                    "xs": 12
+                },
+                "overflightMinAltitudeFt": {
+                    "type": "number",
+                    "label": "Min altitude (ft)",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "overflightMaxAltitudeFt": {
+                    "type": "number",
+                    "label": "Max altitude (ft)",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
                 "hMap": {
                     "type": "header",
                     "text": "Map",
@@ -238,15 +307,6 @@
             "type": "panel",
             "label": "Reception & filters",
             "items": {
-                "radiusNm": {
-                    "type": "number",
-                    "label": "ADS-B scan around the airport (NM)",
-                    "min": 1,
-                    "step": 0.5,
-                    "xs": 12,
-                    "sm": 6,
-                    "md": 4
-                },
                 "adsbCustomUrl": {
                     "type": "text",
                     "label": "Custom ADS-B URL (optional)",
@@ -314,57 +374,6 @@
                     "type": "number",
                     "label": "Max live time (seconds)",
                     "min": 10,
-                    "xs": 12,
-                    "sm": 6,
-                    "md": 4
-                }
-            }
-        },
-        "tabOverflight": {
-            "type": "panel",
-            "label": "Overflight",
-            "items": {
-                "overflightEnabled": {
-                    "type": "checkbox",
-                    "label": "Overflight detection",
-                    "xs": 12
-                },
-                "overflightMaxDistanceNm": {
-                    "type": "slider",
-                    "label": "Max overflight distance",
-                    "min": 0.2,
-                    "max": 10,
-                    "step": 0.1,
-                    "unit": "NM",
-                    "newLine": true,
-                    "xs": 12,
-                    "md": 6
-                },
-                "overflightOnly": {
-                    "type": "checkbox",
-                    "label": "Overflight mode only",
-                    "help": "No takeoff/landing detection. ADS-B search runs only around home.",
-                    "newLine": true,
-                    "xs": 12
-                },
-                "overflightRequiresWindow": {
-                    "type": "checkbox",
-                    "label": "Only report overflights inside the window",
-                    "help": "If on, overflights are only reported when they are inside the configured window.",
-                    "newLine": true,
-                    "xs": 12
-                },
-                "overflightMinAltitudeFt": {
-                    "type": "number",
-                    "label": "Min altitude (ft)",
-                    "newLine": true,
-                    "xs": 12,
-                    "sm": 6,
-                    "md": 4
-                },
-                "overflightMaxAltitudeFt": {
-                    "type": "number",
-                    "label": "Max altitude (ft)",
                     "xs": 12,
                     "sm": 6,
                     "md": 4
