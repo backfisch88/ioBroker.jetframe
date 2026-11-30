@@ -158,9 +158,9 @@ export async function fetchAdsb(
 			}
 
 			for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-				const wait = spacing - (nowFn() - h.lastRequest);
-				if (wait > 0) {
-					await delayFn(wait);
+				const waitMs = spacing - (nowFn() - h.lastRequest);
+				if (waitMs > 0) {
+					await delayFn(waitMs);
 				}
 				h.lastRequest = nowFn();
 

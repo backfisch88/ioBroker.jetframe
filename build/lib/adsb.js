@@ -110,9 +110,9 @@ async function fetchAdsb(config, httpJsonRaw, delayFn, logDebug, nowFn = Date.no
         logDebug == null ? void 0 : logDebug(`ADSB ${configured[0].name} paused or failed \u2013 using ${source.name}`);
       }
       for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-        const wait = spacing - (nowFn() - h.lastRequest);
-        if (wait > 0) {
-          await delayFn(wait);
+        const waitMs = spacing - (nowFn() - h.lastRequest);
+        if (waitMs > 0) {
+          await delayFn(waitMs);
         }
         h.lastRequest = nowFn();
         try {
