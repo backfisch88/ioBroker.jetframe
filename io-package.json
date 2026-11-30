@@ -3,6 +3,19 @@
     "name": "jetframe",
     "version": "2.0.2",
     "news": {
+      "NEXT": {
+        "en": "Changed: new settings page with airport and address search and a map preview.",
+        "de": "Geändert: neue Einstellungsseite mit Flughafen- und Adresssuche und Kartenvorschau.",
+        "ru": "Изменено: новая страница настроек с поиском аэропорта и адреса и предпросмотром карты.",
+        "pt": "Alterado: nova página de definições com pesquisa de aeroporto e morada e pré-visualização do mapa.",
+        "nl": "Gewijzigd: nieuwe instellingenpagina met zoeken naar luchthaven en adres en een kaartvoorbeeld.",
+        "fr": "Modifié : nouvelle page de réglages avec recherche d'aéroport et d'adresse et aperçu de la carte.",
+        "it": "Modificato: nuova pagina delle impostazioni con ricerca di aeroporto e indirizzo e anteprima della mappa.",
+        "es": "Cambiado: nueva página de ajustes con búsqueda de aeropuerto y dirección y vista previa del mapa.",
+        "pl": "Zmieniono: nowa strona ustawień z wyszukiwaniem lotniska i adresu oraz podglądem mapy.",
+        "uk": "Змінено: нова сторінка налаштувань із пошуком аеропорту й адреси та попереднім переглядом карти.",
+        "zh-cn": "已更改：新的设置页面，支持机场和地址搜索及地图预览。"
+      },
       "2.0.2": {
         "en": "Removed: PDF export of the gallery.",
         "de": "Entfernt: PDF-Export der Galerie.",
@@ -147,7 +160,7 @@
     "connectionType": "cloud",
     "dataSource": "poll",
     "adminUI": {
-      "config": "materialize"
+      "config": "json"
     },
     "dependencies": [
       {
@@ -158,7 +171,8 @@
       {
         "admin": ">=7.6.20"
       }
-    ]
+    ],
+    "messagebox": true
   },
   "native": {
     "enabled": true,
@@ -201,7 +215,10 @@
     "emergencyPriorityEnabled": true,
     "emergencySquawk7500": true,
     "emergencySquawk7600": true,
-    "emergencySquawk7700": true
+    "emergencySquawk7700": true,
+    "tailLivery": true,
+    "logoSoaring": false,
+    "logoDevKey": ""
   },
   "objects": [],
   "instanceObjects": []

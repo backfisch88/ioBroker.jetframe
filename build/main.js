@@ -37,6 +37,7 @@ var import_states = require("./lib/states");
 var import_legacyCleanup = require("./lib/legacyCleanup");
 var import_visConfig = require("./lib/visConfig");
 var import_webServer = require("./lib/webServer");
+var import_settingsApi = require("./lib/settingsApi");
 var import_fleetLearn = require("./lib/fleetLearn");
 var import_flightInfo = require("./lib/flightInfo");
 var import_lang = require("./lib/lang");
@@ -59,6 +60,7 @@ class Jetframe extends utils.Adapter {
       name: "jetframe"
     });
     this.on("ready", this.onReady.bind(this));
+    this.on("message", (obj) => void this.onMessage(obj));
     this.on("unload", this.onUnload.bind(this));
   }
   async onReady() {
@@ -92,6 +94,17 @@ class Jetframe extends utils.Adapter {
       this.initFleetLearn();
       this.webServer = (0, import_webServer.startWebServer)(this, {
         fleetOverlay: () => this.fleetLearn ? this.fleetLearn.overlay() : null,
+        geocode: async (query, lang, lat, lon) => {
+          try {
+            return await (0, import_settingsApi.searchAddresses)(this.settingsHttpJson, query, lang, lat, lon);
+          } catch (e) {
+            this.logWarn(`Address search failed: ${this.errorText(e)}`);
+            throw e;
+          }
+        },
+        pickHome: (lat, lon, label) => (0, import_settingsApi.setPendingHome)(lat, lon, label),
+        airportSearch: async (query, lang) => (0, import_settingsApi.searchAirports)(await this.readAirportDb(), query, lang),
+        pickAirport: (iata) => (0, import_settingsApi.setPendingAirport)(iata),
         dpRoot: config.dpRoot,
         webPort: config.webPort,
         visualSource,
@@ -1516,6 +1529,62 @@ class Jetframe extends utils.Adapter {
       fs.renameSync(tmp, this.fleetLearnFile);
     } catch (e) {
       this.logDebug(`Fleet learning save error: ${this.errorText(e)}`);
+    }
+  }
+  /**
+   * Requests of the admin settings page (jsonConfig `sendTo`).
+   *
+   * @param obj message from admin
+   */
+  async onMessage(obj) {
+    if (!obj || typeof obj !== "object" || !obj.command || !obj.callback) {
+      return;
+    }
+    const msg = obj.message && typeof obj.message === "object" ? { ...obj.message } : {};
+    const lang = String(msg.lang || "en");
+    let result;
+    try {
+      switch (obj.command) {
+        case "airportApply":
+          result = (0, import_settingsApi.applyPendingAirport)(await this.readAirportDb(), lang);
+          break;
+        case "homeApply":
+          result = (0, import_settingsApi.applyPendingHome)();
+          break;
+        case "searchUrl":
+          result = (0, import_settingsApi.buildSearchUrl)(msg);
+          break;
+        case "speechDefault":
+          result = { native: { speechTemplate: import_settingsApi.DEFAULT_SPEECH_TEMPLATE } };
+          break;
+        case "mapUrl":
+          result = (0, import_settingsApi.buildMapUrl)(msg);
+          break;
+        default:
+          result = { error: `Unknown command: ${obj.command}` };
+      }
+    } catch (e) {
+      result = { error: this.errorText(e) };
+    }
+    this.sendTo(obj.from, obj.command, result, obj.callback);
+  }
+  /** JSON request for the settings page lookups, with an identifying User-Agent as the services ask for */
+  settingsHttpJson = async (url) => JSON.parse(
+    await this.httpRequest(url, {
+      timeout: 12e3,
+      headers: {
+        "User-Agent": "ioBroker.jetframe (https://github.com/backfisch88/ioBroker.jetframe)",
+        Accept: "application/json"
+      }
+    })
+  );
+  async readAirportDb() {
+    try {
+      const st = await this.getForeignStateAsync(`${this.namespace}.airportjson`);
+      const arr = JSON.parse(String((st == null ? void 0 : st.val) || "[]"));
+      return Array.isArray(arr) ? arr : [];
+    } catch {
+      return [];
     }
   }
   onUnload(callback) {

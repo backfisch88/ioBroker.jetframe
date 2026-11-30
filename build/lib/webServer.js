@@ -46,6 +46,13 @@ const STATIC_FILES = {
   "/heatmap.html": { file: "heatmap.html", contentType: "text/html; charset=utf-8" },
   "/stats.html": { file: "stats.html", contentType: "text/html; charset=utf-8" },
   "/gallery.html": { file: "gallery.html", contentType: "text/html; charset=utf-8" },
+  "/settingsSearch.html": { file: "settingsSearch.html", contentType: "text/html; charset=utf-8" },
+  "/settingsMap.html": { file: "settingsMap.html", contentType: "text/html; charset=utf-8" },
+  "/leaflet/leaflet.js": { file: "leaflet/leaflet.js", contentType: "text/javascript; charset=utf-8" },
+  "/leaflet/leaflet.css": { file: "leaflet/leaflet.css", contentType: "text/css; charset=utf-8" },
+  "/leaflet/images/marker-icon.png": { file: "leaflet/images/marker-icon.png", contentType: "image/png" },
+  "/leaflet/images/marker-icon-2x.png": { file: "leaflet/images/marker-icon-2x.png", contentType: "image/png" },
+  "/leaflet/images/marker-shadow.png": { file: "leaflet/images/marker-shadow.png", contentType: "image/png" },
   "/jetframe.css": { file: "jetframe.css", contentType: "text/css; charset=utf-8" },
   "/jetframeRender.css": { file: "jetframeRender.css", contentType: "text/css; charset=utf-8" },
   "/jetframeSky.js": { file: "jetframeSky.js", contentType: "text/javascript; charset=utf-8" },
@@ -131,6 +138,56 @@ async function handleRequest(adapter, config, staticDir, req, res) {
       })
     );
     sendText(res, 200, JSON.stringify(out), "application/json; charset=utf-8");
+    return;
+  }
+  if (pathname === "/settings/geocode" && req.method === "GET" && config.geocode) {
+    try {
+      const hits = await config.geocode(
+        url.searchParams.get("q") || "",
+        url.searchParams.get("lang") || "en",
+        url.searchParams.get("lat"),
+        url.searchParams.get("lon")
+      );
+      sendText(res, 200, JSON.stringify(hits), "application/json; charset=utf-8");
+    } catch (e) {
+      sendText(
+        res,
+        502,
+        JSON.stringify({ error: e instanceof Error ? e.message : String(e) }),
+        "application/json; charset=utf-8"
+      );
+    }
+    return;
+  }
+  if (pathname === "/settings/airports" && req.method === "GET" && config.airportSearch) {
+    try {
+      const hits = await config.airportSearch(
+        url.searchParams.get("q") || "",
+        url.searchParams.get("lang") || "en"
+      );
+      sendText(res, 200, JSON.stringify(hits), "application/json; charset=utf-8");
+    } catch (e) {
+      sendText(
+        res,
+        502,
+        JSON.stringify({ error: e instanceof Error ? e.message : String(e) }),
+        "application/json; charset=utf-8"
+      );
+    }
+    return;
+  }
+  if (pathname === "/settings/airportPick" && req.method === "POST" && config.pickAirport) {
+    const ok = config.pickAirport(url.searchParams.get("iata"));
+    sendText(res, ok ? 200 : 400, ok ? "OK" : "Bad request");
+    return;
+  }
+  if (pathname === "/settings/homePick" && req.method === "POST" && config.pickHome) {
+    const ok = config.pickHome(
+      url.searchParams.get("lat"),
+      url.searchParams.get("lon"),
+      url.searchParams.get("label")
+    );
+    sendText(res, ok ? 200 : 400, ok ? "OK" : "Bad request");
     return;
   }
   if (pathname.startsWith("/state/")) {

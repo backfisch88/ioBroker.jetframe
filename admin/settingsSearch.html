@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1"
+		/>
+		<title>JetFrame address search</title>
+		<style>
+			html,
+			body {
+				margin: 0;
+				font:
+					16px/1.4 -apple-system,
+					BlinkMacSystemFont,
+					'Segoe UI',
+					Arial,
+					sans-serif;
+				background: #f4f6f8;
+				color: #1d1d1d;
+			}
+			/* the admin theme is unknown here, so the page is always a light card */
+			#card {
+				padding: 4px 12px 8px;
+			}
+			#q {
+				box-sizing: border-box;
+				width: 100%;
+				padding: 12px 2px 8px;
+				font: inherit;
+				color: inherit;
+				background: transparent;
+				border: 0;
+				border-bottom: 1px solid #888;
+				border-radius: 0;
+				outline: none;
+			}
+			#q:focus {
+				border-bottom: 2px solid #3d8ee0;
+			}
+			#list {
+				margin: 0;
+				padding: 0;
+				list-style: none;
+				max-height: 150px;
+				overflow-y: auto;
+			}
+			#list li {
+				padding: 11px 4px;
+				border-bottom: 1px solid #d5dae0;
+				cursor: pointer;
+			}
+			#list li:active,
+			#list li:hover {
+				background: #dbe9f8;
+			}
+			#msg {
+				padding: 8px 2px 4px;
+				font-size: 14px;
+				color: #666;
+			}
+			#msg.ok {
+				color: #1f7a2e;
+			}
+			#msg.err {
+				color: #b3261e;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="card">
+			<input
+				id="q"
+				type="search"
+				autocomplete="off"
+				autocapitalize="off"
+				autocorrect="off"
+				spellcheck="false"
+			/>
+			<div id="msg"></div>
+			<ul id="list"></ul>
+		</div>
+		<script>
+			(function () {
+				var TEXTS = {
+					en: [
+						'Address, place or postcode',
+						'No address found',
+						'Picked. Now press the apply button below.',
+						'Search failed (service not reachable)',
+						'Airport (code or city)',
+						'No airport found',
+					],
+					de: [
+						'Adresse, Ort oder PLZ',
+						'Keine Adresse gefunden',
+						'Gewählt. Jetzt unten auf Übernehmen drücken.',
+						'Suche fehlgeschlagen (Dienst nicht erreichbar)',
+						'Flughafen (Code oder Stadt)',
+						'Kein Flughafen gefunden',
+					],
+					ru: [
+						'Адрес, место или индекс',
+						'Адрес не найден',
+						'Выбрано. Теперь нажмите кнопку применения ниже.',
+						'Поиск не удался (сервис недоступен)',
+						'Аэропорт (код или город)',
+						'Аэропорт не найден',
+					],
+					pt: [
+						'Morada, local ou código postal',
+						'Nenhuma morada encontrada',
+						'Escolhido. Agora prima o botão de aplicar abaixo.',
+						'Pesquisa falhou (serviço inacessível)',
+						'Aeroporto (código ou cidade)',
+						'Nenhum aeroporto encontrado',
+					],
+					nl: [
+						'Adres, plaats of postcode',
+						'Geen adres gevonden',
+						'Gekozen. Druk nu hieronder op de knop om toe te passen.',
+						'Zoeken mislukt (dienst niet bereikbaar)',
+						'Luchthaven (code of stad)',
+						'Geen luchthaven gevonden',
+					],
+					fr: [
+						'Adresse, lieu ou code postal',
+						'Aucune adresse trouvée',
+						"Choisi. Appuyez maintenant sur le bouton d'application ci-dessous.",
+						'Recherche échouée (service injoignable)',
+						'Aéroport (code ou ville)',
+						'Aucun aéroport trouvé',
+					],
+					it: [
+						'Indirizzo, luogo o CAP',
+						'Nessun indirizzo trovato',
+						'Scelto. Ora premi il pulsante di applicazione qui sotto.',
+						'Ricerca non riuscita (servizio non raggiungibile)',
+						'Aeroporto (codice o città)',
+						'Nessun aeroporto trovato',
+					],
+					es: [
+						'Dirección, lugar o código postal',
+						'No se encontró ninguna dirección',
+						'Elegido. Ahora pulse el botón de aplicar de abajo.',
+						'Búsqueda fallida (servicio inaccesible)',
+						'Aeropuerto (código o ciudad)',
+						'No se encontró ningún aeropuerto',
+					],
+					pl: [
+						'Adres, miejscowość lub kod pocztowy',
+						'Nie znaleziono adresu',
+						'Wybrano. Teraz naciśnij przycisk zastosowania poniżej.',
+						'Wyszukiwanie nie powiodło się (usługa niedostępna)',
+						'Lotnisko (kod lub miasto)',
+						'Nie znaleziono lotniska',
+					],
+					uk: [
+						'Адреса, місце або індекс',
+						'Адресу не знайдено',
+						'Вибрано. Тепер натисніть кнопку застосування нижче.',
+						'Пошук не вдався (сервіс недоступний)',
+						'Аеропорт (код або місто)',
+						'Аеропорт не знайдено',
+					],
+					'zh-cn': [
+						'地址、地点或邮编',
+						'未找到地址',
+						'已选择。现在点击下方的应用按钮。',
+						'搜索失败（无法连接服务）',
+						'机场（代码或城市）',
+						'未找到机场',
+					],
+				};
+				var m = /lang=([A-Za-z-]+)/.exec(location.hash);
+				var lang = (m ? m[1] : 'en').toLowerCase();
+				var T = TEXTS[lang] || TEXTS[lang.split('-')[0]] || TEXTS.en;
+				var q = document.getElementById('q');
+				var list = document.getElementById('list');
+				var msg = document.getElementById('msg');
+				var mLat = /hLat=([-0-9.]+)/.exec(location.hash);
+				var mLon = /hLon=([-0-9.]+)/.exec(location.hash);
+				var bias = mLat && mLon ? '&lat=' + mLat[1] + '&lon=' + mLon[1] : '';
+				var timer = 0;
+				var seq = 0;
+
+				var airport = /mode=airport/.test(location.hash);
+				var minLen = airport ? 2 : 3;
+
+				q.placeholder = airport ? T[4] : T[0];
+
+				function show(hits) {
+					list.innerHTML = '';
+					hits.forEach(function (h) {
+						var li = document.createElement('li');
+						li.textContent = h.label;
+						// pointerdown: the keyboard must not close before the tap is handled
+						li.addEventListener('click', function () {
+							pick(h);
+						});
+						list.appendChild(li);
+					});
+				}
+
+				function pick(h) {
+					seq++;
+					q.value = h.label;
+					show([]);
+					fetch(
+						airport
+							? 'settings/airportPick?iata=' + encodeURIComponent(h.iata)
+							: 'settings/homePick?lat=' +
+									encodeURIComponent(h.lat) +
+									'&lon=' +
+									encodeURIComponent(h.lon) +
+									'&label=' +
+									encodeURIComponent(h.label),
+						{ method: 'POST' },
+					)
+						.then(function (r) {
+							msg.className = r.ok ? 'ok' : '';
+							msg.textContent = r.ok ? T[2] : '';
+						})
+						.catch(function () {
+							msg.textContent = '';
+						});
+				}
+
+				function search() {
+					var text = q.value.trim();
+					var my = ++seq;
+
+					if (text.length < minLen) {
+						show([]);
+						msg.textContent = '';
+						return;
+					}
+
+					fetch(
+						(airport ? 'settings/airports?q=' : 'settings/geocode?q=') +
+							encodeURIComponent(text) +
+							'&lang=' +
+							encodeURIComponent(lang.split('-')[0]) +
+							(airport ? '' : bias),
+					)
+						.then(function (r) {
+							if (!r.ok) {
+								throw new Error('HTTP ' + r.status);
+							}
+							return r.json();
+						})
+						.then(function (hits) {
+							if (my !== seq) {
+								return;
+							}
+							msg.className = '';
+							msg.textContent = hits.length ? '' : airport ? T[5] : T[1];
+							show(hits);
+						})
+						.catch(function () {
+							if (my === seq) {
+								show([]);
+								msg.className = 'err';
+								msg.textContent = T[3];
+							}
+						});
+				}
+
+				q.addEventListener('input', function () {
+					msg.className = '';
+					msg.textContent = '';
+					clearTimeout(timer);
+					timer = setTimeout(search, 300);
+				});
+			})();
+		</script>
+	</body>
+</html>
