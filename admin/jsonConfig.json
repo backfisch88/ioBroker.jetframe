@@ -46,7 +46,9 @@
                     "newLine": true,
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "airportIata": {
                     "type": "text",
@@ -54,14 +56,18 @@
                     "newLine": true,
                     "xs": 12,
                     "sm": 4,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "airportName": {
                     "type": "text",
                     "label": "Name",
                     "xs": 12,
                     "sm": 4,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "airportLat": {
                     "type": "number",
@@ -71,7 +77,9 @@
                     "step": 1e-06,
                     "xs": 12,
                     "sm": 4,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "airportLon": {
                     "type": "number",
@@ -81,7 +89,9 @@
                     "step": 1e-06,
                     "xs": 12,
                     "sm": 4,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "hHome": {
                     "type": "header",
@@ -123,7 +133,9 @@
                     "newLine": true,
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "homeSearch": {
                     "type": "text",
@@ -131,7 +143,9 @@
                     "readOnly": true,
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "homeLat": {
                     "type": "number",
@@ -142,7 +156,9 @@
                     "newLine": true,
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "homeLon": {
                     "type": "number",
@@ -152,7 +168,9 @@
                     "step": 1e-06,
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "hWindow": {
                     "type": "header",
@@ -170,7 +188,9 @@
                     "unit": "°",
                     "newLine": true,
                     "xs": 12,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "windowFovDeg": {
                     "type": "slider",
@@ -180,7 +200,9 @@
                     "step": 1,
                     "unit": "°",
                     "xs": 12,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "maxHomeDistanceNm": {
                     "type": "slider",
@@ -190,7 +212,9 @@
                     "step": 0.5,
                     "unit": "NM",
                     "xs": 12,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "hScan": {
                     "type": "header",
@@ -207,7 +231,9 @@
                     "newLine": true,
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "hOverflight": {
                     "type": "header",
@@ -230,7 +256,9 @@
                     "unit": "NM",
                     "newLine": true,
                     "xs": 12,
-                    "md": 6
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
                 },
                 "overflightOnly": {
                     "type": "checkbox",
@@ -252,14 +280,18 @@
                     "newLine": true,
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "overflightMaxAltitudeFt": {
                     "type": "number",
                     "label": "Max altitude (ft)",
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "hMap": {
                     "type": "header",
@@ -311,8 +343,10 @@
                     "type": "text",
                     "label": "Custom ADS-B URL (optional)",
                     "xs": 12,
-                    "sm": 6,
-                    "md": 8
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 8,
+                    "xl": 8
                 },
                 "autoRunwayTrackToleranceDeg": {
                     "type": "number",
@@ -322,21 +356,27 @@
                     "newLine": true,
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "minAltitudeFt": {
                     "type": "number",
                     "label": "Min altitude (ft)",
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "maxAltitudeFt": {
                     "type": "number",
                     "label": "Max altitude (ft)",
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "minClimbRate": {
                     "type": "number",
@@ -344,14 +384,18 @@
                     "newLine": true,
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "minSinkRate": {
                     "type": "number",
                     "label": "Min sink rate (ft/min)",
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "searchPollSeconds": {
                     "type": "number",
@@ -360,7 +404,9 @@
                     "newLine": true,
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "livePollSeconds": {
                     "type": "number",
@@ -368,7 +414,9 @@
                     "min": 2,
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "liveMaxSeconds": {
                     "type": "number",
@@ -376,7 +424,9 @@
                     "min": 10,
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 }
             }
         },
@@ -396,21 +446,27 @@
                     "xs": 12,
                     "sm": 6,
                     "md": 4,
-                    "newLine": true
+                    "newLine": true,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "priorityAircraftSize": {
                     "type": "checkbox",
                     "label": "Large aircraft",
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "priorityMilitaryGov": {
                     "type": "checkbox",
                     "label": "Military / government",
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "emergencyPriorityEnabled": {
                     "type": "checkbox",
@@ -418,7 +474,9 @@
                     "xs": 12,
                     "sm": 6,
                     "md": 4,
-                    "newLine": true
+                    "newLine": true,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "emergencySquawk7700": {
                     "type": "checkbox",
@@ -426,21 +484,27 @@
                     "xs": 12,
                     "sm": 6,
                     "md": 4,
-                    "newLine": true
+                    "newLine": true,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "emergencySquawk7600": {
                     "type": "checkbox",
                     "label": "7600 Radio failure",
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "emergencySquawk7500": {
                     "type": "checkbox",
                     "label": "7500 Unlawful interference",
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 }
             }
         },
@@ -471,7 +535,9 @@
                     ],
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "speechTemplate": {
                     "type": "text",
@@ -480,7 +546,9 @@
                     "maxRows": 6,
                     "newLine": true,
                     "xs": 12,
-                    "md": 8
+                    "md": 8,
+                    "lg": 8,
+                    "xl": 8
                 },
                 "speechTokens": {
                     "type": "staticText",
@@ -498,7 +566,9 @@
                     "newLine": true,
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "speechPreviewLabel": {
                     "type": "staticText",
@@ -527,7 +597,9 @@
                     "label": "Web server port",
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "webLanguage": {
                     "type": "select",
@@ -548,7 +620,9 @@
                     ],
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "visualSource": {
                     "type": "select",
@@ -569,7 +643,9 @@
                     ],
                     "xs": 12,
                     "sm": 6,
-                    "md": 4
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
                 },
                 "webHint": {
                     "type": "staticText",
@@ -606,7 +682,9 @@
                     "help": "With your own free public key (pk_...) from logo.dev, the display loads the original airline logos directly from the web (supplements Soaring Symbols for airlines missing there). Empty = bundled tails. The key is only passed on to the display page in your own network.",
                     "newLine": true,
                     "xs": 12,
-                    "md": 8
+                    "md": 8,
+                    "lg": 8,
+                    "xl": 8
                 }
             }
         }
