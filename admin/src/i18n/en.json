@@ -1,9 +1,0 @@
-{
-	"jetframe adapter settings": "Adapter settings for jetframe",
-	"speechMode": "Voice output",
-	"speechModeBrowser": "Browser-internal",
-	"speechModeExternal": "External via data point",
-	"speechModeBoth": "Browser + external",
-	"speechModeOff": "Off",
-	"speechTemplate": "Announcement template"
-}

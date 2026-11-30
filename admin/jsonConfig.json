@@ -1,0 +1,561 @@
+{
+    "i18n": true,
+    "type": "tabs",
+    "items": {
+        "tabLocation": {
+            "type": "panel",
+            "label": "Location",
+            "items": {
+                "hAirport": {
+                    "type": "header",
+                    "text": "Airport",
+                    "size": 3,
+                    "newLine": true,
+                    "xs": 12
+                },
+                "airportIata": {
+                    "type": "autocompleteSendTo",
+                    "label": "Airport (IATA code)",
+                    "help": "Pick or type an airport, then apply its data.",
+                    "command": "airportList",
+                    "jsonData": "{\"lang\": ${JSON.stringify(_system && _system.language || \"en\")}}",
+                    "freeSolo": true,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "airportApply": {
+                    "type": "sendTo",
+                    "label": "Apply airport data",
+                    "variant": "outlined",
+                    "command": "airportLookup",
+                    "jsonData": "{\"query\": ${JSON.stringify(data.airportIata || \"\")}, \"lang\": ${JSON.stringify(_system && _system.language || \"en\")}}",
+                    "useNative": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "airportName": {
+                    "type": "text",
+                    "label": "Name",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 4,
+                    "md": 4
+                },
+                "airportLat": {
+                    "type": "number",
+                    "label": "Latitude",
+                    "min": -90,
+                    "max": 90,
+                    "step": 1e-06,
+                    "xs": 12,
+                    "sm": 4,
+                    "md": 4
+                },
+                "airportLon": {
+                    "type": "number",
+                    "label": "Longitude",
+                    "min": -180,
+                    "max": 180,
+                    "step": 1e-06,
+                    "xs": 12,
+                    "sm": 4,
+                    "md": 4
+                },
+                "hHome": {
+                    "type": "header",
+                    "text": "Home",
+                    "size": 3,
+                    "newLine": true,
+                    "xs": 12
+                },
+                "homeSearch": {
+                    "type": "text",
+                    "label": "Address, place or postcode",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "homeApply": {
+                    "type": "sendTo",
+                    "label": "Find address",
+                    "variant": "outlined",
+                    "command": "homeLookup",
+                    "jsonData": "{\"query\": ${JSON.stringify(data.homeSearch || \"\")}}",
+                    "useNative": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "homeLat": {
+                    "type": "number",
+                    "label": "Latitude",
+                    "min": -90,
+                    "max": 90,
+                    "step": 1e-06,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "homeLon": {
+                    "type": "number",
+                    "label": "Longitude",
+                    "min": -180,
+                    "max": 180,
+                    "step": 1e-06,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "hWindow": {
+                    "type": "header",
+                    "text": "Window",
+                    "size": 3,
+                    "newLine": true,
+                    "xs": 12
+                },
+                "windowBearingDeg": {
+                    "type": "slider",
+                    "label": "Window direction",
+                    "min": 0,
+                    "max": 359,
+                    "step": 1,
+                    "unit": "°",
+                    "newLine": true,
+                    "xs": 12,
+                    "md": 4
+                },
+                "windowFovDeg": {
+                    "type": "slider",
+                    "label": "Field of view",
+                    "min": 10,
+                    "max": 180,
+                    "step": 1,
+                    "unit": "°",
+                    "xs": 12,
+                    "md": 4
+                },
+                "maxHomeDistanceNm": {
+                    "type": "slider",
+                    "label": "Max distance from home",
+                    "min": 1,
+                    "max": 30,
+                    "step": 0.5,
+                    "unit": "NM",
+                    "xs": 12,
+                    "md": 4
+                },
+                "hMap": {
+                    "type": "header",
+                    "text": "Map",
+                    "size": 3,
+                    "newLine": true,
+                    "xs": 12
+                },
+                "mapPreview": {
+                    "type": "iframeSendTo",
+                    "command": "mapUrl",
+                    "jsonData": "{\"homeLat\": ${JSON.stringify(data.homeLat === undefined ? null : data.homeLat)}, \"homeLon\": ${JSON.stringify(data.homeLon === undefined ? null : data.homeLon)}, \"airportLat\": ${JSON.stringify(data.airportLat === undefined ? null : data.airportLat)}, \"airportLon\": ${JSON.stringify(data.airportLon === undefined ? null : data.airportLon)}, \"airportIata\": ${JSON.stringify(data.airportIata === undefined ? null : data.airportIata)}, \"windowBearingDeg\": ${JSON.stringify(data.windowBearingDeg === undefined ? null : data.windowBearingDeg)}, \"windowFovDeg\": ${JSON.stringify(data.windowFovDeg === undefined ? null : data.windowFovDeg)}, \"maxHomeDistanceNm\": ${JSON.stringify(data.maxHomeDistanceNm === undefined ? null : data.maxHomeDistanceNm)}, \"radiusNm\": ${JSON.stringify(data.radiusNm === undefined ? null : data.radiusNm)}, \"overflightEnabled\": ${JSON.stringify(data.overflightEnabled === undefined ? null : data.overflightEnabled)}, \"overflightMaxDistanceNm\": ${JSON.stringify(data.overflightMaxDistanceNm === undefined ? null : data.overflightMaxDistanceNm)}, \"webPort\": ${JSON.stringify(data.webPort === undefined ? null : data.webPort)}, \"href\": ${JSON.stringify(_href)}, \"lang\": ${JSON.stringify(_system && _system.language || \"en\")}}",
+                    "alsoDependsOn": [
+                        "homeLat",
+                        "homeLon",
+                        "airportLat",
+                        "airportLon",
+                        "airportIata",
+                        "windowBearingDeg",
+                        "windowFovDeg",
+                        "maxHomeDistanceNm",
+                        "radiusNm",
+                        "overflightEnabled",
+                        "overflightMaxDistanceNm",
+                        "webPort"
+                    ],
+                    "newLine": true,
+                    "xs": 12,
+                    "style": {
+                        "height": "480px",
+                        "minHeight": "320px"
+                    },
+                    "lazyLoad": "lazy"
+                },
+                "mapHelp": {
+                    "type": "staticText",
+                    "text": "The map previews the values above and is read-only. It needs the web server port to be reachable from this browser.",
+                    "newLine": true,
+                    "xs": 12
+                }
+            }
+        },
+        "tabDetection": {
+            "type": "panel",
+            "label": "Reception & filters",
+            "items": {
+                "radiusNm": {
+                    "type": "number",
+                    "label": "ADS-B scan around the airport (NM)",
+                    "min": 1,
+                    "step": 0.5,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "adsbCustomUrl": {
+                    "type": "text",
+                    "label": "Custom ADS-B URL (optional)",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 8
+                },
+                "autoRunwayTrackToleranceDeg": {
+                    "type": "number",
+                    "label": "Course tolerance (degrees)",
+                    "min": 0,
+                    "max": 180,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "minAltitudeFt": {
+                    "type": "number",
+                    "label": "Min altitude (ft)",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "maxAltitudeFt": {
+                    "type": "number",
+                    "label": "Max altitude (ft)",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "minClimbRate": {
+                    "type": "number",
+                    "label": "Min climb rate (ft/min)",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "minSinkRate": {
+                    "type": "number",
+                    "label": "Min sink rate (ft/min)",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "searchPollSeconds": {
+                    "type": "number",
+                    "label": "Search interval (seconds)",
+                    "min": 5,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "livePollSeconds": {
+                    "type": "number",
+                    "label": "Live interval (seconds)",
+                    "min": 2,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "liveMaxSeconds": {
+                    "type": "number",
+                    "label": "Max live time (seconds)",
+                    "min": 10,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                }
+            }
+        },
+        "tabOverflight": {
+            "type": "panel",
+            "label": "Overflight",
+            "items": {
+                "overflightEnabled": {
+                    "type": "checkbox",
+                    "label": "Overflight detection",
+                    "xs": 12
+                },
+                "overflightMaxDistanceNm": {
+                    "type": "slider",
+                    "label": "Max overflight distance",
+                    "min": 0.2,
+                    "max": 10,
+                    "step": 0.1,
+                    "unit": "NM",
+                    "newLine": true,
+                    "xs": 12,
+                    "md": 6
+                },
+                "overflightOnly": {
+                    "type": "checkbox",
+                    "label": "Overflight mode only",
+                    "help": "No takeoff/landing detection. ADS-B search runs only around home.",
+                    "newLine": true,
+                    "xs": 12
+                },
+                "overflightRequiresWindow": {
+                    "type": "checkbox",
+                    "label": "Only report overflights inside the window",
+                    "help": "If on, overflights are only reported when they are inside the configured window.",
+                    "newLine": true,
+                    "xs": 12
+                },
+                "overflightMinAltitudeFt": {
+                    "type": "number",
+                    "label": "Min altitude (ft)",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "overflightMaxAltitudeFt": {
+                    "type": "number",
+                    "label": "Max altitude (ft)",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                }
+            }
+        },
+        "tabPriority": {
+            "type": "panel",
+            "label": "Priority",
+            "items": {
+                "priorityEnabled": {
+                    "type": "checkbox",
+                    "label": "Prefer more interesting aircraft",
+                    "help": "If several matching aircraft are visible at once, JetFrame can prefer more interesting ones.",
+                    "xs": 12
+                },
+                "prioritySpecialLivery": {
+                    "type": "checkbox",
+                    "label": "Special liveries",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "newLine": true
+                },
+                "priorityAircraftSize": {
+                    "type": "checkbox",
+                    "label": "Large aircraft",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "priorityMilitaryGov": {
+                    "type": "checkbox",
+                    "label": "Military / government",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "emergencyPriorityEnabled": {
+                    "type": "checkbox",
+                    "label": "Emergency / squawk",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "newLine": true
+                },
+                "emergencySquawk7700": {
+                    "type": "checkbox",
+                    "label": "7700 General emergency",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "newLine": true
+                },
+                "emergencySquawk7600": {
+                    "type": "checkbox",
+                    "label": "7600 Radio failure",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "emergencySquawk7500": {
+                    "type": "checkbox",
+                    "label": "7500 Unlawful interference",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                }
+            }
+        },
+        "tabSpeech": {
+            "type": "panel",
+            "label": "Speech",
+            "items": {
+                "speechMode": {
+                    "type": "select",
+                    "label": "Mode",
+                    "options": [
+                        {
+                            "label": "Browser",
+                            "value": "browser"
+                        },
+                        {
+                            "label": "External via state",
+                            "value": "external"
+                        },
+                        {
+                            "label": "Browser + external",
+                            "value": "both"
+                        },
+                        {
+                            "label": "Off",
+                            "value": "off"
+                        }
+                    ],
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "speechTemplate": {
+                    "type": "text",
+                    "label": "Announcement text",
+                    "minRows": 3,
+                    "maxRows": 6,
+                    "newLine": true,
+                    "xs": 12,
+                    "md": 8
+                },
+                "speechTokens": {
+                    "type": "staticText",
+                    "text": "Tokens: {modeSpeechText} takeoff/landing, {airlineName} airline, {bestCallsign} callsign, {routeDirectionText} from/to, {routeOtherAirport} place, {altitudeFt} altitude, {windowPositionSpeechText} window position",
+                    "newLine": true,
+                    "xs": 12
+                },
+                "speechDefault": {
+                    "type": "sendTo",
+                    "label": "Set default text",
+                    "variant": "outlined",
+                    "command": "speechDefault",
+                    "jsonData": "{}",
+                    "useNative": true,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "speechPreviewLabel": {
+                    "type": "staticText",
+                    "text": "Preview",
+                    "newLine": true,
+                    "xs": 12,
+                    "style": {
+                        "fontWeight": "bold"
+                    }
+                },
+                "speechPreview": {
+                    "type": "staticText",
+                    "text": "${(data.speechTemplate || '').replace(/\\{(\\w+)\\}/g, (m, k) => ({modeSpeechText: 'Landung', airlineName: 'Lufthansa', bestCallsign: 'LH0815', routeDirectionText: 'aus', routeOtherAirport: 'Istanbul', altitudeFt: '4000', windowPositionSpeechText: 'links vom Fenster'})[k] || '').replace(/\\s+/g, ' ').replace(/\\s+\\./g, '.').trim()}",
+                    "noTranslation": true,
+                    "newLine": true,
+                    "xs": 12
+                }
+            }
+        },
+        "tabDisplay": {
+            "type": "panel",
+            "label": "Display",
+            "items": {
+                "webPort": {
+                    "type": "port",
+                    "label": "Web server port",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "webLanguage": {
+                    "type": "select",
+                    "label": "Web interface language",
+                    "options": [
+                        {
+                            "label": "Automatic (ioBroker system language)",
+                            "value": "auto"
+                        },
+                        {
+                            "label": "English",
+                            "value": "en"
+                        },
+                        {
+                            "label": "German",
+                            "value": "de"
+                        }
+                    ],
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "visualSource": {
+                    "type": "select",
+                    "label": "Default display source",
+                    "options": [
+                        {
+                            "label": "Current flight",
+                            "value": "current"
+                        },
+                        {
+                            "label": "Takeoff/landing",
+                            "value": "airport"
+                        },
+                        {
+                            "label": "Overflight",
+                            "value": "overflight"
+                        }
+                    ],
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "webHint": {
+                    "type": "staticText",
+                    "text": "The web interface is served by the built-in server, no Simple API is needed. Reachable at http://<iobroker-ip>:<port>/index.html",
+                    "newLine": true,
+                    "xs": 12
+                },
+                "tailLivery": {
+                    "type": "checkbox",
+                    "label": "Airline tail artwork",
+                    "newLine": true,
+                    "xs": 12
+                },
+                "tailNote": {
+                    "type": "staticText",
+                    "text": "Tail artwork comes from abbyfour/airline-tails (Apache License 2.0). License text and notes are in the package under admin/aircraft/tails. Airline names and marks belong to the respective airlines.",
+                    "newLine": true,
+                    "xs": 12,
+                    "style": {
+                        "fontSize": "0.85em",
+                        "opacity": 0.8
+                    }
+                },
+                "logoSoaring": {
+                    "type": "checkbox",
+                    "label": "Use Soaring Symbols logos",
+                    "help": "Loads the airline marks from the Soaring Symbols catalog (soaringsymbols.org) in the browser and places them on the tail. The marks are trademarks of the airlines and are only shown for identification; nothing is shipped or stored. Off = bundled tails.",
+                    "newLine": true,
+                    "xs": 12
+                },
+                "logoDevKey": {
+                    "type": "text",
+                    "label": "Logo.dev key (optional)",
+                    "help": "With your own free public key (pk_...) from logo.dev, the display loads the original airline logos directly from the web (supplements Soaring Symbols for airlines missing there). Empty = bundled tails. The key is only passed on to the display page in your own network.",
+                    "newLine": true,
+                    "xs": 12,
+                    "md": 8
+                }
+            }
+        }
+    }
+}

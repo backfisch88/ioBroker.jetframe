@@ -37,6 +37,7 @@ var import_states = require("./lib/states");
 var import_legacyCleanup = require("./lib/legacyCleanup");
 var import_visConfig = require("./lib/visConfig");
 var import_webServer = require("./lib/webServer");
+var import_settingsApi = require("./lib/settingsApi");
 var import_fleetLearn = require("./lib/fleetLearn");
 var import_flightInfo = require("./lib/flightInfo");
 var import_lang = require("./lib/lang");
@@ -59,6 +60,7 @@ class Jetframe extends utils.Adapter {
       name: "jetframe"
     });
     this.on("ready", this.onReady.bind(this));
+    this.on("message", (obj) => void this.onMessage(obj));
     this.on("unload", this.onUnload.bind(this));
   }
   async onReady() {
@@ -1516,6 +1518,63 @@ class Jetframe extends utils.Adapter {
       fs.renameSync(tmp, this.fleetLearnFile);
     } catch (e) {
       this.logDebug(`Fleet learning save error: ${this.errorText(e)}`);
+    }
+  }
+  /**
+   * Requests of the admin settings page (jsonConfig `sendTo`).
+   *
+   * @param obj message from admin
+   */
+  async onMessage(obj) {
+    if (!obj || typeof obj !== "object" || !obj.command || !obj.callback) {
+      return;
+    }
+    const msg = obj.message && typeof obj.message === "object" ? { ...obj.message } : {};
+    const lang = String(msg.lang || "en");
+    let result;
+    try {
+      switch (obj.command) {
+        case "airportList":
+          result = (0, import_settingsApi.buildAirportOptions)(await this.readAirportDb(), lang);
+          break;
+        case "airportLookup":
+          result = (0, import_settingsApi.lookupAirport)(await this.readAirportDb(), String(msg.query || ""), lang);
+          break;
+        case "homeLookup":
+          result = await (0, import_settingsApi.lookupHome)(
+            async (url) => JSON.parse(
+              await this.httpRequest(url, {
+                timeout: 12e3,
+                headers: {
+                  "User-Agent": "ioBroker.jetframe (https://github.com/backfisch88/ioBroker.jetframe)",
+                  Accept: "application/json"
+                }
+              })
+            ),
+            String(msg.query || "")
+          );
+          break;
+        case "speechDefault":
+          result = { native: { speechTemplate: import_settingsApi.DEFAULT_SPEECH_TEMPLATE } };
+          break;
+        case "mapUrl":
+          result = (0, import_settingsApi.buildMapUrl)(msg);
+          break;
+        default:
+          result = { error: `Unknown command: ${obj.command}` };
+      }
+    } catch (e) {
+      result = { error: this.errorText(e) };
+    }
+    this.sendTo(obj.from, obj.command, result, obj.callback);
+  }
+  async readAirportDb() {
+    try {
+      const st = await this.getForeignStateAsync(`${this.namespace}.airportjson`);
+      const arr = JSON.parse(String((st == null ? void 0 : st.val) || "[]"));
+      return Array.isArray(arr) ? arr : [];
+    } catch {
+      return [];
     }
   }
   onUnload(callback) {
