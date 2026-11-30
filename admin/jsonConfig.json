@@ -16,8 +16,20 @@
                 "airportSearch": {
                     "type": "text",
                     "label": "Airport (code or city)",
-                    "help": "Type a code or city, then press the apply button.",
+                    "help": "Type a code or city, choose a match and press the apply button.",
                     "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "airportPick": {
+                    "type": "selectSendTo",
+                    "label": "Matches",
+                    "command": "airportSuggest",
+                    "jsonData": "{\"query\": ${JSON.stringify(data.airportSearch || \"\")}, \"lang\": ${JSON.stringify(_system && _system.language || \"en\")}}",
+                    "alsoDependsOn": [
+                        "airportSearch"
+                    ],
                     "xs": 12,
                     "sm": 6,
                     "md": 4
@@ -27,7 +39,7 @@
                     "label": "Apply airport data",
                     "variant": "outlined",
                     "command": "airportLookup",
-                    "jsonData": "{\"query\": ${JSON.stringify(data.airportSearch || data.airportIata || \"\")}, \"lang\": ${JSON.stringify(_system && _system.language || \"en\")}}",
+                    "jsonData": "{\"query\": ${JSON.stringify(data.airportSearch || data.airportIata || \"\")}, \"pick\": ${JSON.stringify(data.airportPick || \"\")}, \"lang\": ${JSON.stringify(_system && _system.language || \"en\")}}",
                     "useNative": true,
                     "xs": 12,
                     "sm": 6,
@@ -78,8 +90,20 @@
                 "homeSearch": {
                     "type": "text",
                     "label": "Address, place or postcode",
-                    "help": "Type an address, place or postcode, then press the apply button.",
+                    "help": "Type an address, place or postcode, choose a match and press the apply button.",
                     "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4
+                },
+                "homePick": {
+                    "type": "selectSendTo",
+                    "label": "Matches",
+                    "command": "homeSuggest",
+                    "jsonData": "{\"query\": ${JSON.stringify(data.homeSearch || \"\")}, \"lang\": ${JSON.stringify(_system && _system.language || \"en\")}}",
+                    "alsoDependsOn": [
+                        "homeSearch"
+                    ],
                     "xs": 12,
                     "sm": 6,
                     "md": 4
@@ -89,7 +113,7 @@
                     "label": "Apply address",
                     "variant": "outlined",
                     "command": "homeLookup",
-                    "jsonData": "{\"query\": ${JSON.stringify(data.homeSearch || \"\")}, \"lang\": ${JSON.stringify(_system && _system.language || \"en\")}}",
+                    "jsonData": "{\"query\": ${JSON.stringify(data.homeSearch || \"\")}, \"pick\": ${JSON.stringify(data.homePick || \"\")}, \"lang\": ${JSON.stringify(_system && _system.language || \"en\")}}",
                     "useNative": true,
                     "xs": 12,
                     "sm": 6,
