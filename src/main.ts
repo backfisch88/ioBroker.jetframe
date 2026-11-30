@@ -17,14 +17,6 @@ import { ensureStates, writeFlight, clearFlight, ensureChannel } from './lib/sta
 import { removeObsoleteImageData } from './lib/legacyCleanup';
 import { writeVisConfig } from './lib/visConfig';
 import { startWebServer } from './lib/webServer';
-import {
-	DEFAULT_SPEECH_TEMPLATE,
-	buildMapUrl,
-	lookupAirport,
-	lookupHome,
-	suggestAddresses,
-	suggestAirports,
-} from './lib/settingsApi';
 import { FleetLearn, readFleetIndex } from './lib/fleetLearn';
 
 import { enrichFlightInfo } from './lib/flightInfo';
@@ -51,7 +43,6 @@ class Jetframe extends utils.Adapter {
 		});
 
 		this.on('ready', this.onReady.bind(this));
-		this.on('message', obj => void this.onMessage(obj));
 		this.on('unload', this.onUnload.bind(this));
 	}
 
@@ -2032,93 +2023,6 @@ class Jetframe extends utils.Adapter {
 			fs.renameSync(tmp, this.fleetLearnFile);
 		} catch (e) {
 			this.logDebug(`Fleet learning save error: ${this.errorText(e)}`);
-		}
-	}
-
-	/**
-	 * Requests of the admin settings page (jsonConfig `sendTo`).
-	 *
-	 * @param obj message from admin
-	 */
-	private async onMessage(obj: ioBroker.Message): Promise<void> {
-		if (!obj || typeof obj !== 'object' || !obj.command || !obj.callback) {
-			return;
-		}
-
-		const msg: Record<string, any> = obj.message && typeof obj.message === 'object' ? { ...obj.message } : {};
-		const lang = String(msg.lang || 'en');
-		let result: unknown;
-
-		try {
-			switch (obj.command) {
-				case 'airportSuggest':
-					result = suggestAirports(await this.readAirportDb(), String(msg.query || ''), lang);
-					break;
-				case 'homeSuggest':
-					result = await suggestAddresses(this.settingsHttpJson, String(msg.query || ''), lang);
-					break;
-				case 'airportLookup':
-					result = lookupAirport(
-						await this.readAirportDb(),
-						String(msg.query || ''),
-						lang,
-						String(msg.pick || ''),
-					);
-					break;
-				case 'homeLookup':
-					result = await lookupHome(
-						async url =>
-							JSON.parse(
-								await this.httpRequest(url, {
-									timeout: 12000,
-									headers: {
-										'User-Agent':
-											'ioBroker.jetframe (https://github.com/backfisch88/ioBroker.jetframe)',
-										Accept: 'application/json',
-									},
-								}),
-							),
-						String(msg.query || ''),
-						lang,
-						String(msg.pick || ''),
-					);
-					break;
-				case 'speechDefault':
-					result = { native: { speechTemplate: DEFAULT_SPEECH_TEMPLATE } };
-					break;
-				case 'mapUrl':
-					result = buildMapUrl(msg);
-					break;
-				default:
-					result = { error: `Unknown command: ${obj.command}` };
-			}
-		} catch (e) {
-			result = { error: this.errorText(e) };
-		}
-
-		this.sendTo(obj.from, obj.command, result, obj.callback);
-	}
-
-	/** JSON request for the settings page lookups, with an identifying User-Agent as the services ask for */
-	private readonly settingsHttpJson = async (url: string): Promise<any> =>
-		JSON.parse(
-			await this.httpRequest(url, {
-				timeout: 12000,
-				headers: {
-					'User-Agent': 'ioBroker.jetframe (https://github.com/backfisch88/ioBroker.jetframe)',
-					Accept: 'application/json',
-				},
-			}),
-		);
-
-	private async readAirportDb(): Promise<any[]> {
-		try {
-			const st = await this.getForeignStateAsync(`${this.namespace}.airportjson`);
-			const arr: unknown = JSON.parse(String(st?.val || '[]'));
-
-			return Array.isArray(arr) ? arr : [];
-		} catch {
-			return [];
 		}
 	}
 

@@ -1,0 +1,9 @@
+{
+	"jetframe adapter settings": "Ustawienia adaptera dla jetframe",
+	"speechMode": "Wyjście głosowe",
+	"speechModeBrowser": "Wewnętrzny przeglądarki",
+	"speechModeExternal": "Zewnętrzny przez punkt danych",
+	"speechModeBoth": "Przeglądarka + zewnętrzny",
+	"speechModeOff": "Wyłączone",
+	"speechTemplate": "Szablon komunikatu"
+}

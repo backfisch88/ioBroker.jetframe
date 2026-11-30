@@ -15,7 +15,7 @@
 	<meta name="theme-color" content="#5b97d4">
 	<script>try { const v = (localStorage.getItem('jfEdge') || '').split('|'); if (v.length === 2) { const r = document.documentElement.style; r.setProperty('--jf-sky-top', v[0]); r.setProperty('--jf-panel', v[1]); document.querySelector('meta[name="theme-color"]').setAttribute('content', v[1]); } } catch (e) {}</script>
 	<link rel="stylesheet" href="jetframe.css?v=20261126c">
-	<link rel="stylesheet" href="jetframeRender.css?v=20261127m142">
+	<link rel="stylesheet" href="jetframeRender.css?v=20261127m141">
 </head>
 
 <body class="jf-page-frame jf-preload jf-style-render">
@@ -680,7 +680,7 @@ function pickAircraftImage(s) {
    the blank (keeps shading and panel lines) and only applied where the mask is; everything outside the fin
    stays the original pixel. */
 /* Blank images and masks change with updates (and which file answers a type changed, e.g. B744 -> B748), so URLs carry a version to get past browser caches */
-const JF_V = '?v=20261127m142';
+const JF_V = '?v=20261127m141';
 const liveryCache = new Map();   // key -> promise of a blob URL ('' when it did not work)
 // corners of the artwork's fin in 0..1 viewBox units: top front, top rear, root front, root rear
 const ART_QUAD = [[0, 0.002], [0.22, 0.002], [0.212, 1], [1, 1]];

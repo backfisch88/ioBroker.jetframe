@@ -7,14 +7,16 @@ export default [
 	{
 		// specify files to exclude from linting here
 		ignores: [
+			'admin/src/**',
 			'build/**',
-			'admin/leaflet/**',
 			'.dev-server/',
 			'.vscode/',
 			'*.test.js',
 			'test/**/*.js',
 			'*.config.mjs',
 			'dist',
+			'admin/words.js',
+			'admin/admin.d.ts',
 			'admin/blockly.js',
 			'**/adapter-config.d.ts',
 			'widgets/**/*.js',

@@ -74,7 +74,7 @@ async function copyRecursiveToIoBrokerFiles(
  * Without this, stale files accumulate in storage forever and keep being
  * served indefinitely on existing installations, while a fresh install
  * never gets them at all - exactly how an already-removed
- * the old admin/index_m.html kept "working" on upgraded instances while causing a
+ * admin/index_m.html kept "working" on upgraded instances while causing a
  * 404 on brand-new ones.
  */
 async function removeOrphanedFiles(adapter: AdapterLike, writtenPaths: Set<string>): Promise<void> {
