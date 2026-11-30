@@ -28,6 +28,30 @@ __export(settingsApi_exports, {
 });
 module.exports = __toCommonJS(settingsApi_exports);
 const DEFAULT_SPEECH_TEMPLATE = "{modeSpeechText}: {airlineName} {bestCallsign} {routeDirectionText} {routeOtherAirport} in {altitudeFt} ft. {windowPositionSpeechText}.";
+function withTyped(query, options) {
+  const typed = String(query || "");
+  if (!typed.trim() || options.some((o) => o.value === typed)) {
+    return options;
+  }
+  return [{ label: typed, value: typed, noTranslation: true }, ...options];
+}
+const POPULAR_AIRPORTS = [
+  "FRA",
+  "MUC",
+  "BER",
+  "DUS",
+  "HAM",
+  "STR",
+  "CGN",
+  "HAJ",
+  "NUE",
+  "VIE",
+  "ZRH",
+  "AMS",
+  "CDG",
+  "LHR",
+  "IST"
+];
 function normalizeSearchText(text) {
   return String(text != null ? text : "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 }
@@ -40,9 +64,7 @@ function cityOf(a, lang) {
 }
 function suggestAirports(airports, query, lang) {
   const q = String(query || "").toLowerCase();
-  if (q.trim().length < 2) {
-    return [];
-  }
+  const popular = q.trim().length < 2;
   const ranked = [];
   for (const a of airports) {
     const iata = iataOf(a);
@@ -52,14 +74,18 @@ function suggestAirports(airports, query, lang) {
     const city = cityOf(a, lang);
     const name = String(a.name || "").trim();
     const label = `${iata} - ${city || name}${city && name && !name.includes(city) ? ` (${name})` : ""}`;
-    if (!label.toLowerCase().includes(q) && !iata.toLowerCase().includes(q)) {
+    if (popular ? !POPULAR_AIRPORTS.includes(iata) : !label.toLowerCase().includes(q) && !iata.toLowerCase().includes(q)) {
       continue;
     }
     const lc = iata.toLowerCase();
     const rank = lc === q ? 0 : lc.startsWith(q) ? 1 : city.toLowerCase().startsWith(q) ? 2 : 3;
     ranked.push({ rank, option: { label, value: iata } });
   }
-  return ranked.sort((x, y) => x.rank - y.rank || x.option.label.localeCompare(y.option.label)).slice(0, 15).map((r) => r.option);
+  const list = ranked.sort((x, y) => x.rank - y.rank || x.option.label.localeCompare(y.option.label)).slice(0, 15).map((r) => r.option);
+  if (!list.length) {
+    list.push({ label: "No airport found", value: "hint:airport" });
+  }
+  return withTyped(query, list);
 }
 function lookupAirport(airports, query, lang) {
   const q = normalizeSearchText(query);
@@ -122,8 +148,11 @@ async function suggestAddresses(httpJson, query, lang) {
   if (picked) {
     return [{ label: picked.label, value: q }];
   }
-  if (q.includes(ADDRESS_SEP) || q.trim().length < 3) {
+  if (q.includes(ADDRESS_SEP)) {
     return [];
+  }
+  if (q.trim().length < 3) {
+    return withTyped(q, [{ label: "Start typing an address", value: "hint:address" }]);
   }
   try {
     const out = [];
@@ -135,9 +164,9 @@ async function suggestAddresses(httpJson, query, lang) {
     while (ADDRESS_CACHE.size > 200) {
       ADDRESS_CACHE.delete(ADDRESS_CACHE.keys().next().value);
     }
-    return out;
+    return withTyped(q, out);
   } catch {
-    return [];
+    return withTyped(q, []);
   }
 }
 async function lookupHome(httpJson, query, lang = "en") {

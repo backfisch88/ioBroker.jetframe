@@ -13,7 +13,44 @@ export interface SettingsOption {
 	label: string;
 	/** value written into the config */
 	value: string;
+	/** show the label as it is, without translation */
+	noTranslation?: boolean;
 }
+
+/**
+ * Why the lists are never empty and start with the typed text: the admin field switches from a
+ * plain text field to the dropdown as soon as it has at least one option. That swap replaces the
+ * input, the phone keyboard closes after the first character, and the list scrolls to the typed
+ * text when that is its last entry. So every list is non-empty and carries the typed text first.
+ */
+function withTyped(query: string, options: SettingsOption[]): SettingsOption[] {
+	const typed = String(query || '');
+
+	if (!typed.trim() || options.some(o => o.value === typed)) {
+		return options;
+	}
+
+	return [{ label: typed, value: typed, noTranslation: true }, ...options];
+}
+
+/** Airports shown before anything is typed */
+const POPULAR_AIRPORTS = [
+	'FRA',
+	'MUC',
+	'BER',
+	'DUS',
+	'HAM',
+	'STR',
+	'CGN',
+	'HAJ',
+	'NUE',
+	'VIE',
+	'ZRH',
+	'AMS',
+	'CDG',
+	'LHR',
+	'IST',
+];
 
 /** Answer of a lookup: either new values for the form or an error text */
 export interface SettingsLookupResult {
@@ -68,10 +105,7 @@ function cityOf(a: any, lang: string): string {
 export function suggestAirports(airports: any[], query: string, lang: string): SettingsOption[] {
 	const q = String(query || '').toLowerCase();
 
-	if (q.trim().length < 2) {
-		return [];
-	}
-
+	const popular = q.trim().length < 2;
 	const ranked: { rank: number; option: SettingsOption }[] = [];
 
 	for (const a of airports) {
@@ -85,7 +119,11 @@ export function suggestAirports(airports: any[], query: string, lang: string): S
 		const name = String(a.name || '').trim();
 		const label = `${iata} - ${city || name}${city && name && !name.includes(city) ? ` (${name})` : ''}`;
 
-		if (!label.toLowerCase().includes(q) && !iata.toLowerCase().includes(q)) {
+		if (
+			popular
+				? !POPULAR_AIRPORTS.includes(iata)
+				: !label.toLowerCase().includes(q) && !iata.toLowerCase().includes(q)
+		) {
 			continue;
 		}
 
@@ -95,10 +133,16 @@ export function suggestAirports(airports: any[], query: string, lang: string): S
 		ranked.push({ rank, option: { label, value: iata } });
 	}
 
-	return ranked
+	const list = ranked
 		.sort((x, y) => x.rank - y.rank || x.option.label.localeCompare(y.option.label))
 		.slice(0, 15)
 		.map(r => r.option);
+
+	if (!list.length) {
+		list.push({ label: 'No airport found', value: 'hint:airport' });
+	}
+
+	return withTyped(query, list);
 }
 
 /**
@@ -218,8 +262,12 @@ export async function suggestAddresses(
 		return [{ label: picked.label, value: q }];
 	}
 
-	if (q.includes(ADDRESS_SEP) || q.trim().length < 3) {
+	if (q.includes(ADDRESS_SEP)) {
 		return [];
+	}
+
+	if (q.trim().length < 3) {
+		return withTyped(q, [{ label: 'Start typing an address', value: 'hint:address' }]);
 	}
 
 	try {
@@ -236,9 +284,9 @@ export async function suggestAddresses(
 			ADDRESS_CACHE.delete(ADDRESS_CACHE.keys().next().value as string);
 		}
 
-		return out;
+		return withTyped(q, out);
 	} catch {
-		return [];
+		return withTyped(q, []);
 	}
 }
 

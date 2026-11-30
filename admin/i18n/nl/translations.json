@@ -65,6 +65,7 @@
     "Set default text": "Standaardtekst instellen",
     "Special liveries": "Speciale beschilderingen",
     "Speech": "Spraakuitvoer",
+    "Start typing an address": "Begin met het typen van een adres",
     "Tail artwork comes from abbyfour/airline-tails (Apache License 2.0). License text and notes are in the package under admin/aircraft/tails. Airline names and marks belong to the respective airlines.": "De staartvintekeningen komen van abbyfour/airline-tails (Apache License 2.0). Licentietekst en opmerkingen staan in het pakket onder admin/aircraft/tails. Namen en merken van maatschappijen zijn van de betreffende maatschappijen.",
     "Takeoff/landing": "Opstijgen/landen",
     "The map previews the values above and is read-only. It needs the web server port to be reachable from this browser.": "De kaart toont een voorbeeld van de waarden hierboven en is alleen-lezen. De webserverpoort moet vanuit deze browser bereikbaar zijn.",
