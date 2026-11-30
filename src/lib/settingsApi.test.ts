@@ -38,21 +38,25 @@ describe('settingsApi', () => {
 		expect(normalizeSearchText('München')).to.equal('muenchen');
 	});
 
-	it('suggests airports best match first and only for typed text', () => {
-		expect(suggestAirports(AIRPORTS, '', 'de')).to.deep.equal([]);
-		expect(suggestAirports(AIRPORTS, 'f', 'de')).to.deep.equal([]);
-		const fra = suggestAirports(AIRPORTS, 'fra', 'de');
-		expect(fra.map(o => o.value)).to.deep.equal(['FRA']);
-		expect(suggestAirports(AIRPORTS, 'mün', 'de')[0].label).to.equal('MUC - München (Munich Airport)');
-		expect(suggestAirports(AIRPORTS, 'munich', 'en').map(o => o.value)).to.deep.equal(['MUC']);
-		// not scheduled airports are left out
-		expect(suggestAirports(AIRPORTS, 'xyz', 'de')).to.deep.equal([]);
+	it('suggests airports best match first, never an empty list, typed text first', () => {
+		// nothing typed: popular airports that exist in the database
+		expect(suggestAirports(AIRPORTS, '', 'de').map(o => o.value)).to.deep.equal(['FRA', 'MUC']);
+		const fra = suggestAirports(AIRPORTS, 'Fra', 'de');
+		expect(fra[0]).to.deep.equal({ label: 'Fra', value: 'Fra', noTranslation: true });
+		expect(fra.map(o => o.value)).to.deep.equal(['Fra', 'FRA']);
+		// exact code typed: no duplicate echo, the airport itself is first
+		expect(suggestAirports(AIRPORTS, 'FRA', 'de').map(o => o.value)).to.deep.equal(['FRA']);
+		expect(suggestAirports(AIRPORTS, 'mün', 'de')[1].label).to.equal('MUC - München (Munich Airport)');
+		expect(suggestAirports(AIRPORTS, 'munich', 'en').map(o => o.value)).to.deep.equal(['munich', 'MUC']);
+		// not scheduled airports are left out, but the list stays non-empty
+		expect(suggestAirports(AIRPORTS, 'xyz', 'de').map(o => o.value)).to.deep.equal(['xyz', 'hint:airport']);
+		expect(suggestAirports([], '', 'de').map(o => o.value)).to.deep.equal(['hint:airport']);
 		// exact code before partial matches
 		const many = [
 			{ iata: 'AAA', name: 'Franz Field', city: 'Franz', scheduled: true },
 			{ iata: 'FRA', name: 'Frankfurt', city: 'Frankfurt', scheduled: true },
 		];
-		expect(suggestAirports(many, 'fra', 'en').map(o => o.value)).to.deep.equal(['FRA', 'AAA']);
+		expect(suggestAirports(many, 'fra', 'en').map(o => o.value)).to.deep.equal(['fra', 'FRA', 'AAA']);
 	});
 
 	it('finds airports by code and by city name', () => {
@@ -83,20 +87,36 @@ describe('settingsApi', () => {
 
 	it('suggests addresses whose value starts with the typed text', async () => {
 		const opts = await suggestAddresses(() => Promise.resolve(PHOTON), 'Herrnröther str 27', 'de');
-		expect(opts[0].label).to.equal('Herrnröther Straße 27, 63303 Dreieich, Deutschland');
-		expect(opts[0].value.toLowerCase()).to.contain('herrnröther str 27');
-		expect(opts[1].label).to.equal('Dreieich, Deutschland');
-		expect(await suggestAddresses(() => Promise.resolve(PHOTON), 'ab', 'de')).to.deep.equal([]);
-		expect(await suggestAddresses(() => Promise.reject(new Error('net')), 'Dreieich', 'de')).to.deep.equal([]);
+		// the typed text comes first, then the suggestions
+		expect(opts[0]).to.deep.equal({
+			label: 'Herrnröther str 27',
+			value: 'Herrnröther str 27',
+			noTranslation: true,
+		});
+		expect(opts[1].label).to.equal('Herrnröther Straße 27, 63303 Dreieich, Deutschland');
+		expect(opts[1].value.toLowerCase()).to.contain('herrnröther str 27');
+		expect(opts[2].label).to.equal('Dreieich, Deutschland');
+		// short text: a hint instead of an empty list
+		expect((await suggestAddresses(() => Promise.resolve(PHOTON), '', 'de')).map(o => o.value)).to.deep.equal([
+			'hint:address',
+		]);
+		expect((await suggestAddresses(() => Promise.resolve(PHOTON), 'ab', 'de')).map(o => o.value)).to.deep.equal([
+			'ab',
+			'hint:address',
+		]);
+		// no answer from the service: the typed text is still there
+		expect(
+			(await suggestAddresses(() => Promise.reject(new Error('net')), 'Dreieich', 'de')).map(o => o.value),
+		).to.deep.equal(['Dreieich']);
 		// a picked suggestion is answered from the cache
-		const again = await suggestAddresses(() => Promise.reject(new Error('net')), opts[0].value, 'de');
-		expect(again).to.deep.equal([{ label: opts[0].label, value: opts[0].value }]);
+		const again = await suggestAddresses(() => Promise.reject(new Error('net')), opts[1].value, 'de');
+		expect(again).to.deep.equal([{ label: opts[1].label, value: opts[1].value }]);
 	});
 
 	it('sets the home coordinates from a picked suggestion or a free address', async () => {
 		const opts = await suggestAddresses(() => Promise.resolve(PHOTON), 'Herrnröther str 27', 'de');
 		const noNet = (): Promise<any> => Promise.reject(new Error('no request expected'));
-		const picked = await lookupHome(noNet, opts[0].value, 'de');
+		const picked = await lookupHome(noNet, opts[1].value, 'de');
 		expect(picked.native).to.deep.equal({
 			homeLat: 50.017573,
 			homeLon: 8.700459,

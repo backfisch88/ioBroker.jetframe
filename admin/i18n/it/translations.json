@@ -65,6 +65,7 @@
     "Set default text": "Imposta testo predefinito",
     "Special liveries": "Livree speciali",
     "Speech": "Sintesi vocale",
+    "Start typing an address": "Inizia a digitare un indirizzo",
     "Tail artwork comes from abbyfour/airline-tails (Apache License 2.0). License text and notes are in the package under admin/aircraft/tails. Airline names and marks belong to the respective airlines.": "I disegni delle derive provengono da abbyfour/airline-tails (Apache License 2.0). Il testo della licenza e le note si trovano nel pacchetto in admin/aircraft/tails. Nomi e marchi delle compagnie appartengono alle rispettive compagnie.",
     "Takeoff/landing": "Decollo/atterraggio",
     "The map previews the values above and is read-only. It needs the web server port to be reachable from this browser.": "La mappa mostra un'anteprima dei valori sopra ed è di sola lettura. La porta del server web deve essere raggiungibile da questo browser.",

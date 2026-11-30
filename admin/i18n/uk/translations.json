@@ -65,6 +65,7 @@
     "Set default text": "Встановити текст за замовчуванням",
     "Special liveries": "Спеціальні лівреї",
     "Speech": "Голосові оголошення",
+    "Start typing an address": "Почніть вводити адресу",
     "Tail artwork comes from abbyfour/airline-tails (Apache License 2.0). License text and notes are in the package under admin/aircraft/tails. Airline names and marks belong to the respective airlines.": "Малюнки хвостів походять із abbyfour/airline-tails (Apache License 2.0). Текст ліцензії та примітки розташовані в пакеті в admin/aircraft/tails. Назви й знаки авіакомпаній належать відповідним авіакомпаніям.",
     "Takeoff/landing": "Зліт/посадка",
     "The map previews the values above and is read-only. It needs the web server port to be reachable from this browser.": "Карта показує попередній перегляд значень вище й доступна лише для читання. Порт вебсервера має бути доступним із цього браузера.",

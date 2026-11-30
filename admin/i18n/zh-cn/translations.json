@@ -65,6 +65,7 @@
     "Set default text": "设为默认文本",
     "Special liveries": "特殊涂装",
     "Speech": "语音播报",
+    "Start typing an address": "开始输入地址",
     "Tail artwork comes from abbyfour/airline-tails (Apache License 2.0). License text and notes are in the package under admin/aircraft/tails. Airline names and marks belong to the respective airlines.": "尾翼图案来自 abbyfour/airline-tails（Apache License 2.0）。许可证文本和说明位于软件包的 admin/aircraft/tails 中。航空公司名称和标志归各航空公司所有。",
     "Takeoff/landing": "起飞/降落",
     "The map previews the values above and is read-only. It needs the web server port to be reachable from this browser.": "地图仅用于预览上方的数值，不可编辑。此浏览器需要能够访问网页服务器端口。",
