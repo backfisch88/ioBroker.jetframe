@@ -1,9 +1,9 @@
 {
   "common": {
     "name": "jetframe",
-    "version": "2.0.2",
+    "version": "2.0.3",
     "news": {
-      "NEXT": {
+      "2.0.3": {
         "en": "Changed: new settings page with airport and address search and a map preview.",
         "de": "Geändert: neue Einstellungsseite mit Flughafen- und Adresssuche und Kartenvorschau.",
         "ru": "Изменено: новая страница настроек с поиском аэропорта и адреса и предпросмотром карты.",
@@ -93,19 +93,6 @@
         "pl": "Wydanie z poprawkami: wynik kompilacji jest teraz dołączany do repozytorium (wymagane przez repo-checker ioBroker), dodano CHANGELOG_OLD.md dla starszych wpisów dziennika zmian.",
         "uk": "Реліз з виправленнями: результат збірки тепер фіксується в репозиторії (вимога repo-checker ioBroker), додано файл CHANGELOG_OLD.md для старих записів журналу змін.",
         "zh-cn": "错误修复版本：构建输出现已提交到代码仓库(ioBroker 仓库检查器要求)，新增 CHANGELOG_OLD.md 用于存放旧版更新日志。"
-      },
-      "1.0.6": {
-        "en": "Bugfix release: removed invalid io-package.json schema property, translated README.md to English (required by ioBroker policy), removed the last plain setTimeout()-based fallback in favor of mandatory adapter-managed delay().",
-        "de": "Bugfix-Release: ungültige io-package.json Schema-Eigenschaft entfernt, README.md ins Englische übersetzt (von der ioBroker-Richtlinie gefordert), letzten einfachen setTimeout()-Fallback zugunsten des verpflichtenden adapterverwalteten delay() entfernt.",
-        "ru": "Релиз с исправлениями: удалено недопустимое свойство схемы io-package.json, README.md переведён на английский (требование политики ioBroker), удалён последний резервный вариант на основе простого setTimeout() в пользу обязательного delay(), управляемого адаптером.",
-        "pt": "Versão de correção: removida propriedade de esquema inválida em io-package.json, README.md traduzido para o inglês (exigido pela política do ioBroker), removido o último fallback baseado em setTimeout() simples em favor do delay() obrigatório gerenciado pelo adaptador.",
-        "nl": "Bugfixrelease: ongeldige io-package.json schema-eigenschap verwijderd, README.md vertaald naar het Engels (vereist door het ioBroker-beleid), laatste gewone setTimeout()-fallback verwijderd ten gunste van de verplichte, door de adapter beheerde delay().",
-        "fr": "Version corrective : suppression d'une propriété de schéma invalide dans io-package.json, traduction du README.md en anglais (requis par la politique ioBroker), suppression du dernier repli basé sur un setTimeout() simple au profit du delay() obligatoire géré par l'adaptateur.",
-        "it": "Versione di correzione: rimossa una proprietà di schema non valida in io-package.json, tradotto il README.md in inglese (richiesto dalla policy ioBroker), rimosso l'ultimo fallback basato su setTimeout() semplice a favore del delay() obbligatorio gestito dall'adapter.",
-        "es": "Versión de corrección: se eliminó una propiedad de esquema inválida en io-package.json, se tradujo README.md al inglés (requerido por la política de ioBroker), se eliminó el último respaldo basado en setTimeout() simple en favor del delay() obligatorio gestionado por el adaptador.",
-        "pl": "Wydanie z poprawkami: usunięto nieprawidłową właściwość schematu io-package.json, przetłumaczono README.md na angielski (wymagane przez politykę ioBroker), usunięto ostatni prosty fallback oparty na setTimeout() na rzecz obowiązkowego delay() zarządzanego przez adapter.",
-        "uk": "Реліз з виправленнями: видалено недійсну властивість схеми io-package.json, README.md перекладено англійською (вимога політики ioBroker), видалено останній резервний варіант на основі простого setTimeout() на користь обов'язкового delay(), керованого адаптером.",
-        "zh-cn": "错误修复版本：移除了无效的 io-package.json 模式属性，将 README.md 翻译为英文(ioBroker 政策要求)，移除了最后一个基于普通 setTimeout() 的回退方案，改用强制的、由适配器管理的 delay()。"
       }
     },
     "titleLang": {
