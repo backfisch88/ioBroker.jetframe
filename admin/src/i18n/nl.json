@@ -1,9 +1,0 @@
-{
-	"jetframe adapter settings": "Adapterinstellingen voor jetframe",
-	"speechMode": "Spraakuitvoer",
-	"speechModeBrowser": "Browser-intern",
-	"speechModeExternal": "Extern via datapunt",
-	"speechModeBoth": "Browser + extern",
-	"speechModeOff": "Uit",
-	"speechTemplate": "Aankondigingssjabloon"
-}
