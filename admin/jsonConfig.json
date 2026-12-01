@@ -11,7 +11,11 @@
                     "text": "Airport",
                     "size": 3,
                     "newLine": true,
-                    "xs": 12
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "airportSearchFrame": {
                     "type": "iframeSendTo",
@@ -28,13 +32,20 @@
                         "minHeight": "200px"
                     },
                     "frameBorder": 0,
-                    "lazyLoad": "lazy"
+                    "lazyLoad": "lazy",
+                    "sm": 12,
+                    "lg": 8,
+                    "xl": 8
                 },
                 "airportSearchHelp": {
                     "type": "staticText",
                     "text": "Type a code or city, tap an airport, then press the apply button.",
                     "newLine": true,
-                    "xs": 12
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "airportApply": {
                     "type": "sendTo",
@@ -98,7 +109,11 @@
                     "text": "Home",
                     "size": 3,
                     "newLine": true,
-                    "xs": 12
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "homeSearchFrame": {
                     "type": "iframeSendTo",
@@ -115,13 +130,20 @@
                         "minHeight": "200px"
                     },
                     "frameBorder": 0,
-                    "lazyLoad": "lazy"
+                    "lazyLoad": "lazy",
+                    "sm": 12,
+                    "lg": 8,
+                    "xl": 8
                 },
                 "homeSearchHelp": {
                     "type": "staticText",
                     "text": "Type an address, tap a suggestion, then press the apply button.",
                     "newLine": true,
-                    "xs": 12
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "homeApply": {
                     "type": "sendTo",
@@ -177,7 +199,11 @@
                     "text": "Window",
                     "size": 3,
                     "newLine": true,
-                    "xs": 12
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "windowBearingDeg": {
                     "type": "slider",
@@ -189,6 +215,7 @@
                     "newLine": true,
                     "xs": 12,
                     "md": 4,
+                    "sm": 12,
                     "lg": 4,
                     "xl": 4
                 },
@@ -201,6 +228,7 @@
                     "unit": "°",
                     "xs": 12,
                     "md": 4,
+                    "sm": 12,
                     "lg": 4,
                     "xl": 4
                 },
@@ -213,6 +241,7 @@
                     "unit": "NM",
                     "xs": 12,
                     "md": 4,
+                    "sm": 12,
                     "lg": 4,
                     "xl": 4
                 },
@@ -221,7 +250,11 @@
                     "text": "ADS-B scan",
                     "size": 3,
                     "newLine": true,
-                    "xs": 12
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "radiusNm": {
                     "type": "number",
@@ -240,12 +273,20 @@
                     "text": "Overflight",
                     "size": 3,
                     "newLine": true,
-                    "xs": 12
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "overflightEnabled": {
                     "type": "checkbox",
                     "label": "Overflight detection",
-                    "xs": 12
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "overflightMaxDistanceNm": {
                     "type": "slider",
@@ -257,6 +298,7 @@
                     "newLine": true,
                     "xs": 12,
                     "md": 6,
+                    "sm": 12,
                     "lg": 6,
                     "xl": 6
                 },
@@ -265,14 +307,22 @@
                     "label": "Overflight mode only",
                     "help": "No takeoff/landing detection. ADS-B search runs only around home.",
                     "newLine": true,
-                    "xs": 12
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "overflightRequiresWindow": {
                     "type": "checkbox",
                     "label": "Only report overflights inside the window",
                     "help": "If on, overflights are only reported when they are inside the configured window.",
                     "newLine": true,
-                    "xs": 12
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "overflightMinAltitudeFt": {
                     "type": "number",
@@ -298,7 +348,11 @@
                     "text": "Map",
                     "size": 3,
                     "newLine": true,
-                    "xs": 12
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "mapPreview": {
                     "type": "iframeSendTo",
@@ -325,13 +379,21 @@
                         "minHeight": "320px"
                     },
                     "frameBorder": 0,
-                    "lazyLoad": "lazy"
+                    "lazyLoad": "lazy",
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "mapHelp": {
                     "type": "staticText",
                     "text": "The map previews the values above and is read-only. It needs the web server port to be reachable from this browser.",
                     "newLine": true,
-                    "xs": 12
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 }
             }
         },
@@ -438,7 +500,11 @@
                     "type": "checkbox",
                     "label": "Prefer more interesting aircraft",
                     "help": "If several matching aircraft are visible at once, JetFrame can prefer more interesting ones.",
-                    "xs": 12
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "prioritySpecialLivery": {
                     "type": "checkbox",
@@ -547,6 +613,7 @@
                     "newLine": true,
                     "xs": 12,
                     "md": 8,
+                    "sm": 12,
                     "lg": 8,
                     "xl": 8
                 },
@@ -554,7 +621,11 @@
                     "type": "staticText",
                     "text": "Tokens: {modeSpeechText} takeoff/landing, {airlineName} airline, {bestCallsign} callsign, {routeDirectionText} from/to, {routeOtherAirport} place, {altitudeFt} altitude, {windowPositionSpeechText} window position",
                     "newLine": true,
-                    "xs": 12
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "speechDefault": {
                     "type": "sendTo",
@@ -577,14 +648,22 @@
                     "xs": 12,
                     "style": {
                         "fontWeight": "bold"
-                    }
+                    },
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "speechPreview": {
                     "type": "staticText",
                     "text": "${(data.speechTemplate || '').replace(/\\{(\\w+)\\}/g, (m, k) => ({modeSpeechText: 'Landung', airlineName: 'Lufthansa', bestCallsign: 'LH0815', routeDirectionText: 'aus', routeOtherAirport: 'Istanbul', altitudeFt: '4000', windowPositionSpeechText: 'links vom Fenster'})[k] || '').replace(/\\s+/g, ' ').replace(/\\s+\\./g, '.').trim()}",
                     "noTranslation": true,
                     "newLine": true,
-                    "xs": 12
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 }
             }
         },
@@ -651,13 +730,21 @@
                     "type": "staticText",
                     "text": "The web interface is served by the built-in server, no Simple API is needed. Reachable at http://<iobroker-ip>:<port>/index.html",
                     "newLine": true,
-                    "xs": 12
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "tailLivery": {
                     "type": "checkbox",
                     "label": "Airline tail artwork",
                     "newLine": true,
-                    "xs": 12
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "tailNote": {
                     "type": "staticText",
@@ -667,14 +754,22 @@
                     "style": {
                         "fontSize": "0.85em",
                         "opacity": 0.8
-                    }
+                    },
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "logoSoaring": {
                     "type": "checkbox",
                     "label": "Use Soaring Symbols logos",
                     "help": "Loads the airline marks from the Soaring Symbols catalog (soaringsymbols.org) in the browser and places them on the tail. The marks are trademarks of the airlines and are only shown for identification; nothing is shipped or stored. Off = bundled tails.",
                     "newLine": true,
-                    "xs": 12
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
                 },
                 "logoDevKey": {
                     "type": "text",
@@ -683,6 +778,7 @@
                     "newLine": true,
                     "xs": 12,
                     "md": 8,
+                    "sm": 12,
                     "lg": 8,
                     "xl": 8
                 }
