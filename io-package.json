@@ -3,6 +3,19 @@
     "name": "jetframe",
     "version": "2.0.3",
     "news": {
+      "NEXT": {
+        "en": "Fixed: overflight, wing vapour and Virgin tails.",
+        "de": "Behoben: Überflug, Flügeldunst und Virgin-Leitwerke.",
+        "ru": "Исправлено: пролёт, вихрь на крыле и хвосты Virgin.",
+        "pt": "Corrigido: sobrevoo, vapor da asa e deriva da Virgin.",
+        "nl": "Opgelost: overvlucht, vleugelwaas en Virgin-staarten.",
+        "fr": "Corrigé : survol, vapeur d'aile et dérives Virgin.",
+        "it": "Corretto: sorvolo, vapore alare e derive Virgin.",
+        "es": "Corregido: sobrevuelo, vapor del ala y derivas de Virgin.",
+        "pl": "Naprawiono: przelot, para na skrzydle i statecznik Virgin.",
+        "uk": "Виправлено: проліт, вихор на крилі та хвости Virgin.",
+        "zh-cn": "已修复：飞越、机翼水汽和 Virgin 尾翼。"
+      },
       "2.0.3": {
         "en": "Changed: new settings page with airport and address search and a map preview.",
         "de": "Geändert: neue Einstellungsseite mit Flughafen- und Adresssuche und Kartenvorschau.",
