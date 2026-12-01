@@ -13,8 +13,8 @@ const GZIP_CACHE = new Map<string, Buffer>();
 // Static files served to the browser. Only these exact files are ever
 // served - nothing else on disk is reachable through this server.
 const STATIC_FILES: Record<string, { file: string; contentType: string }> = {
-	'/': { file: 'index.html', contentType: 'text/html; charset=utf-8' },
-	'/index.html': { file: 'index.html', contentType: 'text/html; charset=utf-8' },
+	'/': { file: 'home.html', contentType: 'text/html; charset=utf-8' },
+	'/index.html': { file: 'home.html', contentType: 'text/html; charset=utf-8' },
 	'/frame.html': { file: 'frame.html', contentType: 'text/html; charset=utf-8' },
 	'/heatmap.html': { file: 'heatmap.html', contentType: 'text/html; charset=utf-8' },
 	'/stats.html': { file: 'stats.html', contentType: 'text/html; charset=utf-8' },

@@ -56,8 +56,9 @@ function enrichAircraft(config, a) {
   };
 }
 function classifyAircraft(config, a) {
-  const isLanding = (a.verticalRate || 0) <= config.minSinkRate && (a.landingTrackDiffDeg || 999) <= config.autoRunwayTrackToleranceDeg;
-  const isTakeoff = (a.verticalRate || 0) >= config.minClimbRate && (a.takeoffTrackDiffDeg || 999) <= config.autoRunwayTrackToleranceDeg;
+  const inTakeoffLandingZone = !!a.inWindow && (a.distHomeNm || 999) <= config.maxHomeDistanceNm && a.altFt >= config.minAltitudeFt && a.altFt <= config.maxAltitudeFt;
+  const isLanding = inTakeoffLandingZone && (a.verticalRate || 0) <= config.minSinkRate && (a.landingTrackDiffDeg || 999) <= config.autoRunwayTrackToleranceDeg;
+  const isTakeoff = inTakeoffLandingZone && (a.verticalRate || 0) >= config.minClimbRate && (a.takeoffTrackDiffDeg || 999) <= config.autoRunwayTrackToleranceDeg;
   if (isLanding) {
     return {
       ...a,

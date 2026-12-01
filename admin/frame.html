@@ -15,7 +15,7 @@
 	<meta name="theme-color" content="#5b97d4">
 	<script>try { const v = (localStorage.getItem('jfEdge') || '').split('|'); if (v.length === 2) { const r = document.documentElement.style; r.setProperty('--jf-sky-top', v[0]); r.setProperty('--jf-panel', v[1]); document.querySelector('meta[name="theme-color"]').setAttribute('content', v[1]); } } catch (e) {}</script>
 	<link rel="stylesheet" href="jetframe.css?v=20261126c">
-	<link rel="stylesheet" href="jetframeRender.css?v=20261127m143">
+	<link rel="stylesheet" href="jetframeRender.css?v=20261201m150">
 </head>
 
 <body class="jf-page-frame jf-preload jf-style-render">
@@ -682,7 +682,7 @@ function pickAircraftImage(s) {
    the blank (keeps shading and panel lines) and only applied where the mask is; everything outside the fin
    stays the original pixel. */
 /* Blank images and masks change with updates (and which file answers a type changed, e.g. B744 -> B748), so URLs carry a version to get past browser caches */
-const JF_V = '?v=20261127m143';
+const JF_V = '?v=20261201m150';
 const liveryCache = new Map();   // key -> promise of a blob URL ('' when it did not work)
 // corners of the artwork's fin in 0..1 viewBox units: top front, top rear, root front, root rear
 const ART_QUAD = [[0, 0.002], [0.22, 0.002], [0.212, 1], [1, 1]];
@@ -904,9 +904,28 @@ async function plainFin(file, port, f, color) {                       // the dra
 }
 function logoFin(d, port, f, src) {
 	return memo(finCache, (port ? 'P|' : '') + d.file + '|' + src, async () => {
-		const [logo, fin] = await Promise.all([loadLogo(src), plainFin(d.file, port, f, d.color)]);
+		const [logo0, fin] = await Promise.all([loadLogo(src), plainFin(d.file, port, f, d.color)]);
+		let logo = logo0;
+		if (/^#[0-9a-f]{6}$/i.test(f.kp || '')) {                 // f.kp: only the part of the mark in this colour (Virgin: the white signature without the red banner), cropped to that part
+			const kc = keepColour(logo0.c, f.kp), kg = kc.getContext('2d', { willReadFrequently: true }), kd = kg.getImageData(0, 0, kc.width, kc.height).data;
+			let x0 = kc.width, y0 = kc.height, x1 = -1, y1 = -1;
+			for (let y = 0; y < kc.height; y++) for (let x = 0; x < kc.width; x++) if (kd[(y * kc.width + x) * 4 + 3] > 80) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+			if (x1 >= x0) { const cw = x1 - x0 + 1, ch = y1 - y0 + 1, oc = document.createElement('canvas'); oc.width = cw; oc.height = ch; oc.getContext('2d').drawImage(kc, x0, y0, cw, ch, 0, 0, cw, ch); logo = { c: oc, w: cw, h: ch, avg: hexRgb(f.kp), mono: true }; }
+		}
 		const S = 2, c = document.createElement('canvas'); c.width = 514 * S; c.height = 462 * S;
 		const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(fin, 0, 0, c.width, c.height);
+		if (f.bold > 0) {                                           // f.bold: thicker strokes (share of the mark's height), the mark is drawn around a ring of offsets (Virgin Australia: the heavy signature)
+			const r = Math.max(1, Math.round(f.bold * logo.h)), bc = document.createElement('canvas'); bc.width = logo.w + 2 * r; bc.height = logo.h + 2 * r; const bg2 = bc.getContext('2d');
+			for (let i = 0; i < 24; i++) bg2.drawImage(logo.c, r + Math.cos(i * Math.PI / 12) * r, r + Math.sin(i * Math.PI / 12) * r);
+			bg2.drawImage(logo.c, r, r);
+			logo = { c: bc, w: bc.width, h: bc.height, avg: logo.avg, mono: logo.mono };
+		}
+		if (Number.isFinite(f.rot) && f.rot) {                      // f.rot: turn the mark by this many degrees (Virgin Australia: the signature runs down the fin), then cut to its outline
+			const a = f.rot * Math.PI / 180, rw0 = Math.ceil(Math.abs(logo.w * Math.cos(a)) + Math.abs(logo.h * Math.sin(a))), rh0 = Math.ceil(Math.abs(logo.w * Math.sin(a)) + Math.abs(logo.h * Math.cos(a)));
+			const rc = document.createElement('canvas'); rc.width = rw0; rc.height = rh0; const rg = rc.getContext('2d');
+			rg.translate(rw0 / 2, rh0 / 2); rg.rotate(a); rg.drawImage(logo.c, -logo.w / 2, -logo.h / 2);
+			logo = { c: rc, w: rw0, h: rh0, avg: logo.avg, mono: logo.mono };
+		}
 		const [cx, cy, bw, bh] = f.box, sc = Math.min(bw / logo.w, bh / logo.h), lw = logo.w * sc, lh = logo.h * sc;
 		const rx0 = port ? 514 - (cx + lw / 2) : cx - lw / 2, rx = Math.max(0, Math.round(rx0 * S)), ry = Math.max(0, Math.round((cy - lh / 2) * S)), rw = Math.max(1, Math.min(c.width - rx, Math.round(lw * S))), rh = Math.max(1, Math.min(c.height - ry, Math.round(lh * S)));
 		const px = g.getImageData(rx, ry, rw, rh).data; let br = 0, bgc = 0, bb = 0, bn = 0;      // the colour of the fin where the logo sits (an empty fin is the white of the aircraft)
@@ -940,6 +959,7 @@ function creditText(list) {
 	if (src.length) out.push('Logos: ' + src.join(', ') + ' (trademarks of their owners)');
 	if (m.has('abby')) out.push('Tail: abbyfour/airline-tails (Apache-2.0)');
 	if (m.has('hero')) out.push('Portrait: Wikimedia Commons' + (m.get('hero') ? ' (' + m.get('hero') + ')' : ''));
+	if (m.has('voz-through')) out.push('Virgin artwork: JetFrame study (reference: Robert Myers / CC BY-SA 3.0 AU; trademarks of their owners)');
 	return out.join(' · ');
 }
 function refreshCredit() {
@@ -1009,10 +1029,46 @@ async function loadFinArt(d, port) {
 }
 
 let LIVERY_OUT_W = 0;            // gallery thumbnails: the result is written directly as a small image of this width (no full-size PNG to encode and decode again)
+// VOZ through-tail artwork: one native-plane artwork, not independent tail and fuselage decals.
+const VOZ_THROUGH_TYPES = new Set(['B38M','B737','B738','E290','E190','DH8D']);
+function vozThroughFile(type, design, flip) {
+	return design && !design.special && !design.heli && !design.hero && ['VOZ','VA'].includes(design.code) && design.file === 'vozOwn.svg' && VOZ_THROUGH_TYPES.has(type) && design.paint && !design.paint.tailOnly ? 'voz-through-' + type + '-' + (flip ? 'p' : 's') + '.svg' : '';
+}
+function vozLegacyRear(z) {
+	if (!z || z.mode !== 'poly' || !Array.isArray(z.pts) || !z.pts.length || z.except || z.grad) return false;
+	const c = /^#[0-9a-f]{6}$/i.test(z.color || '') ? hexRgb(z.color) : [0,0,0];
+	return c[0] >= 110 && c[0] >= 1.6 * Math.max(c[1], c[2]) && z.pts.every(p => Array.isArray(p) && Number.isFinite(p[0]) && p[0] <= .28);
+}
+// Do not remove any old art until the new asset AND the production masks have been verified.
+function prepareVozThrough(im, paint, fin, W, H, bp, stab) {
+	if (!im || !paint || paint.tex || !Array.isArray(paint.zones) || paint.zones.some(z => z.mode === 'tex' || (z.mode === 'text' && /virgin/i.test(z.text || '') && !/australia/i.test(z.text || '')))) return null;
+	const rear = paint.zones.filter(vozLegacyRear);
+	if (rear.length !== 1) return null;  // unknown/new livery definition: retain it, never guess which art to delete
+	const data = a => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d',{willReadFrequently:true}); g.drawImage(a,0,0,W,H); return g.getImageData(0,0,W,H).data; };
+	const art = data(im), fus = data(paint.fus), eng = data(paint.eng), st = stab ? data(stab) : null;
+	let fCount = 0, bCount = 0;
+	for (let i=0;i<art.length;i+=4) if (art[i+3] > 128 && bp[i+3] > 128 && eng[i] < 128 && (!st || st[i] < 128)) {
+		if (fin[i] > 128) fCount++;
+		else if (fus[i] > 128) bCount++;
+	}
+	if (Math.min(fCount,bCount) < Math.max(12, W*H*.00002)) return null;  // must visibly cross the seam at full AND thumbnail sizes
+	return {art,fus,eng,st,zones:paint.zones.filter(z => !vozLegacyRear(z)), fCount,bCount};
+}
+function applyVozThrough(bp, fin, v) {
+	const {art,fus,eng,st}=v;
+	for (let i=0;i<bp.length;i+=4) {
+		if (!art[i+3] || !bp[i+3]) continue;
+		const visible = Math.max(fin[i],fus[i])/255 * (1-eng[i]/255) * (st ? 1-st[i]/255 : 1);
+		const a = visible * art[i+3]/255 * bp[i+3]/255;
+		if (a <= 0) continue;
+		// Preserve original shading, dark windows/doors, and alpha. One blend even where masks overlap.
+		for (let k=0;k<3;k++) bp[i+k] += (bp[i+k]*art[i+k]/255-bp[i+k])*a;
+	}
+}
 function composeLivery(blankUrl, type, design, flip) {
 	const outW = LIVERY_OUT_W;
 	const key = (outW ? 'W' + outW + '|' : '') + (flip ? 'F|' : '') + blankUrl + '|' + design.file + '|' + (design.paint ? design.code + (design.regKey || '') + (design.paint.tailOnly ? 'T' : '') : '') + '|' + (design.file ? '' : design.color) + (logoFinFor(design) ? '|L' + (soarSlug(design) ? 'S' : '') : '');   // Condor: the variant file already tells the stripe colour apart
-	if (!liveryCache.has(key)) liveryCache.set(key, (logoFinFor(design) || design.hero || ((LOGO_SOAR || LOGO_KEY) && hasLogoPaint(design)) ? composeLiveryNow(blankUrl, type, design, flip, outW) : storedLivery(key + JF_V, () => composeLiveryNow(blankUrl, type, design, flip, outW))).then(u => { if (typeof u === 'string' && /^abby-/.test(design.file || '')) { const l = LIVERY_CREDIT.get(u) || []; if (!l.some(e => e[0] === 'abby')) LIVERY_CREDIT.set(u, l.concat([['abby', '']])); } return u; }));      // fins drawn by abbyfour/airline-tails: credit line
+	if (!liveryCache.has(key)) liveryCache.set(key, (vozThroughFile(type, design, flip) || logoFinFor(design) || design.hero || ((LOGO_SOAR || LOGO_KEY) && hasLogoPaint(design)) ? composeLiveryNow(blankUrl, type, design, flip, outW) : storedLivery(key + JF_V, () => composeLiveryNow(blankUrl, type, design, flip, outW))).then(u => { if (typeof u === 'string' && /^abby-/.test(design.file || '')) { const l = LIVERY_CREDIT.get(u) || []; if (!l.some(e => e[0] === 'abby')) LIVERY_CREDIT.set(u, l.concat([['abby', '']])); } return u; }));      // fins drawn by abbyfour/airline-tails: credit line
 	return liveryCache.get(key);
 }
 
@@ -1563,12 +1619,15 @@ async function composeLiveryNow(blankUrl, type, design, flip, outW) {
 	let out = ''; design._cr = new Map();
 	try {
 		const pxKey = outW ? blankUrl + '|' + type + '|' + outW : '', hit = pxKey ? TYPE_PIX.get(pxKey) : null;      // gallery: the blank's and mask's pixels and the fin geometry are kept per type (the next liveries of the same type skip decoding and reading them)
-		let [base, mask, art, geo] = await Promise.all([
-			hit ? null : loadImg(blankUrl), hit ? null : loadImg('/aircraft/tail/' + type + '.png' + JF_V), design.file ? loadFinArt(design, false) : Promise.resolve(null),
+		const vozFile = vozThroughFile(type, design, flip);
+		let [base, mask, art, geo, vozArt, vozStab] = await Promise.all([
+			hit ? null : loadImg(blankUrl), hit ? null : loadImg('/aircraft/tail/' + type + '.png' + JF_V), design.file && !vozFile ? loadFinArt(design, false) : Promise.resolve(null),
 			hit ? hit.geo : fetch('/aircraft/tail/' + type + '.json' + JF_V).then(r => r.json()),
+			vozFile ? loadImg('/aircraft/tails/' + vozFile + JF_V).catch(() => null) : Promise.resolve(null),
+			vozFile ? loadImg('/aircraft/paint/' + type + '_stab.png' + JF_V).catch(() => null) : Promise.resolve(null),
 		]);
 		let portArt = null;                                    // mirrored view: the drawn opposite side (<name>-b.svg, shape mirrored, logo upright), when it exists
-		if (flip && design.file && /\.svg$/.test(design.file)) { try { portArt = await loadFinArt(design, true); } catch (e) {} }
+		if (!vozFile && flip && design.file && /\.svg$/.test(design.file)) { try { portArt = await loadFinArt(design, true); } catch (e) {} }
 		if (!hit && (Math.abs(mask.naturalWidth / mask.naturalHeight - base.naturalWidth / base.naturalHeight) > 0.01 || (!outW && mask.naturalWidth !== base.naturalWidth))) throw new Error('mask size');   // the gallery may bring the small copy of the blank (tails/s-<type>.png): all coordinates stay those of the full-size mask
 		const sc = hit ? hit.sc : outW ? Math.min(1, Math.max(0.5, outW * 1.7 / mask.naturalWidth)) : 1;          // gallery thumbnails are worked at reduced size (all pixel coordinates scale with it)
 		const W = hit ? hit.W : Math.round(mask.naturalWidth * sc), H = hit ? hit.H : Math.round(mask.naturalHeight * sc);
@@ -1591,7 +1650,16 @@ async function composeLiveryNow(blankUrl, type, design, flip, outW) {
 			if (pxKey) { if (TYPE_PIX.size >= 10) TYPE_PIX.delete(TYPE_PIX.keys().next().value); TYPE_PIX.set(pxKey, { W, H, sc, geo, bp: new Uint8ClampedArray(bd.data), mp }); }
 		}
 		const bp = bd.data;
-		flattenFin(bp, mp, W, H, quad);
+		let voz = null;
+		if (vozFile) {
+			try { voz = prepareVozThrough(vozArt, paint, mp, W, H, bp, vozStab); } catch (e) { console.debug('[JetFrame] VOZ artwork validation failed', e); }
+			if (voz) { paint.zones = voz.zones; addCredit(design, 'voz-through'); }
+			else {  // Missing file/profile/coverage: restore original fin AND original fuselage design.
+				art = await loadFinArt(design, false);
+				if (flip && /\.svg$/.test(design.file)) { try { portArt = await loadFinArt(design, true); } catch (e) {} }
+			}
+		}
+		if (!voz) flattenFin(bp, mp, W, H, quad);
 		if (paint) {                                    // where the fin's concave root fillet reaches past the straight front edge: the fuselage cut starts there, flush with the fin
 			const sF = (quad[3][0] - quad[1][0]) / ((quad[3][1] - quad[1][1]) || 1), y0 = quad[1][1], y1 = quad[3][1];
 			let bulge = 0;
@@ -1675,7 +1743,7 @@ async function composeLiveryNow(blankUrl, type, design, flip, outW) {
 				return rp(fr >= 0.5 ? de : -de);
 			};
 		}
-		for (let y = 0; y < H; y++) {
+		if (!voz) for (let y = 0; y < H; y++) {
 			for (let x = 0; x < W; x++) {
 				const i = (y * W + x) * 4;
 				const w = mp[i] * bp[i + 3] / 65025;            // mask x image alpha
@@ -1713,6 +1781,7 @@ async function composeLiveryNow(blankUrl, type, design, flip, outW) {
 			for (const src of srcs) { try { const lg = await Promise.race([loadLogo(src), new Promise((no, rej) => setTimeout(() => rej(new Error('logo timeout')), 8000))]); z._im = L.keep ? keepColour(lg.c, L.keep) : lg.c; addCredit(design, /soaring-symbols/.test(src) ? 'soar' : 'dev'); break; } catch (e) { z._im = null; } }
 		}
 		if (paint) applyPaint(bp, W, H, paint, mp);
+		if (voz) applyVozThrough(bp, mp, voz);
 		bg.putImageData(bd, 0, 0);
 		if (outW) {
 			const sc = document.createElement('canvas'); sc.width = outW; sc.height = Math.round(outW * H / W);
@@ -2330,7 +2399,7 @@ function wingFxMarkup(l) {
 		'<g filter="url(#wfH)"><polygon points="' + haze + '" fill="#fff" fill-opacity=".3" stroke="#fff" stroke-opacity=".35" stroke-width="' + f1(W / 80) + '" stroke-linejoin="round">' + hz + '</polygon>' +
 		'<ellipse cx="' + f1(flap[0] - W * .02) + '" cy="' + f1(flap[1]) + '" rx="' + f1(W * .05) + '" ry="' + f1(W * .008) + '" fill="#fff" opacity="0">' + drift(flap, 1.9, 0) + '</ellipse>' +
 		'<ellipse cx="' + f1(flap2[0] - W * .02) + '" cy="' + f1(flap2[1]) + '" rx="' + f1(W * .06) + '" ry="' + f1(W * .008) + '" fill="#fff" opacity="0">' + drift(flap2, 2.3, 0.9) + '</ellipse></g>' +
-		rope('a', tipA, W * .22, W * .009, f1(W / 330)) + rope('b', flap, W * .16, W * .0075, f1(W / 400)) +
+		rope('a', tipA, W * .22, W * .009, f1(W / 330)) +      // one tip vortex only, at the wing tip / winglet top; the haze over the flaps stays
 		'</g>';
 }
 
