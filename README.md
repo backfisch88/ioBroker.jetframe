@@ -174,7 +174,7 @@ This adapter is intended exclusively for private, informational, non-commercial 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.0.4 (2026-12-01)
 
 - (backfisch88) Fixed: overflight is no longer shown as takeoff or landing.
 - (backfisch88) Fixed: wing vapour only at the wing tip.
@@ -203,10 +203,6 @@ This adapter is intended exclusively for private, informational, non-commercial 
 - (backfisch88) New: window arrow turns live to the aircraft; adsb.lol as route fallback.
 - (backfisch88) Changed: tail fins from abbyfour/airline-tails (Apache-2.0); logos only load at run time (Soaring Symbols / logo.dev).
 - (backfisch88) Removed: classic view, photo and logo downloads, Flightradar24 and Flightera scraping and the obsolete states `logoUrl`, `jetphotosUrl`, `jetphotosImageUrl`, `localLogoUrl`, `localImageUrl`, `finalImageUrl`, `manufacturerLogoText`, `manufacturerLogoUrl`, `clearImageCache` (deleted on start).
-
-### 1.3.3 (2026-08-11)
-
-- (backfisch88) Fixed a flicker regression on the Statistics page (Yesterday/Top Airlines/Top Routes panels) caused by two competing DOM-update mechanisms; unified into a single, race-free update path. Reduced daily history to 5 entries and expanded alltime airline/route rankings to top 10 with column-fill layout. Fixed intermittent mouse-wheel scrolling on the Heatmap hour scroller (scroll-snap was fighting small wheel deltas).
 
 Older entries can be found in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 

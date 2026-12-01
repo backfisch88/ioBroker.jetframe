@@ -1,9 +1,9 @@
 {
   "common": {
     "name": "jetframe",
-    "version": "2.0.3",
+    "version": "2.0.4",
     "news": {
-      "NEXT": {
+      "2.0.4": {
         "en": "Fixed: overflight, wing vapour and Virgin tails.",
         "de": "Behoben: Überflug, Flügeldunst und Virgin-Leitwerke.",
         "ru": "Исправлено: пролёт, вихрь на крыле и хвосты Virgin.",
@@ -93,19 +93,6 @@
         "pl": "Przetłumaczył pozostałe zaszyfrowane znaczniki angielskiej karty godzinowej (TERAZ / PEAK / HR) na stronie Mapa Heatmap, aby śledzić ustawienie 'webLanguage'.",
         "uk": "На сторінці \"Тепла карта\", щоб дотримуватися налаштування `webLanguage`.",
         "zh-cn": "在Heatmap页面上翻译了其余硬码的英语时卡徽章(NOW/PEAK/HR),以遵循“webLanguage”设置."
-      },
-      "1.0.7": {
-        "en": "Bugfix release: build output is now committed to the repository (required by the ioBroker repo-checker), added CHANGELOG_OLD.md for older changelog entries.",
-        "de": "Bugfix-Release: Build-Ausgabe wird nun im Repository versioniert (vom ioBroker-Repo-Checker gefordert), CHANGELOG_OLD.md für ältere Changelog-Einträge hinzugefügt.",
-        "ru": "Релиз с исправлениями: результат сборки теперь фиксируется в репозитории (требование repo-checker ioBroker), добавлен файл CHANGELOG_OLD.md для старых записей журнала изменений.",
-        "pt": "Versão de correção: a saída de build agora é versionada no repositório (exigido pelo verificador de repositório do ioBroker), adicionado CHANGELOG_OLD.md para entradas de changelog mais antigas.",
-        "nl": "Bugfixrelease: build-output wordt nu meegenomen in de repository (vereist door de ioBroker repo-checker), CHANGELOG_OLD.md toegevoegd voor oudere changelog-items.",
-        "fr": "Version corrective : la sortie de build est désormais versionnée dans le dépôt (requis par le vérificateur de dépôt ioBroker), ajout de CHANGELOG_OLD.md pour les anciennes entrées du changelog.",
-        "it": "Versione di correzione: l'output di build è ora incluso nel repository (richiesto dal repo-checker di ioBroker), aggiunto CHANGELOG_OLD.md per le voci di changelog precedenti.",
-        "es": "Versión de corrección: la salida de compilación ahora se incluye en el repositorio (requerido por el verificador de repositorios de ioBroker), se añadió CHANGELOG_OLD.md para entradas de changelog anteriores.",
-        "pl": "Wydanie z poprawkami: wynik kompilacji jest teraz dołączany do repozytorium (wymagane przez repo-checker ioBroker), dodano CHANGELOG_OLD.md dla starszych wpisów dziennika zmian.",
-        "uk": "Реліз з виправленнями: результат збірки тепер фіксується в репозиторії (вимога repo-checker ioBroker), додано файл CHANGELOG_OLD.md для старих записів журналу змін.",
-        "zh-cn": "错误修复版本：构建输出现已提交到代码仓库(ioBroker 仓库检查器要求)，新增 CHANGELOG_OLD.md 用于存放旧版更新日志。"
       }
     },
     "titleLang": {
