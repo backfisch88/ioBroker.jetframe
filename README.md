@@ -174,6 +174,14 @@ This adapter is intended exclusively for private, informational, non-commercial 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (backfisch88) Fixed: an overflight is no longer reported as takeoff or landing, and gets no runway guess.
+- (backfisch88) Changed: home page file renamed internally (URL unchanged), translations in short format, unused files removed.
+- (backfisch88) Changed: wing vapour on landing shows only the vortex at the wing tip, the haze over the flaps stays.
+- (backfisch88) New: Virgin Australia lettering runs from the fin onto the rear fuselage on all Virgin Australia types: 737 MAX 8, 737-700, 737-800, E190, E190-E2 and Dash 8 (both sides).
+- (backfisch88) Changed: Virgin America and Virgin Atlantic use the same fin; Virgin Australia gets a white fin with the red Virgin signature; Virgin America shows its A319, A320, A321 and A321neo in the gallery.
+
 ### 2.0.3 (2026-11-30)
 
 - (backfisch88) Changed: new settings page (Admin UI) with airport and address search and a map preview.

@@ -174,6 +174,16 @@ class Jetframe extends utils.Adapter {
 			return;
 		}
 
+		// An overflight does not use a runway, so no runway guess for it.
+		if (a.mode === 'OVERFLIGHT') {
+			(a as any).probableRunway = '';
+			(a as any).probableRunwayText = '';
+			(a as any).probableRunwayHeading = 0;
+			(a as any).probableRunwayDiffDeg = 0;
+			(a as any).runwayConfidence = 0;
+			return;
+		}
+
 		let runways: any[] = [];
 
 		try {

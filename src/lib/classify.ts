@@ -57,11 +57,21 @@ export function enrichAircraft(config: JetFrameConfig, a: Aircraft): Aircraft {
  *
  */
 export function classifyAircraft(config: JetFrameConfig, a: Aircraft): Aircraft {
+	// Takeoff/landing only inside the normal zone (window, distance, altitude band).
+	// An overflight can pass the wider overflight zone and must not be taken for one.
+	const inTakeoffLandingZone =
+		!!a.inWindow &&
+		(a.distHomeNm || 999) <= config.maxHomeDistanceNm &&
+		a.altFt >= config.minAltitudeFt &&
+		a.altFt <= config.maxAltitudeFt;
+
 	const isLanding =
+		inTakeoffLandingZone &&
 		(a.verticalRate || 0) <= config.minSinkRate &&
 		(a.landingTrackDiffDeg || 999) <= config.autoRunwayTrackToleranceDeg;
 
 	const isTakeoff =
+		inTakeoffLandingZone &&
 		(a.verticalRate || 0) >= config.minClimbRate &&
 		(a.takeoffTrackDiffDeg || 999) <= config.autoRunwayTrackToleranceDeg;
 

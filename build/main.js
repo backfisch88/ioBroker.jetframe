@@ -161,6 +161,14 @@ class Jetframe extends utils.Adapter {
     if (!Number.isFinite(track) || !track) {
       return;
     }
+    if (a.mode === "OVERFLIGHT") {
+      a.probableRunway = "";
+      a.probableRunwayText = "";
+      a.probableRunwayHeading = 0;
+      a.probableRunwayDiffDeg = 0;
+      a.runwayConfidence = 0;
+      return;
+    }
     let runways = [];
     try {
       const st = await this.getForeignStateAsync(`${config.dpRoot}.airportjson`);
