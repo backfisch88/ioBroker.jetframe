@@ -37,6 +37,7 @@ var import_states = require("./lib/states");
 var import_legacyCleanup = require("./lib/legacyCleanup");
 var import_visConfig = require("./lib/visConfig");
 var import_webServer = require("./lib/webServer");
+var import_usedResources = require("./lib/usedResources");
 var import_settingsApi = require("./lib/settingsApi");
 var import_fleetLearn = require("./lib/fleetLearn");
 var import_flightInfo = require("./lib/flightInfo");
@@ -114,6 +115,9 @@ class Jetframe extends utils.Adapter {
         logoSoaring: config.logoSoaring,
         homeLat: config.homeLat,
         homeLon: config.homeLon
+      });
+      this.webServer.once("listening", () => {
+        void (0, import_usedResources.registerUsedResource)(this, "tcpPort", { port: config.webPort });
       });
       await (0, import_visConfig.writeVisConfig)(this, this.config, this.logDebug.bind(this), this.logWarn.bind(this));
       const standingData = (0, import_standingData.createStandingDataLoader)(this, this.logDebug.bind(this), this.logWarn.bind(this));

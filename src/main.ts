@@ -17,6 +17,7 @@ import { ensureStates, writeFlight, clearFlight, ensureChannel } from './lib/sta
 import { removeObsoleteImageData } from './lib/legacyCleanup';
 import { writeVisConfig } from './lib/visConfig';
 import { startWebServer } from './lib/webServer';
+import { registerUsedResource } from './lib/usedResources';
 import {
 	DEFAULT_SPEECH_TEMPLATE,
 	applyPendingAirport,
@@ -118,6 +119,9 @@ class Jetframe extends utils.Adapter {
 				logoSoaring: config.logoSoaring,
 				homeLat: config.homeLat,
 				homeLon: config.homeLon,
+			});
+			this.webServer.once('listening', () => {
+				void registerUsedResource(this, 'tcpPort', { port: config.webPort });
 			});
 
 			await writeVisConfig(this, this.config, this.logDebug.bind(this), this.logWarn.bind(this));
