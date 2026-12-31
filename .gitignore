@@ -38,3 +38,5 @@ temp/
 # Release-script leftover file
 .commitinfo
 jetframe.zip
+
+__pycache__/
